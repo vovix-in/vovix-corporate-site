@@ -10,6 +10,7 @@ import { VisitorRouter } from "@/components/router";
 import { Photo, type PhotoName } from "@/components/photo";
 import { ProductShowcase } from "@/components/product-showcase";
 import { whatsapp } from "@/lib/site";
+import { approvedCases } from "@/lib/case-studies";
 
 /* Homepage — v7. The PLG spec's list, in its order: payroll-first hero
    (v6, kept) with the visitor router under it; the two products; how we
@@ -108,8 +109,16 @@ export default function Home() {
 
         {/* ═══ 4 · PROOF ═══ */}
         <Section id="proof">
-          <SectionHead eyebrow="Proof" title="The products, working. Not screenshots."
-            lead="We show client names and results only with written approval, and we have none to show yet. Until then, here are the products running on sample data." />
+          {approvedCases().length > 0 ? (
+            <div className="mb-12 flex flex-col gap-6 md:mb-14 lg:flex-row lg:items-end lg:justify-between">
+              <SectionHead className="!mb-0" eyebrow="Proof" title="The products, working. Not screenshots."
+                lead="Client stories are published only with written approval. Here are the products running on sample data; the stories carry the real numbers." />
+              <Reveal><Button href="/customers" variant="secondary" track="cta_click" place="home_proof">Customer stories</Button></Reveal>
+            </div>
+          ) : (
+            <SectionHead eyebrow="Proof" title="The products, working. Not screenshots."
+              lead="We show client names and results only with written approval, and we have none to show yet. Until then, here are the products running on sample data." />
+          )}
           <ProductShowcase />
         </Section>
 
