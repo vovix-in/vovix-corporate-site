@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { whatsapp, WHATSAPP_DISPLAY } from "@/lib/site";
+import { approvedCases } from "@/lib/case-studies";
 import { Logo } from "./ui";
 
 const COLS = [
@@ -18,6 +19,7 @@ const COLS = [
   ]},
   { h: "Company", links: [
     { l: "About VOVIX", href: "/about" },
+    ...(approvedCases().length > 0 ? [{ l: "Customer stories", href: "/customers" }] : []),
     { l: "Platform", href: "/platform" },
     { l: "How we work", href: "/services#process" },
     { l: "Use cases", href: "/services#use-cases" },

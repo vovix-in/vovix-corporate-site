@@ -16,7 +16,8 @@ repos. The event names follow the PLG spec's "Events to track" table.
 | `result_sent` | site | "Send me this" completed | `product`, `channel` (`whatsapp` or `email`) |
 | `product_signup_clicked` | site | a link with `data-signup` is clicked | `product`, `ref`, `place` |
 | `whatsapp_clicked` | site | any `wa.me` or `whatsapp.com` link | `page`, `place` |
-| `case_viewed`, `case_cta_clicked` | site | case study pages (not built yet) | `case` |
+| `case_viewed` | site | a customer story (`/customers/[slug]`) opened | `case` (slug) |
+| `case_cta_clicked` | site | "Book a call" on a customer story | `case`, `place` (`case_hero`, `case_footer`) |
 | `ref_visit` | site | first page of a visit that carried `?ref=` | `ref`, `ref_source` |
 | `crosssell_shown`, `crosssell_clicked` | product | cross-sell block inside Payroll or Connect | `from_product`, `to_product` |
 | `cta_click` | site | any primary or secondary CTA | `place`, `label`, `href` |
