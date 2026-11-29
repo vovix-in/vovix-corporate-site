@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, Package, Calendar, Globe } from "lucide-react";
+import { Building2, Package, Calendar, Globe, Check } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Section, Reveal, SectionHead, Chip, Button } from "@/components/ui";
 
@@ -24,7 +24,7 @@ export default function About() {
             <SectionHead className="!mb-6" eyebrow="Who we are" title="Founder-led and engineering-first." />
             <div className="space-y-4 text-lead text-ink-secondary">
               <p>VOVIX Private Limited builds intelligent automation, AI-powered document processing and connected data systems for businesses, finance teams and technology partners. <strong className="text-ink">The company commenced operations in 2026.</strong></p>
-              <p>We run three products of our own — the clearest way to judge how we engineer before you commission anything. The same backbone of validation, exception handling, integration and monitoring sits under every client build.</p>
+              <p>We run two products of our own — the clearest way to judge how we engineer before you commission anything. The same backbone of validation, exception handling, integration and monitoring sits under every client build.</p>
               <p>Discovery, engineering and delivery go through one team, so the people who scope the work are the people who build it. When that changes as we grow, we&rsquo;ll say so here.</p>
             </div>
             <div className="mt-8 rounded-card border border-line bg-ground-sub p-6">
@@ -32,11 +32,25 @@ export default function About() {
               <p className="text-[19px] font-bold text-ink">Hariharan Vijayakumar</p>
               <p className="mt-2 text-small text-ink-secondary">If we work together, you talk to the person who scopes the work and builds the software — not a hand-off chain.</p>
             </div>
+            <ul className="mt-8 space-y-2.5">
+              {["Registered on Startup India", "Founder-led: the people who scope the work build it", "Direct engagements, or white-label behind your brand under NDA"].map((x) => (
+                <li key={x} className="flex items-center gap-2.5 text-small text-ink-secondary"><Check size={16} className="text-brand-ink" aria-hidden />{x}</li>
+              ))}
+            </ul>
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+              {[["2", "Products in operation"], ["7", "Engineering services"], ["5", "Statutory filings proven monthly"], ["2026", "Incorporated"]].map(([n, l]) => (
+                <div key={l} className="border-t-2 border-line-strong pt-3">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-[32px] font-semibold leading-none tracking-[-0.03em] text-ink">{n}</dd>
+                  <dd className="mt-2 text-[13px] leading-snug text-ink-muted">{l}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex flex-wrap gap-2">
               <Chip><Building2 size={12} className="text-brand-ink" aria-hidden /> Registered · Tamil Nadu</Chip>
-              <Chip><Package size={12} className="text-brand-ink" aria-hidden /> 3 products</Chip>
+              <Chip><Package size={12} className="text-brand-ink" aria-hidden /> 2 products</Chip>
               <Chip><Calendar size={12} className="text-brand-ink" aria-hidden /> Founded 2026</Chip>
               <Chip><Globe size={12} className="text-brand-ink" aria-hidden /> Working worldwide</Chip>
             </div>
