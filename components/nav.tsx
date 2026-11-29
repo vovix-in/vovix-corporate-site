@@ -22,7 +22,7 @@ const SERVICES = [
   { name: "White-label automation", href: "/services#white-label", icon: Layers },
 ];
 
-const LINKS: [string, string][] = [["Pricing", "/payroll/pricing"], ["Platform", "/#platform"], ["Company", "/about"]];
+const LINKS: [string, string][] = [["Pricing", "/payroll/pricing"], ["Platform", "/platform"], ["Company", "/about"]];
 const PAYROLL = "/payroll";
 const WALKTHROUGH = "/contact?topic=VOVIX+Payroll";
 const isExt = (h: string) => /^https?:\/\//.test(h);
@@ -144,7 +144,7 @@ export function Navbar() {
               <div>
                 <p className="eyebrow mb-4">Platform</p>
                 <ul className="space-y-3 text-[15px]">
-                  {[["How the engine works", "/#platform"], ["Integrations", "/#works-with"], ["Security & data handling", "/#security"], ["All products", "/products"]].map(([l, h]) => (
+                  {[["How the engine works", "/platform#engine"], ["Integrations", "/platform#works-with"], ["Security & data handling", "/platform#security"], ["All products", "/products"]].map(([l, h]) => (
                     <li key={l}><a href={h} className="font-medium text-ink-secondary hover:text-ink">{l}</a></li>
                   ))}
                 </ul>

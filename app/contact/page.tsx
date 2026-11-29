@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Faq, FAQ } from "@/components/faq";
+import { SectionHead } from "@/components/ui";
+import { whatsapp, WHATSAPP_DISPLAY } from "@/lib/site";
 import { PageShell } from "@/components/page-shell";
 import { Section, Reveal } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
@@ -14,12 +17,21 @@ export const metadata: Metadata = {
 const DETAILS = [
   { i: Mail, k: "Email", v: "admin@vovix.in", href: "mailto:admin@vovix.in" },
   { i: Phone, k: "Phone", v: "+91 90806 40562", href: "tel:+919080640562" },
+  { i: MessageCircle, k: "WhatsApp", v: WHATSAPP_DISPLAY, href: whatsapp("Hi Vovix, I have a question about ______.") },
   { i: MapPin, k: "Office", v: "Guduvancheri, Tamil Nadu, India" },
   { i: Clock, k: "Hours", v: "Mon–Fri, 9am – 6pm IST" },
 ];
 
+/* The FAQ lived on the home page until v7. */
+const faqLd = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 export default function Contact() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     <PageShell photo="team-cta" eyebrow="Contact" title="Let's Automate What's Slowing Your Business Down."
       lead="Tell us about your workflow, data challenges, or integration requirements. We'll explore a practical engineering solution tailored to your business.">
       <Section>
@@ -62,6 +74,14 @@ export default function Contact() {
           </Reveal>
         </div>
       </Section>
+
+      <Section id="faq" tone="sub">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20">
+          <SectionHead className="!mb-0" eyebrow="FAQ" title="Questions we hear first." />
+          <Reveal><Faq /></Reveal>
+        </div>
+      </Section>
     </PageShell>
+    </>
   );
 }

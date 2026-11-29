@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Lock, ShieldCheck, GitBranch, Tag, Check, X } from "lucide-react";
+import { Lock, ShieldCheck, GitBranch, Tag, Check, X, Search, PenTool, Code2, Plug, FlaskConical, Gauge, Calculator, Briefcase, FileStack, MessageSquare, Cloud, Handshake } from "lucide-react";
+import { Photo, type PhotoName } from "@/components/photo";
 
 const CONTRAST = [
   ["Inputs", "A clean sample file", "Real documents, every format and language"],
@@ -28,6 +29,27 @@ const COMMITMENTS = [
   { i: Tag, h: "Nothing carries our name", p: "Unbranded deliverables: no VOVIX marks in the code, the documentation, the dashboards, or the runbook. We publish no case study, name no partner, and use no logo — unless you give us that permission in writing." },
 ];
 
+/* The six-step engagement process and the use cases lived on the home
+   page until v7; they moved here when the home page was cut to the PLG
+   spec's list. The footer's "How we work" and "Use cases" point here.  */
+const PROCESS = [
+  { i: Search, h: "Discover", p: "Map the process, systems and data, and what shouldn't be automated." },
+  { i: PenTool, h: "Architect", p: "Workflow, data model and human-in-the-loop thresholds, scoped in writing." },
+  { i: Code2, h: "Engineer", p: "Short increments with validation, retries and logging from day one." },
+  { i: Plug, h: "Integrate", p: "Your real Tally, CRM, database and APIs. Staging first." },
+  { i: FlaskConical, h: "Validate", p: "Edge cases and bad inputs, tested with your own documents." },
+  { i: Gauge, h: "Operate", p: "Monitoring, alerts and a runbook. Support, or a clean handover." },
+];
+
+const USE_CASES = [
+  { i: Calculator, photo: "payroll-desk" as PhotoName, h: "Factories & payroll operations", p: "Attendance reconciliation, monthly payroll, PF, ESI, PT, LWF and TDS filings, and Factories Rules registers for Tamil Nadu plants." },
+  { i: MessageSquare, photo: "connect-phone" as PhotoName, h: "Shops & service businesses on WhatsApp", p: "Customer questions answered from the catalogue in Tamil or English, orders confirmed, and a person brought in the moment it matters." },
+  { i: Briefcase, photo: "uc-professional" as PhotoName, h: "CA firms & professional services", p: "Client document intake, invoices read into TallyPrime, KYC collection, engagement trackers and report assembly." },
+  { i: FileStack, photo: "uc-backoffice" as PhotoName, h: "Back-office & document-heavy teams", p: "Classification, extraction and validation of forms, contracts and statements, with a review queue." },
+  { i: Cloud, photo: "uc-team" as PhotoName, h: "SaaS businesses", p: "Billing and CRM sync, customer data pipelines, internal admin tools and integration backends." },
+  { i: Handshake, photo: "svc-whitelabel" as PhotoName, h: "Agencies & technology partners", p: "Headless automation backends and integrations delivered white-label under NDA." },
+];
+
 const STAGES = [
   ["01", "NDA, then intake", "We sign the mutual NDA first. Then you send the requirement — redact the client's name if you'd rather; we don't need it to estimate."],
   ["02", "Scope & estimate", "A written scope with the assumptions stated, and our cost to you. What you charge your client is your business — we never ask and never advise on it."],
@@ -48,6 +70,44 @@ export default function Services() {
       <Section id="capabilities">
         <SectionHead eyebrow="What we build" title="Problem, approach, outcome — for each service." lead="Choose a service to see the business problem it addresses, how we engineer it, and what changes once it's running." />
         <ServiceExplorer />
+      </Section>
+
+      <Section id="process" tone="sub">
+        <SectionHead eyebrow="How we work" title="From first map to steady operation."
+          lead="The sequence flexes with the project. A single integration doesn't need the ceremony of a multi-system rollout, but the checks never get skipped." />
+        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-0">
+          {PROCESS.map((s, i) => (
+            <Reveal as="li" key={s.h} delay={i * 0.05} className="relative lg:pr-6">
+              <div className="flex items-center">
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${i === 0 ? "bg-navy text-brand-fill" : "bg-brand-wash text-brand-ink"}`}><s.i size={19} aria-hidden /></span>
+                {i < PROCESS.length - 1 && <span aria-hidden className="ml-3 hidden h-px flex-1 bg-line-strong lg:block" />}
+              </div>
+              <p className="mt-5 font-mono text-[11px] font-bold text-ink-muted">0{i + 1}</p>
+              <h3 className="mt-1 text-[18px] font-semibold text-ink">{s.h}</h3>
+              <p className="mt-2 text-small leading-relaxed text-ink-secondary">{s.p}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="use-cases">
+        <SectionHead eyebrow="Use cases" title="Where our automation fits."
+          lead="The same building blocks apply wherever work is repetitive, rule-bound and spread across systems." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {USE_CASES.map((u, i) => (
+            <Reveal key={u.h} delay={i * 0.04}>
+              <div className="on-dark group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[18px] bg-navy text-white">
+                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"><Photo name={u.photo} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" /></div>
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(4,27,37,0.95)_0%,rgba(7,40,54,0.55)_50%,rgba(7,40,54,0)_100%)]" />
+                <div className="relative p-6">
+                  <u.i size={20} className="text-brand-fill" aria-hidden />
+                  <h3 className="mt-3 text-[18px] font-semibold">{u.h}</h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/80">{u.p}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </Section>
 
       <Section id="agents" tone="sub">

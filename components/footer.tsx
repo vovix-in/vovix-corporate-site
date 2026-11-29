@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { whatsapp, WHATSAPP_DISPLAY } from "@/lib/site";
 import { Logo } from "./ui";
 
 const COLS = [
@@ -17,8 +18,9 @@ const COLS = [
   ]},
   { h: "Company", links: [
     { l: "About VOVIX", href: "/about" },
-    { l: "How we work", href: "/#process" },
-    { l: "Use cases", href: "/#use-cases" },
+    { l: "Platform", href: "/platform" },
+    { l: "How we work", href: "/services#process" },
+    { l: "Use cases", href: "/services#use-cases" },
     { l: "Contact", href: "/contact" },
     { l: "Privacy", href: "/legal/privacy" },
     { l: "Terms", href: "/legal/terms" },
@@ -46,6 +48,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5 text-small">
               <li><a href="mailto:admin@vovix.in" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand-ink"><Mail size={15} className="text-brand-ink" aria-hidden />admin@vovix.in</a></li>
               <li><a href="tel:+919080640562" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand-ink"><Phone size={15} className="text-brand-ink" aria-hidden />+91 90806 40562</a></li>
+              <li><a href={whatsapp()} target="_blank" rel="noopener noreferrer" data-place="footer" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand-ink"><MessageCircle size={15} className="text-brand-ink" aria-hidden />WhatsApp {WHATSAPP_DISPLAY}</a></li>
               <li className="inline-flex items-center gap-2 text-ink-secondary"><MapPin size={15} className="text-brand-ink" aria-hidden />Guduvancheri, Tamil Nadu, India</li>
             </ul>
           </div>
