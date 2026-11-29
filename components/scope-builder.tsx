@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "./ui";
+import { track, secondsSinceLanding } from "@/lib/analytics";
 
 /* Output is a timeline range and a phase breakdown — never a price.
    A number you have to walk back in the first call costs more than
@@ -32,6 +33,15 @@ export function ScopeBuilder() {
 
   const toggle = (id: string) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  // Picking a platform starts the try-it and shows its first result.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!platform || started.current) return;
+    started.current = true;
+    track("tryit_started", { product: "services", tryit: "scope_builder" });
+    track("tryit_result_viewed", { product: "services", tryit: "scope_builder", seconds_since_landing: secondsSinceLanding() });
+  }, [platform]);
 
   const estimate = useMemo(() => {
     if (!platform) return null;

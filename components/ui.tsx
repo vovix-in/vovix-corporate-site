@@ -43,6 +43,9 @@ type BtnProps = {
   /** Analytics: event name and where the button sits, e.g. track="cta_click" place="hero". */
   track?: string;
   place?: string;
+  /** A hand-off into a Vovix product: the journey (src, ref, vid) is appended to the href
+      on click and product_signup_clicked fires. Value is the product id, e.g. "payroll". */
+  signup?: string;
   variant?: "primary" | "secondary" | "ghost" | "onDark";
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -59,8 +62,8 @@ const VARIANTS = {
   onDark: "border-[1.5px] border-white/30 text-white font-semibold hover:border-white hover:bg-white/5",
 };
 
-export function Button({ children, href, onClick, variant = "primary", size = "md", className = "", type = "button", external, disabled, track, place }: BtnProps) {
-  const data = track ? { "data-event": track, "data-place": place } : {};
+export function Button({ children, href, onClick, variant = "primary", size = "md", className = "", type = "button", external, disabled, track, place, signup }: BtnProps) {
+  const data = { ...(track ? { "data-event": track } : {}), ...(place ? { "data-place": place } : {}), ...(signup ? { "data-signup": signup } : {}) };
   const cls = `inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 ${SIZES[size]} ${VARIANTS[variant]} ${className}`;
   if (href) {
     const ext = external ?? /^https?:\/\//.test(href);
