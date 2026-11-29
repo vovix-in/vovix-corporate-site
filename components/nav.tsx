@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, ChevronDown, Menu, X, Factory, MessageSquare, Activity,
+  ArrowRight, ArrowUpRight, ChevronDown, Menu, X, Factory, MessageSquare,
   Workflow, ScanText, Database, Plug, Radar, LayoutDashboard, Layers,
 } from "lucide-react";
 import { Button, Logo } from "./ui";
 
 export const PRODUCTS = [
   { name: "VOVIX Payroll", desc: "Managed payroll and statutory compliance for Tamil Nadu factories", href: "/payroll", icon: Factory },
-  { name: "VOVIX OneView", desc: "Company research inside WhatsApp", href: "/products#oneview", icon: MessageSquare },
-  { name: "VOVIX Edge", desc: "Risk-controlled forex automation on MT5", href: "https://edge.vovix.in/", icon: Activity },
+  { name: "VOVIX Connect", desc: "Customer conversations answered on WhatsApp", href: "/products#connect", icon: MessageSquare },
 ];
 
 const SERVICES = [

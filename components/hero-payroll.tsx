@@ -128,7 +128,7 @@ export function HeroPayroll() {
             ))}
           </ul>
           <p className="rise mt-6 text-[13px] text-white/60 [animation-delay:.4s]">
-            Also from VOVIX: <a href="/products#oneview" className="font-semibold text-white/85 hover:text-brand-fill">OneView</a>, <a href="https://edge.vovix.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/85 hover:text-brand-fill">Edge</a> and <a href="/services" className="font-semibold text-white/85 hover:text-brand-fill">custom automation</a> for the work between your systems.
+            Also from VOVIX: <a href="/products#connect" className="font-semibold text-white/85 hover:text-brand-fill">Connect</a> for customer conversations on WhatsApp, and <a href="/services" className="font-semibold text-white/85 hover:text-brand-fill">custom automation</a> for the work between your systems.
           </p>
         </div>
 

@@ -19,7 +19,7 @@ import { Faq, FAQ } from "@/components/faq";
    ecosystem strip, platform framing, products, services, process,
    engineering + security proof, use cases, FAQ, closing CTA.          */
 
-const WORKS_WITH = ["TallyPrime", "Excel", "WhatsApp Business", "MetaTrader 5", "Telegram", "Gmail & Outlook", "AWS", "PostgreSQL", "MongoDB", "REST APIs & webhooks"];
+const WORKS_WITH = ["TallyPrime", "Excel", "WhatsApp Business", "Gmail & Outlook", "AWS", "PostgreSQL", "MongoDB", "REST APIs & webhooks"];
 
 const BENTO = [
   { n: "01", id: "workflow", photo: "svc-workflow" as PhotoName, h: "Business Workflow Automation", p: "Approvals, reconciliation, document handling and scheduled jobs that run themselves — with retries, idempotent writes and explicit approval steps where a person must decide.", t: ["Event triggers", "Scheduled jobs", "Approval routing", "Audit trail"], span: "lg:col-span-3" },
@@ -33,8 +33,7 @@ const BENTO = [
 
 const PRODUCT_CARDS: { photo: PhotoName; name: string; tag: string; status: string; live: boolean; desc: string; href: string; cta: string }[] = [
   { photo: "payroll-desk", name: "VOVIX Payroll", tag: "Payroll & compliance", status: "Early access", live: false, desc: "Managed payroll for Tamil Nadu factories: attendance to payslips, PF, ESI, PT, LWF and TDS, each filing with its proof.", href: "/payroll", cta: "Discover VOVIX Payroll" },
-  { photo: "oneview-phone", name: "VOVIX OneView", tag: "Conversational research", status: "Live", live: true, desc: "Structured research on NSE and BSE-listed companies, delivered inside WhatsApp.", href: "/products#oneview", cta: "Discover VOVIX OneView" },
-  { photo: "edge-desk", name: "VOVIX Edge", tag: "Quantitative technology", status: "Early access", live: false, desc: "Catalyst-driven forex decision support with risk controls on MetaTrader 5.", href: "https://edge.vovix.in/", cta: "Explore VOVIX Edge" },
+  { photo: "connect-phone", name: "VOVIX Connect", tag: "Customer conversations", status: "Early access", live: false, desc: "Answers your customers on WhatsApp in Tamil or English from your own catalogue, and hands over to you when it matters.", href: "/products#connect", cta: "Discover VOVIX Connect" },
 ];
 
 const PROCESS = [
@@ -95,7 +94,7 @@ export default function Home() {
             <SectionHead className="!mb-0" eyebrow="Our products" title="Software we build, run and maintain." />
             <Reveal><Button href="/products" variant="secondary">All products</Button></Reveal>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {PRODUCT_CARDS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.06}>
                 <a href={p.href} {...(/^https?:/.test(p.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -155,7 +154,7 @@ export default function Home() {
         <Section id="platform" tone="navy" className="overflow-hidden">
           <div aria-hidden className="gridfield-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
           <div className="relative mb-14 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-            <SectionHead dark className="!mb-0" eyebrow="The VOVIX platform" title="One automation engine. Three products. Your custom builds." />
+            <SectionHead dark className="!mb-0" eyebrow="The VOVIX platform" title="One automation engine. Two products. Your custom builds." />
             <Reveal><p className="text-pretty text-lead text-ink-onspec">Every VOVIX system runs on the same backbone — ingest, understand, validate, deliver and monitor. Our products prove it in production; your workflows get the same engineering.</p></Reveal>
           </div>
           <Reveal><PlatformDiagram /></Reveal>
