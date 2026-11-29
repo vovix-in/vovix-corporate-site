@@ -3,7 +3,9 @@ import { FileText, MessageCircle, LineChart, Database, Factory, MessageSquare, W
 /* Platform diagram (Figma: "Platform diagram").
    Inputs → one engine (5 stages) → what runs on it. The dashed
    connectors carry a moving dash so the flow reads left-to-right;
-   CSS only, and still under prefers-reduced-motion.                  */
+   CSS only, and still under prefers-reduced-motion.
+   Sits on a light section: only the engine panel is navy, so the one
+   dark block on the diagram is the thing the page is about.          */
 
 const INPUTS = [
   { i: FileText, h: "Documents", s: "Punch logs · statements · forms" },
@@ -35,27 +37,27 @@ function Connector() {
   );
 }
 
-const box = "flex items-center gap-3 rounded-card border border-white/10 bg-white/[0.04] px-4 py-3";
+const box = "flex items-center gap-3 rounded-card border border-line bg-white px-4 py-3";
 
 export function PlatformDiagram() {
   return (
     <div className="grid items-center gap-2 lg:grid-cols-[1fr_auto_1.45fr_auto_1fr] lg:gap-5">
       <div>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-onspec">Inputs</p>
+        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">Inputs</p>
         <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
           {INPUTS.map((x) => (
             <li key={x.h} className={box}>
-              <x.i size={17} className="shrink-0 text-brand-fill" aria-hidden />
+              <x.i size={17} className="shrink-0 text-brand-ink" aria-hidden />
               <span className="min-w-0">
-                <span className="block text-small font-semibold text-white">{x.h}</span>
-                <span className="block truncate font-mono text-[10.5px] text-ink-onspec">{x.s}</span>
+                <span className="block text-small font-semibold text-ink">{x.h}</span>
+                <span className="block truncate font-mono text-[10.5px] text-ink-muted">{x.s}</span>
               </span>
             </li>
           ))}
         </ul>
       </div>
       <Connector />
-      <div className="rounded-panel border-[1.5px] border-brand-fill bg-navy-raised p-5 shadow-[0_0_0_6px_rgba(9,165,76,0.08)] sm:p-6">
+      <div className="on-dark rounded-panel border-[1.5px] border-brand-fill bg-navy p-5 text-white shadow-[0_0_0_6px_rgba(9,165,76,0.08)] sm:p-6">
         <div className="mb-2 flex items-center justify-between">
           <p className="text-[17px] font-semibold text-white">VOVIX automation engine</p>
           <span className="flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-brand-fill">
@@ -74,16 +76,16 @@ export function PlatformDiagram() {
       </div>
       <Connector />
       <div>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-onspec">Runs in production as</p>
+        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">Runs in production as</p>
         <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
           {OUTPUTS.map((x) => (
             <li key={x.h}>
               <a href={x.href} {...(/^https?:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                 className={`${box} transition-colors hover:border-brand-fill/60 hover:bg-white/[0.07]`}>
-                <x.i size={17} className="shrink-0 text-brand-fill" aria-hidden />
+                 className={`${box} transition-colors hover:border-brand-fill/60 hover:bg-brand-wash`}>
+                <x.i size={17} className="shrink-0 text-brand-ink" aria-hidden />
                 <span className="min-w-0">
-                  <span className="block text-small font-semibold text-white">{x.h}</span>
-                  <span className="block truncate font-mono text-[10.5px] text-ink-onspec">{x.s}</span>
+                  <span className="block text-small font-semibold text-ink">{x.h}</span>
+                  <span className="block truncate font-mono text-[10.5px] text-ink-muted">{x.s}</span>
                 </span>
               </a>
             </li>

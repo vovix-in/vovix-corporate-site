@@ -37,9 +37,9 @@ export default function Platform() {
       actions={<><Button href="/payroll" size="lg" track="cta_click" place="platform_hero">See it run payroll <ArrowRight size={18} aria-hidden /></Button><Button href="/services" size="lg" variant="onDark">Build on it</Button></>}
     >
       {/* ═══ THE ENGINE ═══ */}
-      <Section id="engine" tone="navy" className="overflow-hidden">
-        <div aria-hidden className="gridfield-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-        <SectionHead dark eyebrow="How the engine works" title="Five stages, the same in every build."
+      <Section id="engine" tone="sub" className="overflow-hidden">
+        <div aria-hidden className="dotfield pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+        <SectionHead eyebrow="How the engine works" title="Five stages, the same in every build."
           lead="Payroll months, WhatsApp conversations and client workflows all pass through the same five stages. What changes is the data, not the discipline." />
         <Reveal><PlatformDiagram /></Reveal>
       </Section>
