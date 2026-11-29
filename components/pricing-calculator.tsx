@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Button, Chip } from "./ui";
 import { CONFIRMED, MIN_EMPLOYEES, MAX_EMPLOYEES, TIERS, ONBOARDING, GST_NOTE, rateFor, monthlyFor, inr } from "./pricing-data";
+import { track, secondsSinceLanding } from "@/lib/analytics";
 
 /* The one pricing card. A headcount slider turns the per-employee rate
    into the monthly figure a factory owner actually wants to see.       */
@@ -12,6 +13,17 @@ export function PricingCalculator() {
   const [n, setN] = useState(60);
   const rate = rateFor(n);
   const monthly = monthlyFor(n);
+  const started = useRef(false);
+
+  // The first move of the slider is both the start of the try-it and its
+  // first result: the monthly figure updates in place.
+  const onChange = (v: number) => {
+    setN(v);
+    if (started.current) return;
+    started.current = true;
+    track("tryit_started", { product: "payroll", tryit: "pricing_calculator" });
+    track("tryit_result_viewed", { product: "payroll", tryit: "pricing_calculator", seconds_since_landing: secondsSinceLanding() });
+  };
 
   return (
     <div className="overflow-hidden rounded-panel border border-line bg-white shadow-lifted">
@@ -35,7 +47,7 @@ export function PricingCalculator() {
               <output htmlFor="headcount" className="font-mono text-[15px] font-bold text-ink tnum">{n}</output>
             </div>
             <input id="headcount" type="range" min={MIN_EMPLOYEES} max={MAX_EMPLOYEES} step={1} value={n}
-                   onChange={(e) => setN(Number(e.target.value))}
+                   onChange={(e) => onChange(Number(e.target.value))}
                    className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-line accent-brand-fill" aria-valuetext={`${n} employees`} />
             <div className="mt-1.5 flex justify-between font-mono text-[10.5px] text-ink-muted"><span>{MIN_EMPLOYEES}</span><span>{MAX_EMPLOYEES}</span></div>
           </div>

@@ -2,13 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { ANALYTICS_CONFIGURED, CLARITY_ID, GA_ID, readConsent, writeConsent, onConsentChange, track, type Consent } from "@/lib/analytics";
+import { ANALYTICS_CONFIGURED, CLARITY_ID, GA_ID, readConsent, writeConsent, onConsentChange, track, captureJourney, visitorId, clearVisitorId, withJourney, type Consent } from "@/lib/analytics";
 
-/* Mounted once in the root layout. Three jobs:
+/* Mounted once in the root layout. Five jobs:
    1. Load GA4 and Clarity only after consent is granted.
-   2. Turn clicks on any element carrying data-event into track() calls,
+   2. Record the journey on every page load: page_viewed with source, ref
+      and language, and ref_visit on the first page that carried a ref.
+   3. Turn clicks on any element carrying data-event into track() calls,
       so CTAs are instrumented with an attribute instead of a handler.
-   3. Show the consent banner until the visitor has chosen.             */
+   4. Track WhatsApp links (whatsapp_clicked) and product signup links
+      (data-signup: the journey is appended to the href, then
+      product_signup_clicked fires) without per-link handlers.
+   5. Show the consent banner until the visitor has chosen.             */
 
 function loadScript(src: string) {
   if (document.querySelector(`script[src="${src}"]`)) return;
@@ -35,27 +40,56 @@ function enable() {
   }
 }
 
+// Once per page load, even when React StrictMode re-runs effects in development.
+let journeyTracked = false;
+
 export function Analytics() {
   const [consent, setConsent] = useState<Consent | null | "unknown">("unknown");
 
   useEffect(() => {
     const c = readConsent();
     setConsent(c);
-    if (c === "granted") enable();
-    return onConsentChange((next) => { setConsent(next); if (next === "granted") enable(); });
+    if (c === "granted") { enable(); visitorId(true); }
+    return onConsentChange((next) => {
+      setConsent(next);
+      if (next === "granted") { enable(); visitorId(true); } else clearVisitorId();
+    });
   }, []);
 
-  // Delegated CTA tracking: <a data-event="cta_click" data-place="hero">.
+  // Journey: one page_viewed per page load (the site navigates with full
+  // loads), plus ref_visit on the first page that carried a ref code.
+  useEffect(() => {
+    if (journeyTracked) return;
+    journeyTracked = true;
+    const j = captureJourney();
+    track("page_viewed", { page: location.pathname, source: j.source, ref: j.ref, lang: document.documentElement.lang || "en" });
+    if (j.newRef) track("ref_visit", { ref: j.ref, ref_source: j.refSource });
+  }, []);
+
+  // Delegated click tracking, one capture-phase listener:
+  //   <a data-event="cta_click" data-place="hero">   → that event, with its data-* as params
+  //   <a data-signup="payroll" href="https://…">     → href gains the journey, then product_signup_clicked
+  //   <a href="https://wa.me/…">                     → whatsapp_clicked
   useEffect(() => {
     const h = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-event]");
-      if (!el) return;
-      const { event, ...rest } = el.dataset;
-      const params: Record<string, string> = {};
-      for (const [k, v] of Object.entries(rest)) if (v !== undefined) params[k] = v;
-      params.label ||= (el.textContent ?? "").trim().slice(0, 60);
-      const href = el.getAttribute("href"); if (href) params.href = href;
-      track(event as Parameters<typeof track>[0], params);
+      const t = e.target as HTMLElement | null;
+      const el = t?.closest<HTMLElement>("[data-event]");
+      if (el) {
+        const { event, signup, ...rest } = el.dataset;
+        const params: Record<string, string> = {};
+        for (const [k, v] of Object.entries(rest)) if (v !== undefined) params[k] = v;
+        params.label ||= (el.textContent ?? "").trim().slice(0, 60);
+        const href = el.getAttribute("href"); if (href) params.href = href;
+        track(event as Parameters<typeof track>[0], params);
+      }
+      const signup = t?.closest<HTMLAnchorElement>("a[data-signup]");
+      if (signup) {
+        signup.href = withJourney(signup.href);
+        track("product_signup_clicked", { product: signup.dataset.signup ?? "", ref: captureJourney().ref, place: signup.dataset.place ?? "" });
+        return;
+      }
+      const wa = t?.closest<HTMLAnchorElement>('a[href*="wa.me/"], a[href*="whatsapp.com/"]');
+      if (wa) track("whatsapp_clicked", { page: location.pathname, place: wa.dataset.place ?? "" });
     };
     document.addEventListener("click", h, { capture: true });
     return () => document.removeEventListener("click", h, { capture: true });
