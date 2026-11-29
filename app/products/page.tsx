@@ -18,7 +18,7 @@ const ld = {
   "@context": "https://schema.org", "@type": "ItemList", name: "VOVIX products",
   itemListElement: [
     { "@type": "ListItem", position: 1, item: { "@type": "SoftwareApplication", name: "VOVIX Payroll", applicationCategory: "BusinessApplication", operatingSystem: "Web", url: `${SITE}/payroll`, description: "Managed payroll, statutory compliance and workforce operations for Tamil Nadu factories with 20 to 150 employees." } },
-    { "@type": "ListItem", position: 2, item: { "@type": "SoftwareApplication", name: "VOVIX Connect", applicationCategory: "BusinessApplication", operatingSystem: "WhatsApp", url: `${SITE}/products#connect`, description: "An AI agent that answers customer questions on WhatsApp in Tamil and English from the business's own catalogue, prices and hours, and hands over to a person when needed.", provider: { "@id": `${SITE}/#organization` } } },
+    { "@type": "ListItem", position: 2, item: { "@type": "SoftwareApplication", name: "VOVIX Connect", applicationCategory: "BusinessApplication", operatingSystem: "WhatsApp", url: `${SITE}/connect`, description: "An AI agent that answers customer questions on WhatsApp in Tamil and English from the business's own catalogue, prices and hours, and hands over to a person when needed.", provider: { "@id": `${SITE}/#organization` } } },
   ],
 };
 

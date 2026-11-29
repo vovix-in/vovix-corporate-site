@@ -17,3 +17,8 @@ export const whatsapp = (text: string = WHATSAPP_DEFAULT) =>
    instead, so there is never a dead link.                                 */
 export const PAYROLL_SIGNUP_URL = process.env.NEXT_PUBLIC_PAYROLL_SIGNUP_URL ?? "";
 export const PAYROLL_CHECK_FALLBACK = "/contact?topic=VOVIX+Payroll";
+
+/* Where the Connect try-it hands off: the Connect sign-up that takes a
+   business type and website link. Empty until the Connect repo serves it;
+   the card then opens WhatsApp with the same details instead.            */
+export const CONNECT_SIGNUP_URL = process.env.NEXT_PUBLIC_CONNECT_SIGNUP_URL ?? "";

@@ -20,7 +20,7 @@ import { whatsapp } from "@/lib/site";
 
 const PRODUCT_CARDS: { photo: PhotoName; name: string; tag: string; status: string; live: boolean; desc: string; href: string; cta: string }[] = [
   { photo: "payroll-desk", name: "VOVIX Payroll", tag: "Payroll & compliance", status: "Early access", live: false, desc: "Managed payroll for Tamil Nadu factories: attendance to payslips, PF, ESI, PT, LWF and TDS, each filing with its proof.", href: "/payroll", cta: "Try it: see a month run" },
-  { photo: "connect-phone", name: "VOVIX Connect", tag: "Customer conversations", status: "Early access", live: false, desc: "Answers your customers on WhatsApp in Tamil or English from your own catalogue, and hands over to you when it matters.", href: "/products#connect", cta: "Try it: watch a conversation" },
+  { photo: "connect-phone", name: "VOVIX Connect", tag: "Customer conversations", status: "Early access", live: false, desc: "Answers your customers on WhatsApp in Tamil or English from your own catalogue, and hands over to you when it matters.", href: "/connect", cta: "Try it: ask the demo agent" },
 ];
 
 const HOW = [

@@ -6,7 +6,7 @@ const COLS = [
   { h: "Products", links: [
     { l: "VOVIX Payroll", href: "/payroll" },
     { l: "Payroll pricing", href: "/payroll/pricing" },
-    { l: "VOVIX Connect", href: "/products#connect" },
+    { l: "VOVIX Connect", href: "/connect" },
     { l: "All products", href: "/products" },
   ]},
   { h: "Services", links: [

@@ -31,7 +31,7 @@ export const SHOWCASE = [
       "Runs on your WhatsApp Business number; nothing for customers to install",
       "Every conversation logged, so missed chats stop turning into missed sales",
     ],
-    cta: { l: "Talk to us about VOVIX Connect", href: "/contact?topic=VOVIX+Connect" },
+    cta: { l: "See VOVIX Connect", href: "/connect" },
     note: "Early access. Demo conversations use sample business data; no messages are sent to real customer numbers.",
   },
 ] as const;
