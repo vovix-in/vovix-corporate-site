@@ -9,7 +9,7 @@ import { Button, Logo } from "./ui";
 
 export const PRODUCTS = [
   { name: "VOVIX Payroll", desc: "Managed payroll and statutory compliance for Tamil Nadu factories", href: "/payroll", icon: Factory },
-  { name: "VOVIX Connect", desc: "Customer conversations answered on WhatsApp", href: "/products#connect", icon: MessageSquare },
+  { name: "VOVIX Connect", desc: "Customer conversations answered on WhatsApp", href: "/connect", icon: MessageSquare },
 ];
 
 const SERVICES = [

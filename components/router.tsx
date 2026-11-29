@@ -13,7 +13,7 @@ import { Section, Reveal } from "./ui";
 
 export const ROUTES = [
   { choice: "factory",           i: Factory,         h: "A factory",                              p: "Payroll run every month, every PF, ESI, PT, LWF and TDS filing proven.",           cta: "See VOVIX Payroll",      href: "/payroll" },
-  { choice: "whatsapp_business", i: MessageSquare,   h: "A business answering customers on WhatsApp", p: "An AI agent that replies in Tamil or English from your own catalogue, and hands over to you.", cta: "See VOVIX Connect", href: "/products#connect" },
+  { choice: "whatsapp_business", i: MessageSquare,   h: "A business answering customers on WhatsApp", p: "An AI agent that replies in Tamil or English from your own catalogue, and hands over to you.", cta: "See VOVIX Connect", href: "/connect" },
   { choice: "ca_firm",           i: FileSpreadsheet, h: "A CA firm or accounts team",             p: "Invoices and statements read into TallyPrime, with a review queue for anything uncertain.", cta: "See document intelligence", href: "/services#ai-docs" },
   { choice: "agency",            i: Workflow,        h: "An agency or product team",              p: "Custom automation and integrations, built direct or white-label under NDA.",        cta: "See engineering services", href: "/services" },
 ] as const;

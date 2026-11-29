@@ -20,7 +20,7 @@ const STAGES = [
 ];
 const OUTPUTS = [
   { i: Factory, h: "VOVIX Payroll", s: "Payroll → proven compliance", href: "/payroll" },
-  { i: MessageSquare, h: "VOVIX Connect", s: "Customer chats on WhatsApp", href: "/products#connect" },
+  { i: MessageSquare, h: "VOVIX Connect", s: "Customer chats on WhatsApp", href: "/connect" },
   { i: Workflow, h: "Your workflow", s: "Custom & white-label builds", href: "/services" },
 ];
 
