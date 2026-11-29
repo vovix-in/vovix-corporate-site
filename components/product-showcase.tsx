@@ -2,13 +2,13 @@
 
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Factory, MessageSquare, Activity, Check, ArrowRight } from "lucide-react";
+import { Factory, MessageSquare, Check, ArrowRight } from "lucide-react";
 import { Button, Chip } from "./ui";
-import { PayrollDemo, OneViewDemo, EdgeDemo } from "./product-demos";
+import { PayrollDemo, ConnectDemo } from "./product-demos";
 import { SHOWCASE } from "./product-data";
 
-const ICONS = { payroll: Factory, oneview: MessageSquare, edge: Activity } as const;
-const DEMOS = { payroll: PayrollDemo, oneview: OneViewDemo, edge: EdgeDemo } as const;
+const ICONS = { payroll: Factory, connect: MessageSquare } as const;
+const DEMOS = { payroll: PayrollDemo, connect: ConnectDemo } as const;
 
 export function ProductShowcase() {
   const [active, setActive] = useState(0);
@@ -32,7 +32,7 @@ export function ProductShowcase() {
   return (
     <div>
       <div role="tablist" aria-label="VOVIX products" onKeyDown={onKey}
-           className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0">
+           className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0">
         {SHOWCASE.map((t, i) => {
           const on = i === active;
           return (

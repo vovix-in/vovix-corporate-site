@@ -66,7 +66,7 @@ const orgLd = {
   knowsAbout: [
     "Business process automation", "AI document processing", "Document intelligence", "OCR",
     "TallyPrime integration", "Data engineering", "Data pipelines", "API integration",
-    "Workflow automation", "White-label software engineering", "MetaTrader 5 integration",
+    "Workflow automation", "White-label software engineering", "WhatsApp Business automation",
   ],
 };
 

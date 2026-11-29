@@ -5,8 +5,7 @@ const COLS = [
   { h: "Products", links: [
     { l: "VOVIX Payroll", href: "/payroll" },
     { l: "Payroll pricing", href: "/payroll/pricing" },
-    { l: "VOVIX OneView", href: "/products#oneview" },
-    { l: "VOVIX Edge", href: "https://edge.vovix.in/" },
+    { l: "VOVIX Connect", href: "/products#connect" },
     { l: "All products", href: "/products" },
   ]},
   { h: "Services", links: [
@@ -30,8 +29,6 @@ const DISCLAIMERS = [
   ["Photography", "Photographs on this site are illustrative scene-setters generated for VOVIX. They do not depict VOVIX employees, clients or premises."],
   ["Engagements", "VOVIX builds software to automate tasks and support operational decisions. Site content is general and not bespoke professional, legal or tax advice unless separately agreed. Outcomes depend on your process, volume and adoption."],
   ["VOVIX Payroll", "Vovix prepares payroll and statutory workings from the data your business provides and does not hold or move funds. Amounts should be reviewed and approved by you before payment or filing. Statutory workings are not a substitute for advice from your auditor or labour consultant."],
-  ["VOVIX OneView", "Informational and educational only — not investment advice. VOVIX is not registered with SEBI as an investment adviser or research analyst. Verify data with exchanges and filings before any trading or allocation decision."],
-  ["VOVIX Edge", "Trading foreign exchange carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. VOVIX Edge does not guarantee profits or protect against losses. You are solely responsible for your trading decisions."],
 ];
 
 const ext = (h: string) => (/^https?:\/\//.test(h) ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -44,7 +41,7 @@ export function Footer() {
           <div>
             <a href="/" aria-label="VOVIX home" className="inline-block"><Logo height={60} /></a>
             <p className="mt-4 max-w-[38ch] text-small text-ink-secondary">
-              VOVIX Private Limited engineers intelligent automation, AI document processing and connected data systems — and runs three products of its own.
+              VOVIX Private Limited engineers intelligent automation, AI document processing and connected data systems — and runs two products of its own.
             </p>
             <ul className="mt-5 space-y-2.5 text-small">
               <li><a href="mailto:admin@vovix.in" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand-ink"><Mail size={15} className="text-brand-ink" aria-hidden />admin@vovix.in</a></li>

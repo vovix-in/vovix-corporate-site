@@ -1,4 +1,4 @@
-import { FileText, MessageCircle, LineChart, Database, Factory, MessageSquare, Activity, Workflow } from "lucide-react";
+import { FileText, MessageCircle, LineChart, Database, Factory, MessageSquare, Workflow } from "lucide-react";
 
 /* Platform diagram (Figma: "Platform diagram").
    Inputs → one engine (5 stages) → what runs on it. The dashed
@@ -15,13 +15,12 @@ const STAGES = [
   ["01", "Ingest", "Inbox, upload, API, schedule"],
   ["02", "Understand", "OCR, AI extraction, classification"],
   ["03", "Validate", "Business rules, confidence, human review"],
-  ["04", "Deliver", "Bank files, challans, WhatsApp, MT5, webhooks"],
+  ["04", "Deliver", "Bank files, challans, WhatsApp replies, webhooks"],
   ["05", "Monitor", "Logs, retries, alerts, audit trail"],
 ];
 const OUTPUTS = [
   { i: Factory, h: "VOVIX Payroll", s: "Payroll → proven compliance", href: "/payroll" },
-  { i: MessageSquare, h: "VOVIX OneView", s: "Research on WhatsApp", href: "/products#oneview" },
-  { i: Activity, h: "VOVIX Edge", s: "Risk-controlled forex on MT5", href: "https://edge.vovix.in/" },
+  { i: MessageSquare, h: "VOVIX Connect", s: "Customer chats on WhatsApp", href: "/products#connect" },
   { i: Workflow, h: "Your workflow", s: "Custom & white-label builds", href: "/services" },
 ];
 

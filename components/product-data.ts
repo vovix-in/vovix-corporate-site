@@ -1,6 +1,6 @@
 /* Shared product copy — server-safe (no "use client"), used by the
    homepage showcase and the /products page. Claims here are checked
-   against payroll.vovix.in and edge.vovix.in; keep them in sync. */
+   against payroll.vovix.in and the Connect product; keep them in sync. */
 export const SHOWCASE = [
   {
     id: "payroll", name: "VOVIX Payroll", tag: "Payroll & compliance",
@@ -19,34 +19,19 @@ export const SHOWCASE = [
     note: "Vovix does not hold or move funds and does not file on government portals by API. Statutory files are prepared for your business to pay and upload; your DSC stays with you.",
   },
   {
-    id: "oneview", name: "VOVIX OneView", tag: "Conversational research",
-    status: "Live", live: true,
-    title: "Company research, delivered as a conversation on WhatsApp.",
-    body: "Ask about any NSE or BSE-listed company and get a structured financial tear-sheet back in the chat — no separate app, no dashboard to learn.",
-    flow: ["Ask", "Retrieve", "Analyse", "Summarise", "Follow up"],
-    points: [
-      "Plain-language questions about listed Indian companies",
-      "Fundamentals, valuation, growth and technicals in one structured report",
-      "Follow-up questions answered in the context of the company",
-      "Runs inside the chat app your users already have",
-      "Every report carries a disclaimer — information, not investment advice",
-    ],
-    cta: { l: "Discover VOVIX OneView", href: "/products#oneview" },
-  },
-  {
-    id: "edge", name: "VOVIX Edge", tag: "Quantitative technology",
+    id: "connect", name: "VOVIX Connect", tag: "Customer conversations",
     status: "Early access", live: false,
-    title: "Decision support and execution for forex, with the brakes built in.",
-    body: "Monitors economic catalysts and market context, issues a signal only when a setup qualifies, and can execute on a connected MetaTrader 5 account under strict risk boundaries.",
-    flow: ["Monitor", "Evaluate", "Qualify", "Execute", "Journal"],
+    title: "Answer every customer on WhatsApp, in Tamil or English, without losing the thread.",
+    body: "An AI agent that answers your customers' questions on WhatsApp from your own catalogue, prices and hours, in the language they write in, and hands the conversation to you the moment it needs a person.",
+    flow: ["Message", "Understand", "Answer", "Hand off", "Follow up"],
     points: [
-      "7 major pairs plus gold, monitored 24/5 across Asia, London and New York",
-      "Each catalyst evaluated against live context — most candidates are rejected",
-      "Advisory by default; optional automated execution on your MT5 account",
-      "Pre-event blackouts, automated exit management and a kill switch for automation",
-      "Every signal logged and measured against real market outcomes",
+      "Replies in Tamil or English, matching the language the customer writes in",
+      "Answers come from your catalogue, prices, hours and policies, not from guesswork",
+      "A person takes over with one tap, with the whole thread attached",
+      "Runs on your WhatsApp Business number; nothing for customers to install",
+      "Every conversation logged, so missed chats stop turning into missed sales",
     ],
-    cta: { l: "Explore VOVIX Edge", href: "https://edge.vovix.in/" },
-    note: "Forex trading carries a high level of risk. VOVIX Edge does not promise profits or protect against losses.",
+    cta: { l: "Talk to us about VOVIX Connect", href: "/contact?topic=VOVIX+Connect" },
+    note: "Early access. Demo conversations use sample business data; no messages are sent to real customer numbers.",
   },
 ] as const;
