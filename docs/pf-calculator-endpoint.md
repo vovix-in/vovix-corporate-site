@@ -87,7 +87,25 @@ Behaviour
   for the limit, and that is not kept past the window.
 - Versioned under `/v1/`; a rate change is not a version change.
 
-## Site side (this repo)
+## Site side (this repo) — built 29 Nov 2026
+
+`components/pf-estimate.tsx` on /payroll (#pf-estimate), with `lib/pf-estimate.ts`
+as the client. Behaviour as planned below, with two additions:
+
+- Until `NEXT_PUBLIC_PAYROLL_API` is set, or when the endpoint fails, the card
+  estimates from the published EPF scheme rates in `lib/pf-estimate.ts`
+  (`source: "published-rates"`), says so under "Assumptions", and never
+  claims the number came from VOVIX Payroll. `FALLBACK = false` turns that
+  off and shows "unavailable" instead. Once the endpoint is live the
+  published-rates path should go, so the site has one source of numbers.
+- The "extra PF" open question is answered by showing both: the cost today
+  as the big number, and the ₹21,000-ceiling scenario as a difference line.
+- The hand-off button uses `NEXT_PUBLIC_PAYROLL_SIGNUP_URL` with
+  `signup="payroll"`; while empty it goes to the walkthrough form.
+- "Send me this" offers WhatsApp (wa.me with the estimate prefilled) and
+  email (contact API, mail-app fallback). Both fire `result_sent`.
+
+Original plan:
 
 - A client component on /payroll calls the endpoint on input change,
   debounced, and renders the result; the first result fires
