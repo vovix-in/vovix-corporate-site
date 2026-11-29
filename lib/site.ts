@@ -10,3 +10,10 @@ export const WHATSAPP_DEFAULT = "Hi Vovix, I run a ______ and would like to know
    whatsapp_clicked by the analytics layer; no handler needed.            */
 export const whatsapp = (text: string = WHATSAPP_DEFAULT) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+/* Where the Payroll try-it hands off: the shadow-payroll ("free check of
+   last month's payroll") flow on payroll.vovix.in. Empty until the Payroll
+   repo serves it; the card then sends visitors to the walkthrough form
+   instead, so there is never a dead link.                                 */
+export const PAYROLL_SIGNUP_URL = process.env.NEXT_PUBLIC_PAYROLL_SIGNUP_URL ?? "";
+export const PAYROLL_CHECK_FALLBACK = "/contact?topic=VOVIX+Payroll";

@@ -11,7 +11,7 @@ repos. The event names follow the PLG spec's "Events to track" table.
 |---|---|---|---|
 | `page_viewed` | site | every page load | `page`, `source`, `ref`, `lang` |
 | `router_selected` | site | a "What do you run?" tile is picked | `choice` |
-| `tryit_started` | site | a try-it begins (today: pricing calculator, scope builder) | `product`, `tryit` |
+| `tryit_started` | site | a try-it begins (today: PF estimate, pricing calculator, scope builder) | `product`, `tryit` |
 | `tryit_result_viewed` | site | first result shown, the site's aha | `product`, `tryit`, `seconds_since_landing` |
 | `result_sent` | site | "Send me this" completed | `product`, `channel` (`whatsapp` or `email`) |
 | `product_signup_clicked` | site | a link with `data-signup` is clicked | `product`, `ref`, `place` |

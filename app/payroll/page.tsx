@@ -5,6 +5,7 @@ import { Button, Reveal, Section, SectionHead, Chip } from "@/components/ui";
 import { PayrollDemo } from "@/components/product-demos";
 import { PayrollStages } from "@/components/payroll-stages";
 import { ContactForm } from "@/components/contact-form";
+import { PfEstimate } from "@/components/pf-estimate";
 import { Plus } from "lucide-react";
 import { SCHEDULER_URL } from "@/lib/analytics";
 
@@ -94,9 +95,16 @@ export default function Payroll() {
         lead="Managed payroll, compliance and workforce operations for Tamil Nadu factories with 20 to 150 employees. Vovix runs the month, the owner approves, and PF, ESI, PT, LWF and TDS each carry their own evidence."
         actions={<>
           <Button href="/contact?topic=VOVIX+Payroll" size="lg" track="cta_click" place="payroll_hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
-          <Button href="/payroll/pricing" size="lg" variant="onDark" track="cta_click" place="payroll_hero">See pricing</Button>
+          <Button href="#pf-estimate" size="lg" variant="onDark" track="cta_click" place="payroll_hero">Estimate your PF cost</Button>
         </>}
       >
+        {/* ═══ TRY IT — PF estimate (PLG spec: the Payroll aha) ═══ */}
+        <Section id="pf-estimate" className="!py-14 md:!py-20">
+          <SectionHead className="!mb-8 md:!mb-10" eyebrow="Try it first" title="What does PF cost your plant each month?"
+            lead="Most owners have never seen the employer share added up for the whole plant, or what the long-discussed ceiling change would do to it. Two answers and you have both." />
+          <Reveal><PfEstimate /></Reveal>
+        </Section>
+
         {/* ═══ WHO IT'S FOR ═══ */}
         <Section id="for" tone="sub" className="!py-14 md:!py-20">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
