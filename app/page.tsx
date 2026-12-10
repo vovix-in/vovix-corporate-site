@@ -9,7 +9,7 @@ import { HeroPayroll } from "@/components/hero-payroll";
 import { VisitorRouter } from "@/components/router";
 import { Photo, type PhotoName } from "@/components/photo";
 import { ProductShowcase } from "@/components/product-showcase";
-import { whatsapp } from "@/lib/site";
+import { whatsapp, PAYROLL_BOOK_URL } from "@/lib/site";
 import { approvedCases } from "@/lib/case-studies";
 
 /* Homepage — v7. The PLG spec's list, in its order: payroll-first hero
@@ -182,7 +182,7 @@ export default function Home() {
                 <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">One message on WhatsApp, in Tamil or English. A person replies, usually within one business day, and says plainly if we are not the right fit.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={whatsapp()} size="lg" place="home_final_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
-                  <Button href="/contact?topic=VOVIX+Payroll" size="lg" variant="onDark" track="cta_click" place="home_final_cta">Book a walkthrough</Button>
+                  <Button href={PAYROLL_BOOK_URL} external={false} size="lg" variant="onDark" signup="payroll" place="home_final_cta">Book a payroll walkthrough</Button>
                 </div>
                 <p className="mt-4 text-[12.5px] text-white/55">Prefer email? <a href="mailto:admin@vovix.in" className="font-semibold text-white/80 hover:text-brand-fill">admin@vovix.in</a> · Mon–Sat, IST.</p>
               </div>

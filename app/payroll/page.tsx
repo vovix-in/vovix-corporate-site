@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, X, Factory, Fingerprint, ClipboardList, Users, Server, Lock, UserCheck, FileCheck2, Mail, Phone } from "lucide-react";
+import { ArrowRight, Check, X, Factory, Fingerprint, ClipboardList, Users, Server, Lock, UserCheck, FileCheck2, Mail, Phone, MessageCircle } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Button, Reveal, Section, SectionHead, Chip } from "@/components/ui";
 import { PayrollDemo } from "@/components/product-demos";
 import { PayrollStages } from "@/components/payroll-stages";
-import { ContactForm } from "@/components/contact-form";
 import { PfEstimate } from "@/components/pf-estimate";
 import { Plus } from "lucide-react";
-import { SCHEDULER_URL } from "@/lib/analytics";
+import { whatsapp, PAYROLL_BOOK_URL } from "@/lib/site";
 
 /* /payroll — the VOVIX Payroll pillar page (v6 plan, step 2).
    Shape: hero → who it's for → five-stage block → live demo →
@@ -67,7 +66,7 @@ const FAQ: [string, string][] = [
   ["What size of factory is this built for?", "Tamil Nadu factories with 20 to 150 employees, biometric attendance and shift work. Larger plants and multi-state employers are not the current focus."],
   ["Where is our data stored, and who can see it?", "On AWS in the Mumbai region, one isolated tenant per factory, encrypted at rest and in transit. Vovix operators see only the tenant they work on, and every action is in the audit trail."],
   ["Is this a replacement for our auditor or labour consultant?", "No. VOVIX Payroll prepares workings from the data your business provides. Amounts should be reviewed and approved by you before payment or filing, and the workings are not a substitute for professional advice."],
-  ["What does it cost?", "One plan, priced per employee per month with everything included, plus a one-time onboarding fee. The pricing page has the tiers and a calculator; the exact figure for your plant is confirmed in writing after the walkthrough."],
+  ["What does it cost?", "Priced per person paid in the month with everything included and no setup fee, or a flat founder plan for the first factories to join. The pricing page has both plans and a calculator; the figure for your plant is confirmed in writing after the walkthrough."],
   ["How do we start?", "Book a walkthrough. We go through one real month with your attendance data and show what the run, the approval screen and the proof ledger look like for your plant. Early access means we onboard a few factories at a time."],
 ];
 
@@ -95,7 +94,7 @@ export default function Payroll() {
         title="Your factory's payroll, run every month. Every filing proven."
         lead="Managed payroll, compliance and workforce operations for Tamil Nadu factories with 20 to 150 employees. Vovix runs the month, the owner approves, and PF, ESI, PT, LWF and TDS each carry their own evidence."
         actions={<>
-          <Button href="/contact?topic=VOVIX+Payroll" size="lg" track="cta_click" place="payroll_hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
+          <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="payroll_hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
           <Button href="#pf-estimate" size="lg" variant="onDark" track="cta_click" place="payroll_hero">Estimate your PF cost</Button>
         </>}
       >
@@ -246,12 +245,27 @@ export default function Payroll() {
                   })}
                 </dl>
                 <p className="mt-4 text-[12.5px] text-white/55">Typical first reply within one business day (IST, Mon–Fri).</p>
-                {SCHEDULER_URL && (
-                  <Button href="/contact?topic=VOVIX+Payroll#schedule" variant="onDark" className="mt-5" track="cta_click" place="payroll_cta">Pick a time on the calendar <ArrowRight size={16} aria-hidden /></Button>
-                )}
               </div>
-              <div className="rounded-panel border border-white/10 bg-white/[0.04] p-5 sm:p-7">
-                <ContactForm dark defaultTopic="VOVIX Payroll" />
+              <div className="rounded-panel border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+                <p className="eyebrow-dark">On the Payroll site</p>
+                <h3 className="mt-3 text-balance text-[clamp(22px,2.4vw,28px)] font-semibold leading-tight tracking-[-0.02em]">See your own month in VOVIX Payroll.</h3>
+                <p className="mt-3 text-small text-ink-onspec">The booking form takes two minutes: your name, company, how many people are on the payroll and how payroll is done today. No calendar to fight with.</p>
+                <ol className="mt-6 space-y-3">
+                  {[
+                    ["Send the request", "On payroll.vovix.in, where the walkthrough is run."],
+                    ["We confirm a slot", "Within one business day, by email or WhatsApp."],
+                    ["Bring one real month", "Attendance exports and last month's challans are enough."],
+                  ].map(([h, p], i) => (
+                    <li key={h} className="flex gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-fill/40 bg-brand-fill/10 font-mono text-[11px] font-bold text-brand-bright">{i + 1}</span>
+                      <span><span className="block text-small font-semibold text-white">{h}</span><span className="block text-[13px] text-ink-onspec">{p}</span></span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="payroll_cta">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
+                  <Button href={whatsapp("Hi Vovix, I run a factory with ______ people and want a payroll walkthrough.")} size="lg" variant="onDark" place="payroll_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
+                </div>
               </div>
             </div>
           </div>

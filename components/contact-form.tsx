@@ -19,6 +19,9 @@ const TOPICS = [
   "VOVIX Payroll", "VOVIX Connect", "Something else",
 ];
 
+/* The button says what the visitor is asking for. */
+const SUBMIT: Record<string, string> = { "VOVIX Payroll": "Request a payroll walkthrough", "VOVIX Connect": "Request a Connect walkthrough" };
+
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; defaultTopic?: string }) {
@@ -48,7 +51,7 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
       (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
-    const subject = `Project enquiry — ${v("topic")}${v("company") ? ` — ${v("company")}` : ""}`;
+    const subject = `${v("topic").startsWith("VOVIX") ? "Walkthrough request" : "Project enquiry"} — ${v("topic")}${v("company") ? ` — ${v("company")}` : ""}`;
     const lines = [`Name: ${v("name")}`, `Email: ${v("email")}`];
     if (v("company")) lines.push(`Company: ${v("company")}`);
     lines.push(`Topic: ${v("topic")}`, "", v("message"));
@@ -120,7 +123,7 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
-        <Button type="submit" size="lg" disabled={state === "sending"}><Mail size={17} aria-hidden /> {state === "sending" ? "Sending…" : "Discuss Your Project"}</Button>
+        <Button type="submit" size="lg" disabled={state === "sending"}><Mail size={17} aria-hidden /> {state === "sending" ? "Sending…" : SUBMIT[topic] ?? "Discuss Your Project"}</Button>
         <p id="form-note" className={`text-[12.5px] leading-snug ${dark ? "text-white/60" : "text-ink-muted"}`}>
           Sends this message straight to {TO}. We reply to the email you enter.
         </p>

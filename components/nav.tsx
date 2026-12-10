@@ -6,6 +6,7 @@ import {
   Workflow, ScanText, Database, Plug, Radar, LayoutDashboard, Layers,
 } from "lucide-react";
 import { Button, Logo } from "./ui";
+import { PAYROLL_BOOK_URL } from "@/lib/site";
 
 export const PRODUCTS = [
   { name: "VOVIX Payroll", desc: "Managed payroll and statutory compliance for Tamil Nadu factories", href: "/payroll", icon: Factory },
@@ -22,9 +23,9 @@ const SERVICES = [
   { name: "White-label automation", href: "/services#white-label", icon: Layers },
 ];
 
-const LINKS: [string, string][] = [["Pricing", "/payroll/pricing"], ["Platform", "/platform"], ["Company", "/about"]];
+const LINKS: [string, string][] = [["Payroll pricing", "/payroll/pricing"], ["Platform", "/platform"], ["Company", "/about"]];
 const PAYROLL = "/payroll";
-const WALKTHROUGH = "/contact?topic=VOVIX+Payroll";
+const WALKTHROUGH = PAYROLL_BOOK_URL;
 const isExt = (h: string) => /^https?:\/\//.test(h);
 const ext = (h: string) => (isExt(h) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
@@ -115,7 +116,7 @@ export function Navbar() {
 
             <div className="hidden items-center gap-4 lg:flex xl:gap-5">
               <a href="/contact" className="hidden whitespace-nowrap text-[15px] font-medium text-ink-secondary hover:text-ink xl:inline">Discuss a project</a>
-              <Button href={WALKTHROUGH} size="sm" className="whitespace-nowrap !px-4 !py-2.5" track="cta_click" place="nav">Book a walkthrough</Button>
+              <Button href={WALKTHROUGH} external={false} size="sm" className="whitespace-nowrap !px-4 !py-2.5" signup="payroll" place="nav">Book a walkthrough</Button>
             </div>
 
             <button ref={toggleRef} className="-mr-2 flex h-11 w-11 items-center justify-center rounded-control text-ink lg:hidden"
@@ -195,7 +196,7 @@ export function Navbar() {
             {[["Services", "/services"], ...LINKS, ["Contact", "/contact"]].map(([l, h]) => (
               <a key={l} href={h} onClick={() => setSheet(false)} className="py-3 text-body font-semibold text-ink">{l}</a>
             ))}
-            <Button href={WALKTHROUGH} size="lg" className="mt-4 w-full" track="cta_click" place="nav_mobile">Book a payroll walkthrough</Button>
+            <Button href={WALKTHROUGH} external={false} size="lg" className="mt-4 w-full" signup="payroll" place="nav_mobile">Book a payroll walkthrough</Button>
             <Button href="/contact" size="lg" variant="secondary" className="mt-3 w-full">Discuss a project</Button>
           </div>
         </div>
