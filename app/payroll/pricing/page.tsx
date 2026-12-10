@@ -4,20 +4,20 @@ import { PageShell } from "@/components/page-shell";
 import { Button, Reveal, Section, SectionHead } from "@/components/ui";
 import { PricingCalculator } from "@/components/pricing-calculator";
 import { ContactForm } from "@/components/contact-form";
-import { CONFIRMED, CURRENCY, MIN_EMPLOYEES, MAX_EMPLOYEES, TIERS, ONBOARDING, INCLUDED, NOT_INCLUDED, FAQ, inr } from "@/components/pricing-data";
+import { CONFIRMED, CURRENCY, RATE, MIN_MONTHLY, FOUNDER, SOURCE_DATE, INCLUDED, NOT_INCLUDED, FAQ, inr } from "@/components/pricing-data";
 
 /* /payroll/pricing — v6 plan step 4. One plan, priced per employee per
    month, with a headcount calculator. Factory owners compare on exactly
    this number, so it is the first thing on the page.                   */
 
 const SITE = "https://www.vovix.in";
-const from = TIERS[TIERS.length - 1].rate;
+const from = RATE;
 
 export const metadata: Metadata = {
   title: `VOVIX Payroll pricing — from ${inr(from)} per employee per month`,
-  description: `Managed payroll and statutory compliance for Tamil Nadu factories, priced per employee per month. One plan, everything included: attendance to payslips, PF, ESI, PT, LWF and TDS with proof, registers and the inspector pack. Minimum ${MIN_EMPLOYEES} employees.`,
+  description: `Managed payroll and statutory compliance for Tamil Nadu factories, priced per employee per month. One plan, everything included: attendance to payslips, PF, ESI, PT, LWF and TDS with proof, registers and the inspector pack. Minimum ${inr(MIN_MONTHLY)} a month, no setup fee.`,
   alternates: { canonical: "/payroll/pricing" },
-  openGraph: { title: "VOVIX Payroll pricing", description: `One plan, per employee per month, from ${inr(from)}. Minimum ${MIN_EMPLOYEES} employees.`, url: `${SITE}/payroll/pricing` },
+  openGraph: { title: "VOVIX Payroll pricing", description: `${inr(from)} per employee per month, or a flat ${inr(FOUNDER.price)} founder plan. No setup fee.`, url: `${SITE}/payroll/pricing` },
 };
 
 const COMPARE: { row: string; sw: string | boolean; ca: string | boolean; vx: string | boolean }[] = [
@@ -54,14 +54,14 @@ export default function Pricing() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageShell eyebrow="VOVIX Payroll · Pricing"
         title="One plan. Per employee, per month. Everything included."
-        lead={`No modules, no per-filing fees, no surprise at the inspector's visit. From ${inr(from)} per employee per month for Tamil Nadu factories with ${MIN_EMPLOYEES} to ${MAX_EMPLOYEES} employees.`}>
+        lead={`No modules, no per-filing fees, no setup fee. ${inr(from)} per employee per month, or a flat ${inr(FOUNDER.price)} a month founder plan for the first ${FOUNDER.factories} factories to join.`}>
 
         {/* ═══ THE CARD ═══ */}
         <Section className="!pt-0">
           <Reveal><PricingCalculator /></Reveal>
           {!CONFIRMED && (
             <p className="mx-auto mt-5 max-w-[70ch] text-center text-[12.5px] leading-relaxed text-ink-muted">
-              Early-access pricing is indicative. The exact figure for your plant is confirmed in writing after the walkthrough, before anything is signed, and is then locked for 12 months.
+              These are the prices published on payroll.vovix.in as of {SOURCE_DATE}. The figure for your plant is confirmed in writing after the walkthrough, before anything is signed.
             </p>
           )}
         </Section>
@@ -94,8 +94,8 @@ export default function Pricing() {
         {/* ═══ ONBOARDING ═══ */}
         <Section id="onboarding">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 [&>*]:min-w-0">
-            <SectionHead className="!mb-0" eyebrow="Getting started" title={`${inr(ONBOARDING)} once, and the first month is already checked.`}
-              lead="Onboarding is a fixed fee and a fixed sequence. By the time you approve your first live month, it has already been run in parallel against the previous one." />
+            <SectionHead className="!mb-0" eyebrow="Getting started" title="No setup fee, and the first month is already checked."
+              lead="Getting started is free and follows a fixed sequence. By the time you approve your first live month, it has already been run in parallel against the previous one." />
             <Reveal>
               <ol className="grid gap-4 sm:grid-cols-2">
                 {[
@@ -177,7 +177,7 @@ export default function Pricing() {
               <div>
                 <p className="eyebrow-dark">Get a written quote</p>
                 <h2 className="mt-5 text-balance text-[clamp(30px,3.8vw,44px)] font-semibold leading-[1.08] tracking-[-0.03em]">Tell us your headcount. We send the number.</h2>
-                <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">Put your employee count and shift pattern in the message. You get the monthly fee, the onboarding fee and what the first month looks like, in writing, within one business day.</p>
+                <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">Put your employee count and shift pattern in the message. You get the monthly fee on both plans and what the first month looks like, in writing, within one business day.</p>
                 <Button href="/payroll" variant="onDark" className="mt-8" track="cta_click" place="pricing_cta">What a month looks like <ArrowRight size={16} aria-hidden /></Button>
               </div>
               <div className="rounded-panel border border-white/10 bg-white/[0.04] p-5 sm:p-7">

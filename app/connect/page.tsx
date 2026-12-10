@@ -204,7 +204,7 @@ export default function Connect() {
               <p className="mt-4 text-pretty text-lead text-ink-onspec">We will show you the reply VOVIX Connect would give, from your own catalogue, before you commit to anything.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button href={whatsapp("Hi Vovix, my customers keep asking: ______. I want to see how VOVIX Connect would answer it.")} size="lg" place="connect_cta">WhatsApp us the question</Button>
-                <Button href="/contact?topic=VOVIX+Connect" size="lg" variant="onDark" track="cta_click" place="connect_cta">Book a walkthrough</Button>
+                <Button href="/contact?topic=VOVIX+Connect#form" size="lg" variant="onDark" track="cta_click" place="connect_cta">Book a walkthrough</Button>
               </div>
             </div>
           </div>

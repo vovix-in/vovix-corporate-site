@@ -1,4 +1,5 @@
 import type { PhotoName } from "@/components/photo";
+import { PAYROLL_BOOK_URL } from "@/lib/site";
 
 /* Customer stories ("case studies" in the PLG spec).
 
@@ -117,8 +118,10 @@ export const publishedCases = () => CASES.filter((c) => c.status === "approved" 
 export const approvedCases = () => CASES.filter((c) => c.status === "approved");
 export const caseBySlug = (slug: string) => publishedCases().find((c) => c.slug === slug);
 
-/* Where "Book a call" goes for a story: the contact form with the topic preselected. */
+/* Where "Book a call" goes for a story: the Payroll booking page for payroll
+   stories, otherwise the contact form with the topic preselected.        */
 export const caseContactHref = (c: CaseStudy) => {
-  const topic = c.product === "payroll" ? "VOVIX Payroll" : c.product === "connect" ? "VOVIX Connect" : "Workflow automation";
-  return `/contact?topic=${encodeURIComponent(topic).replace(/%20/g, "+")}`;
+  if (c.product === "payroll") return PAYROLL_BOOK_URL;
+  const topic = c.product === "connect" ? "VOVIX Connect" : "Workflow automation";
+  return `/contact?topic=${encodeURIComponent(topic).replace(/%20/g, "+")}#form`;
 };

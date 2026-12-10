@@ -11,12 +11,19 @@ export const WHATSAPP_DEFAULT = "Hi Vovix, I run a ______ and would like to know
 export const whatsapp = (text: string = WHATSAPP_DEFAULT) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
+/* Where "Book a payroll walkthrough" goes: the booking page on the product
+   site, which asks the right questions (headcount, how payroll is done
+   today) and replies with a slot. The corporate contact form stays for
+   engineering projects. Links carrying signup="payroll" get the journey
+   (src, ref, vid) appended and fire product_signup_clicked.              */
+export const PAYROLL_BOOK_URL = "https://payroll.vovix.in/book-demo";
+
 /* Where the Payroll try-it hands off: the shadow-payroll ("free check of
    last month's payroll") flow on payroll.vovix.in. Empty until the Payroll
-   repo serves it; the card then sends visitors to the walkthrough form
+   repo serves it; the card then sends visitors to the booking page
    instead, so there is never a dead link.                                 */
 export const PAYROLL_SIGNUP_URL = process.env.NEXT_PUBLIC_PAYROLL_SIGNUP_URL ?? "";
-export const PAYROLL_CHECK_FALLBACK = "/contact?topic=VOVIX+Payroll";
+export const PAYROLL_CHECK_FALLBACK = PAYROLL_BOOK_URL;
 
 /* Where the Connect try-it hands off: the Connect sign-up that takes a
    business type and website link. Empty until the Connect repo serves it;
