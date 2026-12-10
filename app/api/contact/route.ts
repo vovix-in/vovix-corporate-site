@@ -75,14 +75,24 @@ export async function POST(req: Request) {
   const company = oneLine(data.company, 160);
   const topic = oneLine(data.topic, 80) || "General";
   const message = String(data.message ?? "").trim().slice(0, 5000);
-  if (!name || !EMAIL_RE.test(email) || message.length < 20) {
+  // A walkthrough request is complete without a message; a project enquiry is not.
+  const walkthrough = topic.startsWith("VOVIX");
+  if (!name || !EMAIL_RE.test(email) || (!walkthrough && message.length < 20)) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
   }
+  const extra: [string, string][] = [
+    ["People on the payroll", oneLine(data.headcount, 40)],
+    ["Payroll today", oneLine(data.payroll_today, 80)],
+    ["Business type", oneLine(data.business_type, 80)],
+    ["Link", oneLine(data.link, 300)],
+  ];
 
-  const subject = `Project enquiry — ${topic}${company ? ` — ${company}` : ""}`;
+  const subject = `${walkthrough ? "Walkthrough request" : "Project enquiry"} — ${topic}${company ? ` — ${company}` : ""}`;
   const lines = [`Name: ${name}`, `Email: ${email}`];
   if (company) lines.push(`Company: ${company}`);
-  lines.push(`Topic: ${topic}`, "", message, "", "—", "Sent from the contact form on www.vovix.in");
+  lines.push(`Topic: ${topic}`);
+  for (const [k, val] of extra) if (val) lines.push(`${k}: ${val}`);
+  lines.push("", message || "(no message)", "", "—", "Sent from the contact form on www.vovix.in");
 
   const mime = [
     `From: VOVIX Website <${TO}>`,
