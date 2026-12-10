@@ -13,10 +13,10 @@ export const SHOWCASE = [
       "Maker–checker by design: Vovix prepares, the owner approves, nothing is paid without sign-off",
       "A seven-state proof ledger per filing: a challan counts as done only when the bank debit matches it",
       "Tamil Nadu Factories Rules registers and an inspector-ready proof pack generated from payroll data",
-      "Tamil-first employee app with offline payslips; bank files and challans are yours to pay and upload",
+      "Tamil-first employee app with offline payslips; salaries and challans are paid from your own bank",
     ],
     cta: { l: "Talk to us about VOVIX Payroll", href: "/contact" },
-    note: "Vovix does not hold or move funds and does not file on government portals by API. Statutory files are prepared for your business to pay and upload; your DSC stays with you.",
+    note: "Vovix uploads the PF and ESI files on the EPFO and ESIC portals with your written authorisation, never by API. Your business pays salaries and every challan from its own bank; Vovix does not hold or move funds, and your DSC stays with you.",
   },
   {
     id: "connect", name: "VOVIX Connect", tag: "Customer conversations",

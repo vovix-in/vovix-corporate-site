@@ -51,11 +51,11 @@ export const STAGES: Stage[] = [
   {
     id: "pay", n: "04", name: "Pay", icon: Banknote,
     claim: "Bank file and challans, prepared for you to pay.",
-    lead: "After approval, Vovix generates the bank payment file in your bank's format and prepares each statutory challan. Your business pays and uploads; Vovix never touches the money.",
+    lead: "After approval, Vovix generates the bank payment file in your bank's format, prepares each statutory challan and uploads the PF and ESI files with your written authorisation. Your business pays; Vovix never touches the money.",
     points: [
       { h: "Your bank, your format", p: "The salary file is generated for your bank's bulk-upload template and reconciled to the approved net pay total before it is handed over." },
-      { h: "Challans prepared", p: "PF ECR, ESI contribution, professional tax, LWF and TDS workings are prepared with the amounts and due dates. Upload and payment stay with you." },
-      { h: "Funds and DSC stay with you", p: "Vovix does not hold or move funds and does not file on government portals by API. Your digital signature certificate never leaves your control." },
+      { h: "Challans prepared", p: "PF ECR, ESI contribution, professional tax, LWF and TDS workings are prepared with the amounts and due dates. Vovix uploads the PF and ESI files with your written authorisation; payment stays with you." },
+      { h: "Funds and DSC stay with you", p: "Vovix does not hold or move funds and never files by API. Your digital signature certificate never leaves your control." },
     ],
   },
   {
@@ -212,7 +212,7 @@ function PicPay() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 flex items-start gap-2 rounded-control border border-line bg-ground-sub/70 p-3 text-[11.5px] text-ink-secondary"><ShieldCheck size={14} className="mt-px shrink-0 text-brand-ink" aria-hidden />Your business uploads and pays each of these. Vovix never holds funds and never files by API; your DSC stays with you.</p>
+      <p className="mt-3 flex items-start gap-2 rounded-control border border-line bg-ground-sub/70 p-3 text-[11.5px] text-ink-secondary"><ShieldCheck size={14} className="mt-px shrink-0 text-brand-ink" aria-hidden />Your business pays each of these from its own bank; Vovix uploads the PF and ESI files with your written authorisation. Vovix never holds funds and never files by API; your DSC stays with you.</p>
     </Frame>
   );
 }

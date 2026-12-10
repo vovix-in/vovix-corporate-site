@@ -38,7 +38,8 @@ const WHO = [
   { task: "Check the run against last month and explain variances", vovix: true, you: false },
   { task: "Approve the month", vovix: false, you: true },
   { task: "Generate the bank file, challans and Tamil payslips", vovix: true, you: false },
-  { task: "Pay salaries and statutory dues; upload on the portals", vovix: false, you: true },
+  { task: "Upload the PF and ESI files on the portals, with your written authorisation", vovix: true, you: false },
+  { task: "Pay salaries and statutory dues from your bank", vovix: false, you: true },
   { task: "Match challans to bank debits and move filings to Verified", vovix: true, you: false },
   { task: "Generate Factories Rules registers and the inspector pack", vovix: true, you: false },
 ];
@@ -46,8 +47,8 @@ const WHO = [
 const CALENDAR = [
   { f: "Net pay", when: "By the 7th", how: "Bank file in your bank's bulk-upload format", ev: "Bank debit" },
   { f: "TDS on salaries", when: "Deposit by the 7th; 24Q quarterly", how: "Challan workings and the 24Q schedule prepared", ev: "Challan · bank debit" },
-  { f: "PF ECR", when: "By the 15th", how: "ECR file prepared for your upload on the EPFO portal", ev: "Challan · bank debit · TRRN" },
-  { f: "ESI contribution", when: "By the 15th", how: "Contribution file prepared for your upload", ev: "Challan · bank debit" },
+  { f: "PF ECR", when: "By the 15th", how: "ECR file prepared and uploaded on the EPFO portal with your written authorisation", ev: "Challan · bank debit · TRRN" },
+  { f: "ESI contribution", when: "By the 15th", how: "Contribution file prepared and uploaded on the ESIC portal with your written authorisation", ev: "Challan · bank debit" },
   { f: "Professional tax", when: "Per the Tamil Nadu schedule", how: "Workings prepared for payment to the local body", ev: "Challan" },
   { f: "LWF", when: "Annually, by 31 January", how: "Employee and employer contributions worked for the year", ev: "Challan" },
 ];
@@ -61,8 +62,8 @@ const SECURITY = [
 
 const FAQ: [string, string][] = [
   ["What does VOVIX Payroll produce each month?", "Payslips in Tamil and English, a bank payment file in your bank's format, PF ECR and ESI contribution files, professional tax and LWF workings, TDS schedules, and the Tamil Nadu Factories Rules registers. Each statutory filing moves to Verified only when the bank debit matches the challan."],
-  ["Does Vovix pay salaries or file on the portals for us?", "No. Vovix prepares the bank file and every challan; your business pays and uploads. Vovix does not hold or move funds and does not file on government portals by API. Your DSC stays with you."],
-  ["What do we have to do each month?", "Resolve the exceptions that need a decision, approve the run on one screen, then pay and upload the files Vovix has prepared. Everything else, from punch reconciliation to the proof ledger, is Vovix's work."],
+  ["Does Vovix pay salaries or file on the portals for us?", "Vovix uploads the PF and ESI files on the EPFO and ESIC portals with your written authorisation, and keeps the receipts as evidence. Vovix does not pay: your business pays salaries and every challan from its own bank, and Vovix never holds or moves funds. Nothing is filed by API, and your DSC stays with you."],
+  ["What do we have to do each month?", "Resolve the exceptions that need a decision, approve the run on one screen, then pay the salaries and challans from your bank. Everything else, from punch reconciliation to the PF and ESI uploads and the proof ledger, is Vovix's work."],
   ["What size of factory is this built for?", "Tamil Nadu factories with 20 to 150 employees, biometric attendance and shift work. Larger plants and multi-state employers are not the current focus."],
   ["Where is our data stored, and who can see it?", "On AWS in the Mumbai region, one isolated tenant per factory, encrypted at rest and in transit. Vovix operators see only the tenant they work on, and every action is in the audit trail."],
   ["Is this a replacement for our auditor or labour consultant?", "No. VOVIX Payroll prepares workings from the data your business provides. Amounts should be reviewed and approved by you before payment or filing, and the workings are not a substitute for professional advice."],
@@ -155,7 +156,7 @@ export default function Payroll() {
                   ))}
                 </ul>
               </div>
-              <p className="mt-4 border-l-2 border-state-warn/60 pl-3 text-[12.5px] leading-relaxed text-ink-muted">Vovix does not hold or move funds and does not file on government portals by API. Statutory files are prepared for your business to pay and upload; your DSC stays with you.</p>
+              <p className="mt-4 border-l-2 border-state-warn/60 pl-3 text-[12.5px] leading-relaxed text-ink-muted">Vovix uploads the PF and ESI files on the EPFO and ESIC portals with your written authorisation, never by API. Your business pays salaries and every challan from its own bank; Vovix does not hold or move funds, and your DSC stays with you.</p>
             </Reveal>
           </div>
         </Section>

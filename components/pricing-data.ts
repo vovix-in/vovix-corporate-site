@@ -55,7 +55,7 @@ export const INCLUDED = [
 
 export const NOT_INCLUDED = [
   { h: "Statutory dues and salaries", p: "You pay PF, ESI, PT, LWF, TDS and net salaries from your own accounts. Vovix never holds or moves funds." },
-  { h: "Portal uploads and your DSC", p: "Filing on EPFO, ESIC and TRACES is done by your business with your digital signature. Vovix prepares every file." },
+  { h: "Your digital signature", p: "Your DSC stays with your business; Vovix never signs for you. Vovix uploads the PF and ESI files on the EPFO and ESIC portals with your written authorisation." },
   { h: "Registrations and advice", p: "New PF, ESI or PT registrations, and legal or tax advice, are outside the service. We work alongside your auditor." },
   { h: "Hardware", p: "Biometric devices stay yours. We read their exports; we do not supply or service them." },
 ];
