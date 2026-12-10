@@ -22,6 +22,19 @@ const TOPICS = [
 /* The button says what the visitor is asking for. */
 const SUBMIT: Record<string, string> = { "VOVIX Payroll": "Request a payroll walkthrough", "VOVIX Connect": "Request a Connect walkthrough" };
 
+/* A walkthrough request asks the two things that decide the first reply;
+   a project enquiry asks for the workflow in the visitor's own words.    */
+const HEADCOUNT = ["Under 20", "20 – 49", "50 – 99", "100 – 150", "More than 150"];
+const PAYROLL_TODAY = ["Excel or by hand", "Our accountant or CA", "Payroll software we run ourselves", "Another payroll provider", "Not sure"];
+const BUSINESS_TYPE = ["Shop or showroom", "Clinic, salon or other service", "Restaurant or food", "Education or coaching", "Real estate or rentals", "Something else"];
+
+const MESSAGE: Record<string, { label: string; placeholder: string; required: boolean }> = {
+  "VOVIX Payroll": { label: "Anything we should know before the walkthrough", placeholder: "e.g. Two shifts, biometric attendance, ESI applies to about half the people…", required: false },
+  "VOVIX Connect": { label: "What do customers ask you most?", placeholder: "e.g. Price and stock of a model, delivery to their area, opening hours…", required: false },
+};
+const DEFAULT_MESSAGE = { label: "Describe the workflow or integration", placeholder: "e.g. We receive ~800 purchase invoices a month by email and key them into Tally by hand…", required: true };
+const EXTRA_FIELDS = ["headcount", "payroll_today", "business_type", "link"];
+
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; defaultTopic?: string }) {
@@ -44,7 +57,8 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
     const next: Errors = {};
     if (!v("name")) next.name = "Please tell us your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) next.email = "Enter a valid email so we can reply.";
-    if (v("message").length < 20) next.message = "A sentence or two about the workflow helps us reply usefully (20+ characters).";
+    const msg = MESSAGE[v("topic")] ?? DEFAULT_MESSAGE;
+    if (msg.required && v("message").length < 20) next.message = "A sentence or two about the workflow helps us reply usefully (20+ characters).";
     setErrors(next);
     if (Object.keys(next).length) {
       const first = Object.keys(next)[0];
@@ -54,7 +68,12 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
     const subject = `${v("topic").startsWith("VOVIX") ? "Walkthrough request" : "Project enquiry"} — ${v("topic")}${v("company") ? ` — ${v("company")}` : ""}`;
     const lines = [`Name: ${v("name")}`, `Email: ${v("email")}`];
     if (v("company")) lines.push(`Company: ${v("company")}`);
-    lines.push(`Topic: ${v("topic")}`, "", v("message"));
+    lines.push(`Topic: ${v("topic")}`);
+    if (v("headcount")) lines.push(`People on the payroll: ${v("headcount")}`);
+    if (v("payroll_today")) lines.push(`Payroll today: ${v("payroll_today")}`);
+    if (v("business_type")) lines.push(`Business type: ${v("business_type")}`);
+    if (v("link")) lines.push(`Link: ${v("link")}`);
+    lines.push("", v("message") || "(no message)");
     const body = lines.join("\n");
     setDraft(`To: ${TO}\nSubject: ${subject}\n\n${body}`);
 
@@ -63,7 +82,7 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(["name", "email", "company", "topic", "message", "website"].map((k) => [k, v(k)]))),
+        body: JSON.stringify(Object.fromEntries(["name", "email", "company", "topic", "message", "website", ...EXTRA_FIELDS].map((k) => [k, v(k)]))),
       });
       if (res.ok) { form.reset(); setState("sent"); track("lead_submit", { topic: v("topic"), outcome: "sent" }); return; }
     } catch { /* network failure: fall through to the mail-app handoff */ }
@@ -109,10 +128,43 @@ export function ContactForm({ dark = false, defaultTopic }: { dark?: boolean; de
           </select>
         </div>
       </div>
+      {topic === "VOVIX Payroll" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cf-headcount" className={`text-[13px] font-semibold ${label}`}>People on the payroll</label>
+            <select id="cf-headcount" name="headcount" className={input} defaultValue="">
+              <option value="">Choose…</option>
+              {HEADCOUNT.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="cf-payroll-today" className={`text-[13px] font-semibold ${label}`}>How is payroll done today?</label>
+            <select id="cf-payroll-today" name="payroll_today" className={input} defaultValue="">
+              <option value="">Choose…</option>
+              {PAYROLL_TODAY.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+        </div>
+      )}
+      {topic === "VOVIX Connect" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cf-business-type" className={`text-[13px] font-semibold ${label}`}>What kind of business?</label>
+            <select id="cf-business-type" name="business_type" className={input} defaultValue="">
+              <option value="">Choose…</option>
+              {BUSINESS_TYPE.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="cf-link" className={`text-[13px] font-semibold ${label}`}>Catalogue, website or Instagram link</label>
+            <input id="cf-link" name="link" type="url" inputMode="url" placeholder="https://" className={input} />
+          </div>
+        </div>
+      )}
       <div>
-        <label htmlFor="cf-message" className={`text-[13px] font-semibold ${label}`}>Describe the workflow or integration <span aria-hidden>*</span></label>
-        <textarea id="cf-message" name="message" rows={5} required aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined}
-          placeholder="e.g. We receive ~800 purchase invoices a month by email and key them into Tally by hand…" className={`${input} resize-y`} />
+        <label htmlFor="cf-message" className={`text-[13px] font-semibold ${label}`}>{(MESSAGE[topic] ?? DEFAULT_MESSAGE).label}{(MESSAGE[topic] ?? DEFAULT_MESSAGE).required && <span aria-hidden> *</span>}</label>
+        <textarea id="cf-message" name="message" rows={topic.startsWith("VOVIX") ? 3 : 5} required={(MESSAGE[topic] ?? DEFAULT_MESSAGE).required} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined}
+          placeholder={(MESSAGE[topic] ?? DEFAULT_MESSAGE).placeholder} className={`${input} resize-y`} />
         {err("message")}
       </div>
 
