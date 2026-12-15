@@ -1,260 +1,65 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowRight, ChevronDown, Menu, X, Factory, MessageSquare, Search,
-  Workflow, ScanText, Database, Plug, Radar, LayoutDashboard, Layers, MessageCircle,
-} from "lucide-react";
-import { Button, Logo } from "./ui";
-import { Photo } from "./photo";
-import { PAYROLL_BOOK_URL, whatsapp } from "@/lib/site";
+import { Container } from "./site/primitives";
 
-/* Navigation — v10.
-   A full-width white bar, sticky, --nav-h tall. It underlines the
-   section you are in, opens full-width mega panels on hover intent or
-   click, and carries the ⌘K search (components/command-palette.tsx).
-   It is named for View Transitions, so it holds still between pages
-   while the content cross-fades.                                 */
+/* Global header — Figma "Global header" (homepage 2:4487). Light porcelain bar,
+   the action is violet on the homepage and charcoal on inner pages (as drawn),
+   72 px on desktop, with the VOVIX logo, four destinations and the violet
+   "Discuss a project" action. On mobile the design keeps Services, Products and
+   a violet "Contact" action in the bar; Platform and Company are in the footer
+   directory. A 1 px rule sits inside the side margins. */
 
-export const PRODUCTS = [
-  { name: "VOVIX Payroll", desc: "Managed payroll and statutory compliance for Tamil Nadu factories", href: "/payroll", icon: Factory, tag: "Payroll & compliance" },
-  { name: "VOVIX Connect", desc: "Customer conversations answered on WhatsApp", href: "/connect", icon: MessageSquare, tag: "Customer conversations" },
-];
+const LINKS = [
+  { l: "Services", href: "/services", mobile: true },
+  { l: "Products", href: "/products", mobile: true },
+  { l: "Platform", href: "/platform", mobile: false },
+  { l: "Company", href: "/about", mobile: false },
+] as const;
 
-const SERVICES = [
-  { name: "Workflow automation", desc: "Approvals and reconciliation that run themselves", href: "/services#workflow", icon: Workflow },
-  { name: "AI document intelligence", desc: "Invoices and statements read into data", href: "/services#ai-docs", icon: ScanText },
-  { name: "Data engineering & pipelines", desc: "Ingest, reconcile and deliver", href: "/services#data", icon: Database },
-  { name: "API & system integration", desc: "Systems kept in agreement", href: "/services#api", icon: Plug },
-  { name: "Web data ingestion & monitoring", desc: "Change detection and alerts", href: "/services#ingest", icon: Radar },
-  { name: "Custom software & internal tools", desc: "Dashboards your team owns", href: "/services#tools", icon: LayoutDashboard },
-  { name: "White-label automation", desc: "Behind your brand, under NDA", href: "/services#white-label", icon: Layers },
-];
-
-const LINKS: [string, string][] = [["Pricing", "/payroll/pricing"], ["Platform", "/platform"], ["Company", "/about"]];
-const PAYROLL = "/payroll";
-const WALKTHROUGH = PAYROLL_BOOK_URL;
-const isExt = (h: string) => /^https?:\/\//.test(h);
-const ext = (h: string) => (isExt(h) ? { target: "_blank", rel: "noopener noreferrer" } : {});
-
-type Menu = "products" | "services" | null;
-
-/* Which top-level item the current page belongs to. */
-function section(path: string): string {
-  if (path.startsWith("/payroll/pricing")) return "/payroll/pricing";
-  if (path.startsWith("/payroll")) return "/payroll";
-  if (path.startsWith("/connect") || path.startsWith("/products")) return "products";
-  if (path.startsWith("/services")) return "services";
+// Which header item a path belongs to, for aria-current.
+function section(path: string) {
+  if (path.startsWith("/services")) return "/services";
+  if (path.startsWith("/products") || path.startsWith("/payroll") || path.startsWith("/connect")) return "/products";
   if (path.startsWith("/platform")) return "/platform";
-  if (path.startsWith("/about") || path.startsWith("/customers")) return "/about";
+  if (path.startsWith("/about")) return "/about";
   return "";
 }
 
 export function Navbar() {
   const path = usePathname() ?? "/";
-  const here = section(path);
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState<Menu>(null);
-  const [sheet, setSheet] = useState(false);
-  const [mac, setMac] = useState(true);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const hoverT = useRef<ReturnType<typeof setTimeout>>();
-  // Hover intent: a cursor merely passing over (or the page scrolling under it) shouldn't open a mega menu.
-  const hoverOpen = (m: Menu) => { clearTimeout(hoverT.current); hoverT.current = setTimeout(() => setOpen(m), m ? 140 : 80); };
-
-  useEffect(() => {
-    setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-
-  useEffect(() => {
-    if (!sheet) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    sheetRef.current?.querySelector<HTMLElement>("a,button")?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setSheet(false); toggleRef.current?.focus(); }
-      if (e.key === "Tab" && sheetRef.current) {
-        const f = Array.from(sheetRef.current.querySelectorAll<HTMLElement>("a,button"));
-        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); toggleRef.current?.focus(); }
-        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); toggleRef.current?.focus(); }
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = prev; document.removeEventListener("keydown", onKey); };
-  }, [sheet]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
-    const onClick = (e: MouseEvent) => { if (barRef.current && !barRef.current.contains(e.target as Node)) setOpen(null); };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
-    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
-  }, [open]);
-
-  const item = (on: boolean) =>
-    `relative flex h-[var(--nav-h)] items-center gap-1 px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${on ? "text-ink" : "text-ink-secondary hover:text-ink"}`;
-  const dot = <span aria-hidden className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-fill xl:inset-x-3.5" />;
-
-  const trigger = (id: Exclude<Menu, null>, label: string) => (
-    <button
-      className={item(open === id || here === id)}
-      aria-expanded={open === id} aria-controls={`mega-${id}`}
-      onClick={() => { clearTimeout(hoverT.current); setOpen(open === id ? null : id); }} onMouseEnter={() => hoverOpen(id)} onMouseLeave={() => clearTimeout(hoverT.current)}
-    >
-      {label} <ChevronDown size={14} aria-hidden className={`transition-transform duration-200 ${open === id ? "rotate-180" : ""}`} />
-      {here === id && dot}
-    </button>
-  );
-
-  const link = (label: string, href: string, strong = false) => (
-    <a key={href} href={href} onMouseEnter={() => hoverOpen(null)} aria-current={here === href ? "page" : undefined}
-       className={`${item(here === href)} ${strong ? "font-semibold !text-ink" : ""}`}>
-      {label}{here === href && dot}
-    </a>
-  );
-
+  const active = section(path);
   return (
-    <>
-      {/* Announcement — a real, current product fact, not a promo */}
-      <div className="relative z-[51] border-b border-line bg-ground-sub">
-        <a href={PAYROLL} data-event="cta_click" data-place="announcement"
-           className="shell flex items-center justify-center gap-3 py-2 text-[12.5px] sm:text-[13px]">
-          <span className="rounded bg-brand-fill px-1.5 py-px text-[10.5px] font-bold uppercase tracking-wider text-navy">New</span>
-          <span className="truncate text-ink-secondary">VOVIX Payroll runs your factory&rsquo;s payroll every month, with PF, ESI, PT, LWF and TDS proven</span>
-          <span className="hidden shrink-0 font-semibold text-brand-ink sm:inline">Learn more →</span>
-        </a>
-      </div>
-
-      <header className={`vt-nav sticky top-0 z-50 border-b bg-white transition-shadow duration-300 ${scrolled || open || sheet ? "border-line shadow-[0_4px_20px_rgba(7,40,54,0.06)]" : "border-line/70"}`}>
-        <div ref={barRef} onMouseLeave={() => hoverOpen(null)} className="relative">
-          <nav aria-label="Primary" className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
-            <a href="/" className="flex shrink-0 items-center" aria-label="VOVIX home">
-              <Logo height={36} className="md:hidden" priority />
-              <Logo height={44} className="hidden md:block" priority />
-            </a>
-
-            <div className="hidden items-center lg:flex">
-              {link("Payroll", PAYROLL, true)}
-              {trigger("products", "Products")}
-              {trigger("services", "Services")}
-              {LINKS.map(([l, h]) => link(l, h))}
-            </div>
-
-            <div className="flex items-center gap-1.5 md:gap-2">
-              <button data-palette aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"
-                      className="flex h-10 items-center gap-2 rounded-control border border-line bg-ground-sub px-3 text-[13px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink">
-                <Search size={15} aria-hidden />
-                <kbd className="hidden whitespace-nowrap rounded border border-line bg-ground-sub px-1 font-mono text-[10px] xl:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
-              </button>
-              <a href="/contact" className="hidden whitespace-nowrap px-2 py-2 text-[14.5px] font-medium text-ink-secondary hover:text-ink 2xl:inline">Discuss a project</a>
-              <Button href={WALKTHROUGH} external={false} size="sm" className="hidden whitespace-nowrap !px-4 !py-2.5 lg:inline-flex" signup="payroll" place="nav">Book a walkthrough</Button>
-              <button ref={toggleRef} className="flex h-10 w-10 items-center justify-center rounded-control border border-line text-ink lg:hidden"
-                      onClick={() => setSheet(!sheet)} aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} aria-controls="mobile-nav">
-                {sheet ? <X size={19} /> : <Menu size={19} />}
-              </button>
-            </div>
-          </nav>
-
-          {/* Mega panels (desktop) — float under the pill */}
-          {open === "products" && (
-            <div id="mega-products" className="menu-in absolute inset-x-0 top-full border-y border-line bg-white shadow-lifted max-lg:hidden"><div className="shell">
-              <div className="grid grid-cols-[1fr_1fr_0.9fr]">
-                {PRODUCTS.map((p, i) => (
-                  <a key={p.name} href={p.href} {...ext(p.href)} className="group flex flex-col gap-4 py-6 pr-6 transition-colors">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-card">
-                      <Photo name={i === 0 ? "payroll-desk" : "connect-phone"} sizes="380px" className="transition-transform duration-700 group-hover:scale-105" />
-                      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink">Early access</span>
-                    </div>
-                    <span>
-                      <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-ink">{p.tag}</span>
-                      <span className="mt-1 flex items-center gap-1.5 text-[17px] font-semibold text-ink">{p.name}<ArrowRight size={15} className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden /></span>
-                      <span className="mt-1 block text-small text-ink-muted">{p.desc}</span>
-                    </span>
-                  </a>
-                ))}
-                <div className="my-6 flex flex-col rounded-card bg-ground-sub p-6">
-                  <p className="eyebrow mb-4">Platform</p>
-                  <ul className="space-y-1 text-[14.5px]">
-                    {[["How the engine works", "/platform#engine"], ["Integrations", "/platform#works-with"], ["Security & data handling", "/platform#security"], ["Payroll pricing", "/payroll/pricing"], ["All products", "/products"]].map(([l, h]) => (
-                      <li key={l}><a href={h} className="group flex items-center justify-between rounded-control px-2 py-2 font-medium text-ink-secondary hover:bg-white hover:text-ink">{l}<ArrowRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden /></a></li>
-                    ))}
-                  </ul>
-                  <a href={whatsapp()} target="_blank" rel="noopener noreferrer" data-place="nav_mega" className="mt-auto flex items-center gap-2 pt-6 text-small font-semibold text-brand-ink hover:underline">
-                    <MessageCircle size={15} aria-hidden /> Not sure which? Ask on WhatsApp
-                  </a>
-                </div>
-              </div>
-            </div></div>
-          )}
-          {open === "services" && (
-            <div id="mega-services" className="menu-in absolute inset-x-0 top-full border-y border-line bg-white shadow-lifted max-lg:hidden"><div className="shell">
-              <div className="grid grid-cols-[2.1fr_1fr] gap-6">
-                <div className="py-6">
-                  <p className="eyebrow mb-3 px-2.5">Engineering services</p>
-                  <div className="grid grid-cols-2 gap-1">
-                    {SERVICES.map((s) => (
-                      <a key={s.name} href={s.href} className="group flex items-start gap-3 rounded-card p-2.5 transition-colors hover:bg-ground-sub">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand-wash text-brand-ink transition-colors group-hover:bg-navy group-hover:text-brand-fill"><s.icon size={17} aria-hidden /></span>
-                        <span>
-                          <span className="block text-[14.5px] font-semibold text-ink">{s.name}</span>
-                          <span className="block text-[12.5px] text-ink-muted">{s.desc}</span>
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-                <div className="my-6 flex flex-col rounded-card border border-line bg-ground-sub p-6">
-                  <span className="kicker self-start"><span className="kicker-dot" />How we engage</span>
-                  <p className="mt-4 text-[17px] font-semibold leading-snug text-ink">A written scope first, including what we&rsquo;d advise you not to automate yet.</p>
-                  <p className="mt-2 text-small text-ink-secondary">Direct, or white-label behind your brand under mutual NDA.</p>
-                  <a href="/services#estimate" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-small font-semibold text-brand-ink">Estimate a timeline <ArrowRight size={15} aria-hidden /></a>
-                </div>
-              </div>
-            </div></div>
-          )}
-        </div>
-
-        {/* Mobile sheet — full screen, under the pill */}
-        <div id="mobile-nav" ref={sheetRef} hidden={!sheet}
-             className="pointer-events-auto absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-t border-line bg-white lg:hidden">
-          <div className="shell flex min-h-full flex-col pb-8 pt-2">
-            <p className="eyebrow mb-2 mt-4">Products</p>
-            {PRODUCTS.map((p) => (
-              <a key={p.name} href={p.href} onClick={() => setSheet(false)} {...ext(p.href)} className="slide-in flex items-center gap-3 border-b border-line py-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-brand-wash text-brand-ink"><p.icon size={19} aria-hidden /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[17px] font-semibold text-ink">{p.name}</span>
-                  <span className="block text-[13px] text-ink-muted">{p.desc}</span>
-                </span>
-                <ArrowRight size={17} className="text-ink-muted" aria-hidden />
-              </a>
+    <header className="vt-nav relative z-40 bg-vx-paper">
+      <Container>
+        <nav aria-label="Main" className="flex h-[64px] items-center justify-between gap-3 border-b border-vx-line lg:h-[72px]">
+          <Link href="/" aria-label="VOVIX home" className="-ml-1 flex shrink-0 items-center rounded-[4px] p-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/site/vovix-logo.webp" alt="VOVIX — Automate Your Alpha" width={1150} height={229}
+              className="h-auto w-[92px] min-[360px]:w-[112px] min-[380px]:w-[128px] lg:w-[168px]" fetchPriority="high" decoding="async" />
+          </Link>
+          <ul className="flex items-center min-[360px]:gap-0.5 lg:gap-[7px]">
+            {LINKS.map((x) => (
+              <li key={x.href} className={x.mobile ? "" : "hidden lg:block"}>
+                <Link href={x.href} aria-current={active === x.href ? "page" : undefined}
+                  className={`inline-flex h-[44px] items-center rounded-[5px] px-[6px] text-[11px] font-bold leading-[17px] text-vx-ink min-[360px]:px-[9px] transition-colors hover:bg-vx-white min-[380px]:px-[11px] lg:h-[47px] lg:min-w-[101px] lg:justify-center lg:px-[13px] lg:text-[13px] lg:leading-[20px] ${
+                    active === x.href ? "underline decoration-vx-violet decoration-2 underline-offset-[6px]" : ""}`}>
+                  {x.l}
+                </Link>
+              </li>
             ))}
-            <ul className="mt-4">
-              {[["Services", "/services"], ...LINKS, ["Contact", "/contact"]].map(([l, h], i) => (
-                <li key={l}>
-                  <a href={h} onClick={() => setSheet(false)} style={{ animationDelay: `${0.03 * (i + 2)}s` }}
-                     className="slide-in flex items-center justify-between border-b border-line py-3.5 text-[18px] font-semibold text-ink">
-                    {l}<ArrowRight size={20} className="text-ink-muted" aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-8">
-              <Button href={WALKTHROUGH} external={false} size="lg" className="w-full" signup="payroll" place="nav_mobile">Book a payroll walkthrough</Button>
-              <Button href="/contact" size="lg" variant="secondary" className="mt-3 w-full">Discuss a project</Button>
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
+            <li className="ml-0.5 min-[360px]:ml-1 lg:ml-[14px]">
+              <Link href="/contact" data-event="cta_click" data-place="nav"
+                className={`inline-flex h-[44px] items-center justify-center rounded-[5px] px-[10px] text-[11px] min-[360px]:px-[13px] font-bold leading-[17px] transition-colors ${
+                  path === "/" ? "bg-vx-violet text-white hover:bg-vx-violet-hover" : "bg-vx-dark text-vx-cream hover:bg-[#2B2B37]"} lg:h-[47px] lg:w-[154px] lg:text-[13px] lg:leading-[20px]`}>
+                <span className="lg:hidden">Contact</span>
+                <span className="hidden lg:inline">Discuss a project</span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </Container>
+    </header>
   );
 }
-

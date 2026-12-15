@@ -5,33 +5,42 @@
 /* Brand tokens as CSS variables — for SVG strokes/fills and anything Tailwind classes can't reach.
    Values are sampled from public/assets/logo-vovix.png; see tailwind.config.ts for contrast rules. */
 :root {
-  --vx-navy: #072836;
-  --vx-navy-deep: #041B25;
-  --vx-navy-raised: #0B3344;
-  --vx-green: #09A54C;
-  --vx-green-ink: #067D3A;
-  --vx-green-bright: #3DD27E;
-  --vx-green-wash: #E8F6EE;
-  --vx-cyan: #1FF3F3;
-  --vx-cyan-ink: #08737A;
+  /* Porcelain / Violet (v11). The --vx-* names below predate it and are
+     remapped so older components pick up the same palette. */
+  --paper: #F4F3F1;
+  --ink: #212129;
+  --subdued: #565663;
+  --line: #D4D1D9;
+  --dark: #191922;
+  --violet: #593BD0;
+  --signal: #CEC2FF;
+  --vx-navy: #191922;
+  --vx-navy-deep: #111118;
+  --vx-navy-raised: #24242F;
+  --vx-green: #593BD0;
+  --vx-green-ink: #5743A2;
+  --vx-green-bright: #CEC2FF;
+  --vx-green-wash: #ECE8F8;
+  --vx-cyan: #CEC2FF;
+  --vx-cyan-ink: #593BD0;
   --vx-silver: #ADADAC;
-  --vx-ink: #072836;
-  --vx-ink-2: #3B5666;
-  --vx-ink-3: #5E7787;
-  --vx-line: #E1E8ED;
-  --vx-sub: #F4F7F9;
+  --vx-ink: #212129;
+  --vx-ink-2: #565663;
+  --vx-ink-3: #63636F;
+  --vx-line: #D4D1D9;
+  --vx-sub: #F4F3F1;
   --vx-warn: #B45309;
   --vx-crit: #C2342C;
   /* Height of the sticky header; the section nav and anchor offsets use it. */
-  --nav-h: 68px;
+  --nav-h: 64px;
   --ease-out: cubic-bezier(.16,1,.3,1);
 }
-@media (min-width: 768px) { :root { --nav-h: 76px; } }
+@media (min-width: 1024px) { :root { --nav-h: 72px; } }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 64px); }
-  body { @apply bg-ground-paper text-ink font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
-  ::selection { background: rgba(9,165,76,0.22); }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+  body { @apply bg-vx-paper text-vx-ink font-sans antialiased; }
+  ::selection { background: rgba(89,59,208,0.22); }
   :focus-visible { outline: 2px solid var(--vx-cyan-ink); outline-offset: 2px; border-radius: 4px; }
   .on-dark :focus-visible { outline-color: var(--vx-cyan); }
 }

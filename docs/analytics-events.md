@@ -21,7 +21,9 @@ repos. The event names follow the PLG spec's "Events to track" table.
 | `ref_visit` | site | first page of a visit that carried `?ref=` | `ref`, `ref_source` |
 | `crosssell_shown`, `crosssell_clicked` | product | cross-sell block inside Payroll or Connect | `from_product`, `to_product` |
 | `cta_click` | site | any primary or secondary CTA | `place`, `label`, `href` |
-| `lead_submit` | site | contact form submitted | `topic`, `outcome` |
+| `lead_submit` | site | contact form submitted | `topic`, `outcome` (`sent` only after /api/contact confirms; `failed` when it did not — the visitor's text is kept and a mail-app draft is offered) |
+| `product_visit` | site | "Visit VOVIX Payroll / Connect" on /payroll or /connect (v11) | `place` (`payroll_page`, `connect_page`) |
+| `email_click` | site | "Email VOVIX" on /contact (v11) | `place` |
 | `payroll_stage_view` | site | a /payroll stage scrolls into view | `stage`, `index` |
 | `scheduler_open` | site | the booking embed becomes visible | `place` |
 

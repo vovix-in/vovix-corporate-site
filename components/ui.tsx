@@ -58,7 +58,7 @@ type BtnProps = {
 
 const SIZES = { sm: "px-3.5 py-2 text-small", md: "px-5 py-3 text-small", lg: "px-6 py-3.5 text-body" };
 const VARIANTS = {
-  primary: "bg-brand-fill text-navy font-bold shadow-glow hover:bg-brand-hover hover:shadow-glowlg",
+  primary: "bg-brand-fill text-white font-bold shadow-glow hover:bg-brand-hover hover:shadow-glowlg",
   secondary: "border-[1.5px] border-navy text-navy font-bold hover:bg-navy hover:text-white",
   ghost: "text-ink-secondary font-semibold hover:bg-ground-sunken hover:text-ink",
   onDark: "border-[1.5px] border-white/30 text-white font-semibold hover:border-white hover:bg-white/5",

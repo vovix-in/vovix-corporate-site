@@ -72,7 +72,7 @@ export function PricingCalculator() {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="pricing_card">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
-            <Button href="/payroll#month" size="lg" variant="secondary" track="cta_click" place="pricing_card">See how a month runs</Button>
+            <Button href="/payroll" size="lg" variant="secondary" track="cta_click" place="pricing_card">See how a month runs</Button>
           </div>
         </div>
 
