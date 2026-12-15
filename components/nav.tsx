@@ -35,9 +35,12 @@ export function Navbar() {
       <Container>
         <nav aria-label="Main" className="flex h-[64px] items-center justify-between gap-3 border-b border-vx-line lg:h-[72px]">
           <Link href="/" aria-label="VOVIX home" className="-ml-1 flex shrink-0 items-center rounded-[4px] p-1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/site/vovix-logo.webp" alt="VOVIX — Automate Your Alpha" width={1150} height={229}
-              className="h-auto w-[92px] min-[360px]:w-[112px] min-[380px]:w-[128px] lg:w-[168px]" fetchPriority="high" decoding="async" />
+            <picture className="contents">
+              <source srcSet="/assets/site/vovix-logo.webp" type="image/webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/site/vovix-logo.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
+                className="block h-[32px] w-auto min-[360px]:h-[36px] lg:h-[44px]" fetchPriority="high" decoding="async" />
+            </picture>
           </Link>
           <ul className="flex items-center min-[360px]:gap-0.5 lg:gap-[7px]">
             {LINKS.map((x) => (

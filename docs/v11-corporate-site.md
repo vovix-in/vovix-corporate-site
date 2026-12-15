@@ -31,7 +31,7 @@ Kept as they were: `/payroll/pricing` (now also holds the PF estimate, `#pf-esti
 - Tokens: `tailwind.config.ts` (`vx.*`), `app/globals.css`. Fonts: Space Grotesk, DM Sans, IBM Plex Mono via @fontsource (`app/layout.tsx`).
 - Shared: `components/nav.tsx`, `components/footer.tsx`, `components/site/` (`primitives`, `blocks`, `invitation`, `invoice-walkthrough`, `product-page`, `enquiry-form`).
 - Service copy: `lib/services.ts` (one entry per service page).
-- Photos: `public/media/photos/v11-*`, registered in `components/photo.tsx`. Logo: `public/assets/site/vovix-logo(-light).{png,webp}`.
+- Photos: `public/media/photos/v11-*`, registered in `components/photo.tsx`. Logo: `public/assets/site/vovix-logo(-light).{png,webp}`, cut from the original lockup `public/assets/logo-vovix-lockup.png` (the logo the site used before v11); the light version recolours only the navy for the charcoal footer. Header 32/36/44 px tall, footer 52/56 px, as before.
 
 ## Deliberate differences from the Figma file
 
