@@ -22,9 +22,10 @@ export default function Customers() {
   if (cases.length === 0) notFound();
 
   return (
-    <PageShell
+    <PageShell variant="editorial"
       eyebrow="Customer stories"
-      title="What we built, and what it changed."
+      title={<>What we built, and what it <em className="serif-green">changed.</em></>}
+      crumbs={[["Home", "/"], ["Company", "/about"], ["Customer stories"]]}
       lead="Each story is told the same way: the problem as the business had it, what was built and connected, and the result with its evidence. We publish a story only with the client's written approval of the exact page."
     >
       <Section className="!pt-10 md:!pt-14">

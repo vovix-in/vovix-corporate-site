@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell, Prose } from "@/components/page-shell";
+import { PageShell, Prose, LegalAside } from "@/components/page-shell";
 import { Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
    counsel-adjacent — do not paraphrase when editing. */
 export default function Page() {
   return (
-    <PageShell eyebrow="Legal" title="Terms of Use" lead="The terms that apply when you use the VOVIX website.">
+    <PageShell eyebrow="Legal" title="Terms of Use" lead="The terms that apply when you use the VOVIX website."
+      crumbs={[["Home", "/"], ["Legal"], ["Terms of Use"]]} aside={<LegalAside updated="23 April 2026" other={["Privacy Policy", "/legal/privacy"]} />}>
       <Section>
         <Prose>
           <div className="mb-8 rounded-card border border-line bg-ground-sub p-5 text-small text-ink-secondary">

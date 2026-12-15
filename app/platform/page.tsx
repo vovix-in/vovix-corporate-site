@@ -30,11 +30,19 @@ const SECURITY = [
 
 export default function Platform() {
   return (
-    <PageShell photo="hero-office"
+    <PageShell photo="hero-office" variant="index"
       eyebrow="The VOVIX platform"
-      title="One automation engine. Two products. Your custom builds."
+      title={<>One automation engine. Two products. <em className="serif-green">Your</em> custom builds.</>}
+      crumbs={[["Home", "/"], ["Platform"]]}
+      index={[
+        { label: "How the engine works", href: "#engine", desc: "Ingest, understand, validate, deliver, monitor" },
+        { label: "Works with", href: "#works-with", desc: "The systems it connects to" },
+        { label: "Automation, shown", href: "#automation", desc: "Manual work to intelligent workflows" },
+        { label: "Security & data handling", href: "#security", desc: "Hosting, encryption, review" },
+      ]}
+      sections={[["Engine", "engine"], ["Works with", "works-with"], ["Automation", "automation"], ["Security", "security"]]}
       lead="Every VOVIX system runs on the same backbone: ingest, understand, validate, deliver and monitor. Our products prove it in production; your workflows get the same engineering."
-      actions={<><Button href="/payroll" size="lg" track="cta_click" place="platform_hero">See it run payroll <ArrowRight size={18} aria-hidden /></Button><Button href="/services" size="lg" variant="onDark">Build on it</Button></>}
+      actions={<><Button href="/payroll" size="lg" track="cta_click" place="platform_hero">See it run payroll <ArrowRight size={18} aria-hidden /></Button><Button href="/services" size="lg" variant="secondary">Build on it</Button></>}
     >
       {/* ═══ THE ENGINE ═══ */}
       <Section id="engine" tone="sub" className="overflow-hidden">

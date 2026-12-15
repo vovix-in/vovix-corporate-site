@@ -89,9 +89,12 @@ export default function Payroll() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageShell photo="payroll-desk"
+      <PageShell footerCta={false} photo="payroll-desk"
         eyebrow="VOVIX Payroll · Early access"
-        title="Your factory's payroll, run every month. Every filing proven."
+        title={<>Your factory&rsquo;s payroll, run every month. <em className="serif-green">Every filing proven.</em></>}
+        crumbs={[["Home", "/"], ["Products", "/products"], ["VOVIX Payroll"]]}
+        highlights={["PF, ESI, PT, LWF and TDS, each with its own evidence", "Owner approves every run, maker–checker enforced", "Tamil payslips · your DSC and funds stay with you"]}
+        sections={[["PF estimate", "pf-estimate"], ["Who it's for", "for"], ["The month", "month"], ["Live demo", "demo"], ["Who does what", "who-does-what"], ["Filings", "filings"], ["Security", "security"], ["FAQ", "faq"]]}
         lead="Managed payroll, compliance and workforce operations for Tamil Nadu factories with 20 to 150 employees. Vovix runs the month, the owner approves, and PF, ESI, PT, LWF and TDS each carry their own evidence."
         actions={<>
           <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="payroll_hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
@@ -225,7 +228,7 @@ export default function Payroll() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy text-white">
+          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] text-white">
             <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
             <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14 [&>*]:min-w-0">
               <div>
