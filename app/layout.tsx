@@ -13,7 +13,7 @@ import { approvedCases } from "@/lib/case-studies";
 const SITE = "https://www.vovix.in";
 const TITLE = "VOVIX | Managed payroll and statutory compliance for Tamil Nadu factories";
 const DESC =
-  "VOVIX runs your factory's payroll every month, with PF, ESI, PT, LWF and TDS each proven — and builds the automation behind it: workflow automation, AI document processing and connected data systems, from Chennai.";
+  "VOVIX runs your factory's payroll every month, with PF, ESI, PT, LWF and TDS each proven — runs VOVIX Connect for customer enquiries on WhatsApp, and builds workflow automation and connected data systems, from Chennai.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -56,7 +56,7 @@ const orgLd = {
   email: "admin@vovix.in",
   telephone: "+91-90806-40562",
   description:
-    "Managed payroll and statutory compliance for Tamil Nadu factories (VOVIX Payroll), and automation engineering: workflow automation, AI document processing, data pipelines, API integration and white-label engineering.",
+    "Managed payroll and statutory compliance for Tamil Nadu factories (VOVIX Payroll), WhatsApp customer enquiries in Tamil and English (VOVIX Connect), and automation engineering: workflow automation, data pipelines, API integration and white-label engineering.",
   address: {
     "@type": "PostalAddress",
     streetAddress:
@@ -69,7 +69,7 @@ const orgLd = {
   foundingDate: "2026",
   areaServed: "Worldwide",
   knowsAbout: [
-    "Business process automation", "AI document processing", "Document intelligence", "OCR",
+    "Business process automation", "Payroll and statutory compliance",
     "TallyPrime integration", "Data engineering", "Data pipelines", "API integration",
     "Workflow automation", "White-label software engineering", "WhatsApp Business automation",
   ],

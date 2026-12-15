@@ -26,9 +26,9 @@ export function Footer({ cta = false }: { cta?: boolean }) {
             <div>
               <Link href="/" aria-label="VOVIX home" className="inline-block rounded-[4px]">
                 <picture className="contents">
-                  <source srcSet="/assets/site/vovix-logo-light.webp" type="image/webp" />
+                  <source srcSet="/assets/site/vovix-lockup-light.webp" type="image/webp" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/assets/site/vovix-logo-light.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
+                  <img src="/assets/site/vovix-lockup-light.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
                     className="block h-[52px] w-auto sm:h-[56px]" loading="lazy" decoding="async" />
                 </picture>
               </Link>

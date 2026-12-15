@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { SiteShell, PhotoCard } from "@/components/site/blocks";
 import { Btn, Container, Eyebrow } from "@/components/site/primitives";
 import { Photo } from "@/components/photo";
-import { InvoiceWalkthrough } from "@/components/site/invoice-walkthrough";
+import { PayrollWalkthrough } from "@/components/site/payroll-walkthrough";
 
 /* Homepage — Figma "Homepage · Desktop" (2:4485) and "Homepage · Mobile" (2:4601). */
 
 export const metadata: Metadata = {
-  title: { absolute: "VOVIX | Workflow automation, document intelligence and connected systems" },
+  title: { absolute: "VOVIX | Workflow automation, connected systems, VOVIX Payroll and VOVIX Connect" },
   description:
-    "VOVIX builds workflow automation, AI document processing and connected systems for the work your business runs every day — and runs VOVIX Payroll and VOVIX Connect. Engineering from Chennai.",
+    "VOVIX builds workflow automation and connected systems for the work your business runs every day, and runs VOVIX Payroll and VOVIX Connect. Engineering from Chennai.",
   alternates: { canonical: "/" },
 };
 
@@ -43,7 +43,7 @@ export default function Home() {
             Make complex<br />work run.
           </h1>
           <p className="mt-[23px] max-w-[542px] text-[16px] leading-[23px] lg:mt-[39px] lg:text-[21px] lg:leading-[31px]">
-            VOVIX builds workflow automation, AI document processing and connected systems for the work your business runs every day.
+            VOVIX builds workflow automation and connected systems for the work your business runs every day, and runs VOVIX Payroll and VOVIX Connect.
           </p>
           <div className="mt-[30px] flex flex-col items-start gap-2 sm:flex-row sm:gap-[14px] lg:mt-[30px]">
             <Btn href="#example" track="cta_click" place="home_hero" className="w-[184px]">See the engineering</Btn>
@@ -77,20 +77,20 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Follow one invoice */}
+      {/* Follow one pay run */}
       <section id="example" aria-labelledby="example-title" className="scroll-mt-2 bg-vx-ice">
         <Container className="pb-[26px] pt-[34px] lg:pb-[34px] lg:pt-[50px]">
           <Eyebrow tone="blue">Follow the work / Interactive sample</Eyebrow>
           <h2 id="example-title" className="mt-[11px] font-display text-[49px] font-bold leading-[47px] tracking-[-0.055em] text-vx-ink lg:mt-[13px] lg:text-[82px] lg:leading-[83px] lg:tracking-[-0.051em]">
-            Follow one <br className="lg:hidden" />invoice.
+            Follow one <br className="lg:hidden" />pay run.
           </h2>
           <p className="mt-[17px] max-w-[805px] text-[15px] leading-[22px] text-vx-subdued lg:mt-5 lg:text-[18px] lg:leading-[26px]">
-            Take an invoice from intake to review and export. See what happens when the numbers disagree.
+            Take one VOVIX Payroll month from attendance to the owner’s approval and the filing proof. See what happens when the hours disagree.
           </p>
           <div className="mt-[35px] lg:mt-[38px]">
-            <InvoiceWalkthrough />
+            <PayrollWalkthrough />
           </div>
-          <Btn href="/services/document-intelligence" variant="outline" size="sm" className="mt-[22px] lg:mt-[31px]">Explore document intelligence</Btn>
+          <Btn href="/payroll" variant="outline" size="sm" className="mt-[22px] lg:mt-[31px]">Explore VOVIX Payroll</Btn>
         </Container>
       </section>
 

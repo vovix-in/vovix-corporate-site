@@ -8,6 +8,7 @@ const SITE = "https://www.vovix.in";
 // 2026-11-29: v7 home page (router, WhatsApp CTA); /platform added; sections moved to services, contact, about; /connect pillar page.
 // 2026-11-30: customer story template; /customers and each story enter the sitemap only once approved (lib/case-studies.ts).
 // 2026-12-15: v11 corporate site (Figma Porcelain / Violet); seven /services/<slug> pages added.
+// 2026-12-15: document intelligence removed (no longer offered); six service pages.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-11-08");
   const v11 = new Date("2026-12-15");

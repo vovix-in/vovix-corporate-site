@@ -1,9 +1,10 @@
 import type { PhotoName } from "@/components/photo";
 
-/* The seven engineering services — copy from the approved Figma pages
+/* The six engineering services — copy from the approved Figma pages
    (Corporate website · Porcelain and Violet). `anchor` is the id the service
    had on the single-page /services before v11; the directory keeps it so old
-   links such as /services#ai-docs still land on the right row. */
+   links such as /services#workflow still land on the right row. Document
+   intelligence was removed in v11.1: VOVIX no longer offers document processing. */
 
 export type Service = {
   slug: string;
@@ -27,15 +28,6 @@ export const SERVICES: Service[] = [
     answer: "Design the workflow to record the failure, retry appropriate steps and give the team an exception to resolve.",
     photo: "v11-team-planning", photoPosition: "50% 40%",
     description: "Workflow automation from VOVIX: approvals, reconciliations and recurring work engineered with rules, retries, an approval queue and an exception trail.",
-  },
-  {
-    slug: "document-intelligence", anchor: "ai-docs", title: "Document intelligence",
-    problem: "Your team reads invoices, reports or forms and types the same fields into another tool.",
-    stages: ["PDF, scan or structured form", "Extraction, rule validation and a review queue", "Approved fields ready for the agreed destination"],
-    question: "Can an operator see what triggered a review?",
-    answer: "The workflow can hold the item with its source and the field or rule that needs attention.",
-    photo: "v11-ledger-review", photoPosition: "60% 50%",
-    description: "AI document processing from VOVIX: invoices, reports and forms extracted, validated against your rules and reviewed before the fields move on.",
   },
   {
     slug: "data-engineering", anchor: "data", title: "Data engineering",

@@ -27,7 +27,7 @@ export const PHOTOS = {
   /* v11 — industrial campaign photographs from the Figma file "VOVIX — Corporate
      Website", page "Corporate website · Porcelain and Violet". Illustrative scenes. */
   "v11-industrial-engineers": { w: 1536, h: 1024, alt: "Two engineers, one in a white hard hat, checking a tablet beside a CNC machine on a factory floor at dusk" },
-  "v11-ledger-review":        { w: 1536, h: 1024, alt: "A finance reviewer checking a printed invoice ledger with a pen and ruler under a desk lamp" },
+  "v11-ledger-review":        { w: 1536, h: 1024, alt: "A reviewer checking a printed ledger with a pen and ruler under a desk lamp" },
   "v11-factory-floor":        { w: 1536, h: 1024, alt: "Factory workers in navy uniforms walking through a plant aisle at the start of a shift" },
   "v11-textile-shop":         { w: 1536, h: 1024, alt: "A textile shop owner arranging folded sarees on the counter of her store in the evening" },
   "v11-team-planning":        { w: 1536, h: 1024, alt: "Three colleagues reviewing printed plans together at a table in a loft office" },

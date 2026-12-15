@@ -13,7 +13,6 @@ export const SITE_INDEX: IndexItem[] = [
   { group: "Products", label: "All products", hint: "Payroll and Connect side by side", href: "/products" },
 
   { group: "Services", label: "Workflow automation", hint: "Approvals, reconciliation, scheduled jobs", href: "/services/workflow-automation" },
-  { group: "Services", label: "AI document intelligence", hint: "Invoices and statements read into data", href: "/services/document-intelligence", keywords: "ocr tally invoice" },
   { group: "Services", label: "Data engineering & pipelines", hint: "Ingest, reconcile, deliver", href: "/services/data-engineering", keywords: "etl" },
   { group: "Services", label: "API & system integration", hint: "CRMs, gateways, accounting platforms", href: "/services/systems-integration" },
   { group: "Services", label: "Web data ingestion & monitoring", hint: "Change detection and alerts", href: "/services/web-data-monitoring", keywords: "scraping" },
@@ -21,8 +20,8 @@ export const SITE_INDEX: IndexItem[] = [
   { group: "Services", label: "White-label automation", hint: "Delivered behind your brand under NDA", href: "/services/white-label-engineering", keywords: "agency partner" },
 
   { group: "Pages", label: "Home", hint: "vovix.in", href: "/" },
-  { group: "Pages", label: "Follow one invoice", hint: "Home · interactive sample", href: "/#example", keywords: "demo walkthrough invoice" },
-  { group: "Pages", label: "Engineering services", hint: "Seven ways we can help", href: "/services" },
+  { group: "Pages", label: "Follow one pay run", hint: "Home · interactive sample", href: "/#example", keywords: "demo walkthrough payroll overtime" },
+  { group: "Pages", label: "Engineering services", hint: "Six ways we can help", href: "/services" },
   { group: "Pages", label: "Platform", hint: "The engine under every product", href: "/platform", keywords: "architecture integrations" },
   { group: "Pages", label: "About VOVIX", hint: "Company", href: "/about", keywords: "team founder chennai" },
   { group: "Pages", label: "Customer stories", hint: "What we built, and what it changed", href: "/customers" },

@@ -8,9 +8,8 @@ variables "VOVIX Corporate · Color", mode Porcelain / Violet.
 | Page | URL | Figma desktop / mobile |
 |---|---|---|
 | Homepage | `/` | 2:4485 / 2:4601 |
-| Services directory | `/services` (old anchors `#workflow`, `#ai-docs`, `#data`, `#api`, `#ingest`, `#tools`, `#white-label` still land on the matching row) | 2:4939 / 2:5026 |
+| Services directory | `/services` (old anchors `#workflow`, `#data`, `#api`, `#ingest`, `#tools`, `#white-label` still land on the matching row) | 2:4939 / 2:5026 |
 | Workflow automation | `/services/workflow-automation` | 2:5277 / 2:5337 |
-| Document intelligence | `/services/document-intelligence` | 2:5507 / 2:5567 |
 | Data engineering | `/services/data-engineering` | 2:5737 / 2:5797 |
 | Systems integration | `/services/systems-integration` | 2:5967 / 2:6027 |
 | Web data monitoring | `/services/web-data-monitoring` | 2:6197 / 2:6257 |
@@ -31,7 +30,7 @@ Kept as they were: `/payroll/pricing` (now also holds the PF estimate, `#pf-esti
 - Tokens: `tailwind.config.ts` (`vx.*`), `app/globals.css`. Fonts: Space Grotesk, DM Sans, IBM Plex Mono via @fontsource (`app/layout.tsx`).
 - Shared: `components/nav.tsx`, `components/footer.tsx`, `components/site/` (`primitives`, `blocks`, `invitation`, `invoice-walkthrough`, `product-page`, `enquiry-form`).
 - Service copy: `lib/services.ts` (one entry per service page).
-- Photos: `public/media/photos/v11-*`, registered in `components/photo.tsx`. Logo: `public/assets/site/vovix-logo(-light).{png,webp}`, cut from the original lockup `public/assets/logo-vovix-lockup.png` (the logo the site used before v11); the light version recolours only the navy for the charcoal footer. Header 32/36/44 px tall, footer 52/56 px, as before.
+- Photos: `public/media/photos/v11-*`, registered in `components/photo.tsx`. Logo: `public/assets/site/vovix-lockup(-light).{png,webp}`, cut from the original lockup `public/assets/logo-vovix-lockup.png` (the logo the site used before v11); the light version recolours only the navy for the charcoal footer. Header 32/36/44 px tall, footer 52/56 px, as before.
 
 ## Deliberate differences from the Figma file
 
@@ -45,3 +44,14 @@ Kept as they were: `/payroll/pricing` (now also holds the PF estimate, `#pf-esti
   advice, early access, demo data) and links to pricing and the walkthrough.
 - Footer Privacy and Terms are same-tab internal links (Figma opens www.vovix.in URLs in a new tab).
 - "Visit VOVIX Payroll / Connect" go to https://payroll.vovix.in and https://connect.vovix.in (not in Figma; verified live).
+
+## v11.1 — document processing removed
+
+VOVIX no longer offers document processing (the VOVIX Lens product was retired). So, against the Figma file:
+
+- The Document intelligence service page (Figma 2:5507 / 2:5567) is not built; `/services/document-intelligence`
+  redirects to `/services`, which lists six services.
+- The homepage "Follow one invoice." walkthrough is "Follow one pay run.": the same layout and interaction, with a
+  VOVIX Payroll month (attendance, overtime exception, owner approval, PF challan matched to the bank debit) and the
+  factory-floor photo. Its button goes to `/payroll`.
+- Hero, Company, services and site-wide metadata no longer mention document processing.

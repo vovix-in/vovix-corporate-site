@@ -7,7 +7,7 @@ import { Btn, Container, Eyebrow } from "@/components/site/primitives";
 
 export const metadata: Metadata = {
   title: "About VOVIX Private Limited — Engineering from Chennai",
-  description: "VOVIX Private Limited builds automation, document intelligence and connected data systems for businesses and technology partners, from Chennai.",
+  description: "VOVIX Private Limited builds workflow automation and connected data systems for businesses and technology partners, and runs VOVIX Payroll and VOVIX Connect, from Chennai.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,7 +21,7 @@ export default function About() {
   return (
     <SiteShell>
       <PageIntro eyebrow="About VOVIX" title="Engineering from Chennai."
-        lead="VOVIX Private Limited builds automation, document intelligence and connected data systems for businesses and technology partners."
+        lead="VOVIX Private Limited builds workflow automation and connected data systems for businesses and technology partners, and runs VOVIX Payroll and VOVIX Connect."
         photo="v11-team-planning" photoPosition="60% 40%"
         photoAlt="Illustrative photograph: three colleagues discuss drawings and documents around a table in an office at dusk" />
 

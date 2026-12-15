@@ -14,7 +14,7 @@ import { track } from "@/lib/analytics";
 
 const TO = "admin@vovix.in";
 const TOPICS = [
-  "Workflow automation", "AI document processing", "Data pipelines", "API & system integration",
+  "Workflow automation", "Data pipelines", "API & system integration",
   "Web data ingestion", "Custom software / internal tools", "White-label partnership",
   "VOVIX Payroll", "VOVIX Connect", "Something else",
 ];
@@ -32,7 +32,7 @@ const MESSAGE: Record<string, { label: string; placeholder: string; required: bo
   "VOVIX Payroll": { label: "Anything we should know before the walkthrough", placeholder: "e.g. Two shifts, biometric attendance, ESI applies to about half the people…", required: false },
   "VOVIX Connect": { label: "What do customers ask you most?", placeholder: "e.g. Price and stock of a model, delivery to their area, opening hours…", required: false },
 };
-const DEFAULT_MESSAGE = { label: "Describe the workflow or integration", placeholder: "e.g. We receive ~800 purchase invoices a month by email and key them into Tally by hand…", required: true };
+const DEFAULT_MESSAGE = { label: "Describe the workflow or integration", placeholder: "e.g. Every evening someone copies the day's orders from WhatsApp into a spreadsheet and then into Tally…", required: true };
 const EXTRA_FIELDS = ["headcount", "payroll_today", "business_type", "link"];
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;

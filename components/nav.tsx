@@ -36,9 +36,9 @@ export function Navbar() {
         <nav aria-label="Main" className="flex h-[64px] items-center justify-between gap-3 border-b border-vx-line lg:h-[72px]">
           <Link href="/" aria-label="VOVIX home" className="-ml-1 flex shrink-0 items-center rounded-[4px] p-1">
             <picture className="contents">
-              <source srcSet="/assets/site/vovix-logo.webp" type="image/webp" />
+              <source srcSet="/assets/site/vovix-lockup.webp" type="image/webp" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/site/vovix-logo.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
+              <img src="/assets/site/vovix-lockup.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
                 className="block h-[32px] w-auto min-[360px]:h-[36px] lg:h-[44px]" fetchPriority="high" decoding="async" />
             </picture>
           </Link>

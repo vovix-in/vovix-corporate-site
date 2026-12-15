@@ -28,6 +28,8 @@ const nextConfig = {
       { source: "/contact.html",  destination: "/contact",  permanent: true },
       { source: "/legal/privacy.html", destination: "/legal/privacy", permanent: true },
       { source: "/legal/terms.html",   destination: "/legal/terms",   permanent: true },
+      // Document processing is no longer offered; the v11 page briefly existed.
+      { source: "/services/document-intelligence", destination: "/services", permanent: true },
     ];
   },
 };
