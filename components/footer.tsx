@@ -25,9 +25,12 @@ export function Footer({ cta = false }: { cta?: boolean }) {
           <div className="grid gap-y-10 lg:grid-cols-[478fr_287fr_276fr_287fr] lg:gap-y-0">
             <div>
               <Link href="/" aria-label="VOVIX home" className="inline-block rounded-[4px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/site/vovix-logo-light.webp" alt="VOVIX — Automate Your Alpha" width={1150} height={229}
-                  className="h-auto w-[230px] sm:w-[260px]" loading="lazy" decoding="async" />
+                <picture className="contents">
+                  <source srcSet="/assets/site/vovix-logo-light.webp" type="image/webp" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/site/vovix-logo-light.png" alt="VOVIX — Automate Your Alpha" width={480} height={175}
+                    className="block h-[52px] w-auto sm:h-[56px]" loading="lazy" decoding="async" />
+                </picture>
               </Link>
               <p className="mt-4 max-w-[350px] text-[17px] leading-[25px] text-vx-quiet sm:text-[18px] sm:leading-[26px]">
                 Engineering for the work between systems.
