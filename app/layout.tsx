@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 // Self-hosted variable fonts: no build-time call to Google Fonts, no runtime third-party request.
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 import { Effects } from "@/components/effects";
@@ -77,7 +76,7 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" style={{ ["--font-sans" as string]: "'Plus Jakarta Sans Variable'", ["--font-mono" as string]: "'JetBrains Mono Variable'", ["--font-serif" as string]: "'Instrument Serif'" }}>
+    <html lang="en-IN" style={{ ["--font-sans" as string]: "'Plus Jakarta Sans Variable'", ["--font-mono" as string]: "'JetBrains Mono Variable'" }}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </head>

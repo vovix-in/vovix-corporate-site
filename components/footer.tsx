@@ -3,9 +3,9 @@ import { whatsapp, WHATSAPP_DISPLAY, PAYROLL_BOOK_URL } from "@/lib/site";
 import { approvedCases } from "@/lib/case-studies";
 import { Button, Logo } from "./ui";
 
-/* Footer — v9. A closing call to action (off where the page already ends
-   on one), the sitemap columns, the office with its map, the disclaimers,
-   and the tagline set large as the page's last word.                    */
+/* Footer — v10. A closing call to action (off where the page already ends
+   on one), the sitemap columns, the office with its map and the
+   disclaimers.                                                          */
 
 const COLS = [
   { h: "Products", links: [
@@ -43,19 +43,18 @@ export function Footer({ cta = true }: { cta?: boolean }) {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ground-sub">
       {cta && (
-        <div className="shell pt-16 md:pt-20">
-          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] px-6 py-10 text-white sm:px-10 md:px-14 md:py-14">
-            <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+        <div className="shell pt-14 md:pt-16">
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] px-6 py-10 sm:px-10 md:px-12 md:py-12">
             <div className="relative grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
               <div>
-                <p className="kicker-dark"><span className="kicker-dot" aria-hidden />Not sure where to start?</p>
-                <h2 className="mt-5 max-w-[20ch] text-balance text-[clamp(30px,4vw,48px)] font-semibold leading-[1.04] tracking-[-0.035em]">
+                <p className="kicker"><span className="kicker-dot" aria-hidden />Not sure where to start?</p>
+                <h2 className="mt-4 max-w-[24ch] text-balance text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.2] tracking-[-0.022em] text-ink">
                   Tell us what you run. We&rsquo;ll show you <em className="serif-green">what to try first.</em>
                 </h2>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch xl:flex-row xl:justify-end">
                 <Button href={whatsapp()} size="lg" place="footer_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
-                <Button href={PAYROLL_BOOK_URL} external={false} size="lg" variant="onDark" signup="payroll" place="footer_cta">Book a walkthrough</Button>
+                <Button href={PAYROLL_BOOK_URL} external={false} size="lg" variant="secondary" signup="payroll" place="footer_cta">Book a walkthrough</Button>
               </div>
             </div>
           </div>
@@ -118,7 +117,7 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[12.5px] text-ink-muted">
-          <p>© {new Date().getFullYear()} VOVIX Private Limited · Guduvancheri, Tamil Nadu, India</p>
+          <p className="flex items-center gap-2">© {new Date().getFullYear()} VOVIX Private Limited · Guduvancheri, Tamil Nadu, India<span className="hidden sm:inline">·</span><span className="hidden font-semibold uppercase tracking-[0.12em] sm:inline">Automate your alpha</span></p>
           <div className="flex items-center gap-5">
             <a href="/legal/privacy" className="hover:text-ink">Privacy</a>
             <a href="/legal/terms" className="hover:text-ink">Terms</a>
@@ -127,10 +126,6 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         </div>
       </div>
 
-      {/* The tagline, set as the page's last word. Decorative: the logo carries the same line. */}
-      <p aria-hidden className="wordmark-outline pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[clamp(56px,12.5vw,190px)] font-extrabold leading-none tracking-[-0.05em]">
-        Automate your alpha
-      </p>
     </footer>
   );
 }

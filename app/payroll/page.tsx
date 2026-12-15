@@ -98,7 +98,7 @@ export default function Payroll() {
         lead="Managed payroll, compliance and workforce operations for Tamil Nadu factories with 20 to 150 employees. Vovix runs the month, the owner approves, and PF, ESI, PT, LWF and TDS each carry their own evidence."
         actions={<>
           <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="payroll_hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
-          <Button href="#pf-estimate" size="lg" variant="onDark" track="cta_click" place="payroll_hero">Estimate your PF cost</Button>
+          <Button href="#pf-estimate" size="lg" variant="secondary" track="cta_click" place="payroll_hero">Estimate your PF cost</Button>
         </>}
       >
         {/* ═══ TRY IT — PF estimate (PLG spec: the Payroll aha) ═══ */}
@@ -129,10 +129,9 @@ export default function Payroll() {
         </Section>
 
         {/* ═══ LIVE DEMO ═══ */}
-        <Section id="demo" tone="navy" className="overflow-hidden">
-          <div aria-hidden className="gridfield-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <Section id="demo" tone="sub" className="overflow-hidden">
           <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14 [&>*]:min-w-0">
-            <SectionHead dark className="!mb-0" eyebrow="See it run" title="A live month, not a screenshot."
+            <SectionHead className="!mb-0" eyebrow="See it run" title="A live month, not a screenshot."
               lead="This is the product's own UI with illustrative data. It advances through the five stages on its own; the owner's view on the left is the screen a factory owner opens." />
             <Reveal><PayrollDemo /></Reveal>
           </div>
@@ -228,31 +227,30 @@ export default function Payroll() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] text-white">
-            <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] text-ink">
             <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14 [&>*]:min-w-0">
               <div>
-                <div className="flex items-center gap-3"><Chip dark>Early access</Chip><span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-onspec">Onboarding a few factories at a time</span></div>
-                <h2 className="mt-5 text-balance text-[clamp(30px,3.8vw,44px)] font-semibold leading-[1.08] tracking-[-0.03em]">Book a payroll walkthrough.</h2>
-                <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">Bring one real month of attendance. We&rsquo;ll show you the run, the approval screen and the proof ledger for your plant, and say so honestly if your setup isn&rsquo;t a fit yet.</p>
-                <dl className="mt-8 divide-y divide-white/10 overflow-hidden rounded-card border border-white/10 bg-white/[0.03]">
+                <div className="flex items-center gap-3"><Chip>Early access</Chip><span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary">Onboarding a few factories at a time</span></div>
+                <h2 className="mt-5 text-balance text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.2] tracking-[-0.022em]">Book a payroll walkthrough.</h2>
+                <p className="mt-5 text-pretty text-lead font-normal text-ink-secondary">Bring one real month of attendance. We&rsquo;ll show you the run, the approval screen and the proof ledger for your plant, and say so honestly if your setup isn&rsquo;t a fit yet.</p>
+                <dl className="mt-8 divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
                   {[[Mail, "Email", "admin@vovix.in", "mailto:admin@vovix.in"], [Phone, "Phone", "+91 90806 40562", "tel:+919080640562"]].map(([I, k, v, h]) => {
                     const Icon = I as typeof Mail;
                     return (
                       <div key={k as string} className="flex items-center gap-3 px-5 py-3.5">
-                        <Icon size={16} className="shrink-0 text-brand-fill" aria-hidden />
+                        <Icon size={16} className="shrink-0 text-brand-ink" aria-hidden />
                         <dt className="sr-only">{k as string}</dt>
-                        <dd className="text-small font-semibold"><a href={h as string} className="hover:text-brand-fill">{v as string}</a></dd>
+                        <dd className="text-small font-semibold"><a href={h as string} className="hover:text-brand-ink">{v as string}</a></dd>
                       </div>
                     );
                   })}
                 </dl>
-                <p className="mt-4 text-[12.5px] text-white/55">Typical first reply within one business day (IST, Mon–Fri).</p>
+                <p className="mt-4 text-[12.5px] text-ink-muted">Typical first reply within one business day (IST, Mon–Fri).</p>
               </div>
-              <div className="rounded-panel border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-                <p className="eyebrow-dark">On the Payroll site</p>
+              <div className="rounded-panel border border-line bg-white p-6 sm:p-8">
+                <p className="eyebrow">On the Payroll site</p>
                 <h3 className="mt-3 text-balance text-[clamp(22px,2.4vw,28px)] font-semibold leading-tight tracking-[-0.02em]">See your own month in VOVIX Payroll.</h3>
-                <p className="mt-3 text-small text-ink-onspec">The booking form takes two minutes: your name, company, how many people are on the payroll and how payroll is done today. No calendar to fight with.</p>
+                <p className="mt-3 text-small text-ink-secondary">The booking form takes two minutes: your name, company, how many people are on the payroll and how payroll is done today. No calendar to fight with.</p>
                 <ol className="mt-6 space-y-3">
                   {[
                     ["Send the request", "On payroll.vovix.in, where the walkthrough is run."],
@@ -260,14 +258,14 @@ export default function Payroll() {
                     ["Bring one real month", "Attendance exports and last month's challans are enough."],
                   ].map(([h, p], i) => (
                     <li key={h} className="flex gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-fill/40 bg-brand-fill/10 font-mono text-[11px] font-bold text-brand-bright">{i + 1}</span>
-                      <span><span className="block text-small font-semibold text-white">{h}</span><span className="block text-[13px] text-ink-onspec">{p}</span></span>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-fill/40 bg-brand-wash font-mono text-[11px] font-bold text-brand-ink">{i + 1}</span>
+                      <span><span className="block text-small font-semibold text-ink">{h}</span><span className="block text-[13px] text-ink-secondary">{p}</span></span>
                     </li>
                   ))}
                 </ol>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="payroll_cta">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
-                  <Button href={whatsapp("Hi Vovix, I run a factory with ______ people and want a payroll walkthrough.")} size="lg" variant="onDark" place="payroll_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
+                  <Button href={whatsapp("Hi Vovix, I run a factory with ______ people and want a payroll walkthrough.")} size="lg" variant="secondary" place="payroll_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
                 </div>
               </div>
             </div>

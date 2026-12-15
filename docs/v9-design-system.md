@@ -1,5 +1,21 @@
 # VOVIX website v9 — from template to system
 
+> **v10 update (December 2026).** Feedback on v9: the dark sections, very
+> large headlines and editorial serif read as a startup or agency, not an
+> IT company. v10 keeps the v9 structure (page-specific hero variants,
+> ⌘K search, sub-nav) and changes the surface:
+>
+> - **Light everywhere.** Full-width white sticky header with an underline
+>   for the active section; light hero bands (soft grey-to-white gradient,
+>   dot grid); light CTA panels and footer. Navy sections became `sub`
+>   grey. Dark is kept only inside product UI mock-ups.
+> - **Restrained type.** Page H1 30–46px, section H2 26–36px, CTA H2 at
+>   most ~34px. No italic serif: emphasis is the same sans in green ink.
+>   Section padding 64/96px instead of 80/128px.
+> - **Corporate cues.** Kicker is a short green rule + uppercase label;
+>   home shows a static "works with" strip (same list as the platform
+>   page) instead of a scrolling marquee; photos sit in bordered frames.
+
 December 2026. Why every page used to look the same, what the current
 large-company sites do instead, and how v9 applies it.
 

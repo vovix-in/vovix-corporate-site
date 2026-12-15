@@ -39,7 +39,7 @@ export function PricingCalculator() {
           </div>
           <p className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">VOVIX Payroll · standard plan</p>
           <p className="mt-2 flex items-baseline gap-2">
-            <span className="text-[clamp(40px,5vw,56px)] font-bold leading-none tracking-[-0.035em] text-ink tnum">{inr(RATE)}</span>
+            <span className="text-[clamp(28px,2.8vw,38px)] font-bold leading-none tracking-[-0.035em] text-ink tnum">{inr(RATE)}</span>
             <span className="text-[15px] text-ink-secondary">per employee, per month</span>
           </p>
           <p className="mt-2 text-small text-ink-muted">{GST_NOTE} Minimum {inr(MIN_MONTHLY)} a month. No setup fee.</p>

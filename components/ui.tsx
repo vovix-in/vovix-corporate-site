@@ -189,7 +189,7 @@ export function Section({ id, tone: toneProp, alt = false, children, className =
   const tone = toneProp ?? (alt ? "sub" : "paper");
   const bg = tone === "navy" ? "on-dark bg-navy text-white" : tone === "sub" ? "bg-ground-sub" : "bg-ground-paper";
   return (
-    <section id={id} aria-label={label} className={`relative py-20 md:py-32 ${bg} ${className}`}>
+    <section id={id} aria-label={label} className={`relative py-16 md:py-24 ${bg} ${className}`}>
       <div className="shell relative">{children}</div>
     </section>
   );
@@ -197,10 +197,10 @@ export function Section({ id, tone: toneProp, alt = false, children, className =
 
 export function SectionHead({ eyebrow, title, lead, center = false, dark = false, className = "" }: { eyebrow: string; title: ReactNode; lead?: ReactNode; center?: boolean; dark?: boolean; className?: string }) {
   return (
-    <Reveal className={`mb-12 md:mb-16 ${center ? "mx-auto text-center" : ""} max-w-[760px] ${className}`}>
+    <Reveal className={`mb-10 md:mb-12 ${center ? "mx-auto text-center" : ""} max-w-[760px] ${className}`}>
       <p className={dark ? "kicker-dark" : "kicker"}><span className="kicker-dot" aria-hidden />{eyebrow}</p>
-      <h2 className={`mt-5 text-balance text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.04] tracking-[-0.038em] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
-      {lead && <p className={`mt-5 text-pretty text-lead font-normal ${dark ? "text-ink-onspec" : "text-ink-secondary"} ${center ? "mx-auto" : ""} max-w-[62ch]`}>{lead}</p>}
+      <h2 className={`mt-4 text-balance text-[clamp(26px,2.6vw,36px)] font-bold leading-[1.18] tracking-[-0.022em] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
+      {lead && <p className={`mt-4 text-pretty text-[17px] leading-[1.65] ${dark ? "text-ink-onspec" : "text-ink-secondary"} ${center ? "mx-auto" : ""} max-w-[62ch]`}>{lead}</p>}
     </Reveal>
   );
 }
