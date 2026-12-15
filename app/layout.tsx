@@ -2,8 +2,13 @@ import type { Metadata, Viewport } from "next";
 // Self-hosted variable fonts: no build-time call to Google Fonts, no runtime third-party request.
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
+import { Effects } from "@/components/effects";
+import { CommandPalette } from "@/components/command-palette";
+import { SITE_INDEX } from "@/lib/site-index";
+import { approvedCases } from "@/lib/case-studies";
 
 const SITE = "https://www.vovix.in";
 const TITLE = "VOVIX | Managed payroll and statutory compliance for Tamil Nadu factories";
@@ -72,7 +77,7 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" style={{ ["--font-sans" as string]: "'Plus Jakarta Sans Variable'", ["--font-mono" as string]: "'JetBrains Mono Variable'" }}>
+    <html lang="en-IN" style={{ ["--font-sans" as string]: "'Plus Jakarta Sans Variable'", ["--font-mono" as string]: "'JetBrains Mono Variable'", ["--font-serif" as string]: "'Instrument Serif'" }}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </head>
@@ -80,7 +85,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
           Skip to main content
         </a>
+        <div className="scroll-progress" aria-hidden />
         {children}
+        <CommandPalette items={SITE_INDEX.filter((x) => x.href !== "/customers" || approvedCases().length > 0)} />
+        <Effects />
         <Analytics />
       </body>
     </html>

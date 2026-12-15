@@ -61,11 +61,19 @@ const STAGES = [
 
 export default function Services() {
   return (
-    <PageShell photo="svc-workflow"
+    <PageShell photo="svc-workflow" variant="index"
       eyebrow="Engineering services"
-      title="Automation, AI and data systems, engineered to run unattended."
+      title={<>Automation, AI and data systems, engineered to <em className="serif-green">run unattended.</em></>}
+      index={[
+        { label: "What we build", href: "#capabilities", desc: "Seven services, problem to outcome" },
+        { label: "How we work", href: "#process", desc: "From first map to steady operation" },
+        { label: "Use cases", href: "#use-cases", desc: "Where our automation fits" },
+        { label: "White-label partners", href: "#white-label-partners", desc: "Behind your brand, under NDA" },
+        { label: "Estimate a timeline", href: "#estimate", desc: "Scope builder, no sign-up" },
+      ]}
+      sections={[["Services", "capabilities"], ["Process", "process"], ["Use cases", "use-cases"], ["AI agents", "agents"], ["White-label", "white-label-partners"], ["Why VOVIX", "why"], ["Estimate", "estimate"]]}
       lead="Seven ways we work with businesses, finance teams and technology partners — direct, or white-label behind your brand under NDA. Every engagement starts with a written scope, including the parts we'd advise you not to build yet."
-      actions={<><Button href="/contact" size="lg">Discuss Your Project</Button><Button href="#estimate" size="lg" variant="onDark">Estimate a timeline</Button></>}
+      actions={<><Button href="/contact" size="lg">Discuss Your Project</Button><Button href="#estimate" size="lg" variant="secondary">Estimate a timeline</Button></>}
     >
       <Section id="capabilities">
         <SectionHead eyebrow="What we build" title="Problem, approach, outcome — for each service." lead="Choose a service to see the business problem it addresses, how we engineer it, and what changes once it's running." />

@@ -46,7 +46,7 @@ export default function Products() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageShell
         eyebrow="Products"
-        title="Two products. Each one you can try before you talk to anyone."
+        title={<>Two products. Each one you can <em className="serif-green">try</em> before you talk to anyone.</>}
         lead="Built on the automation backbone we deliver for clients, then run and supported by VOVIX: managed payroll with every filing proven, and customer conversations answered on WhatsApp."
       >
         <Section id="pick" className="!pt-10 !pb-8 md:!pt-14 md:!pb-10">

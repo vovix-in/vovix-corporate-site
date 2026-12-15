@@ -7,6 +7,7 @@ import { PageShell } from "@/components/page-shell";
 import { Section, Reveal, Button } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { Scheduler } from "@/components/scheduler";
+import { Availability } from "@/components/availability";
 
 export const metadata: Metadata = {
   title: "Contact — Book a walkthrough or discuss a project",
@@ -41,12 +42,14 @@ export default function Contact() {
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-    <PageShell photo="team-cta" eyebrow="Contact" title="Tell us what you run. We'll say what to try first."
-      lead="Three ways in, each with a clear next step. Or just message us on WhatsApp in Tamil or English.">
+    <PageShell variant="compact" eyebrow="Contact" footerCta={false}
+      title={<>Tell us what you run. We&rsquo;ll say <em className="serif-green">what to try first.</em></>}
+      lead="Three ways in, each with a clear next step. Or just message us on WhatsApp in Tamil or English."
+      aside={<Availability />}>
       <Section id="routes" className="!pt-10 !pb-6 md:!pt-14 md:!pb-8">
         <ul className="grid gap-4 md:grid-cols-3">
           {ROUTES.map((r, i) => (
-            <Reveal as="li" key={r.h} delay={i * 0.06} className="flex flex-col rounded-panel border border-line bg-white p-6">
+            <Reveal as="li" key={r.h} delay={i * 0.06} className="spotlight flex flex-col rounded-panel border border-line bg-white p-6 transition-shadow hover:shadow-lifted">
               <span className="flex h-10 w-10 items-center justify-center rounded-control bg-brand-wash text-brand-ink"><r.i size={19} aria-hidden /></span>
               <h2 className="mt-4 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">{r.h}</h2>
               <p className="mt-2 text-small text-ink-secondary">{r.p}</p>

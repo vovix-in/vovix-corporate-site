@@ -52,12 +52,14 @@ export default function Pricing() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageShell eyebrow="VOVIX Payroll · Pricing"
+      <PageShell footerCta={false} eyebrow="VOVIX Payroll · Pricing"
+        crumbs={[["Home", "/"], ["VOVIX Payroll", "/payroll"], ["Pricing"]]}
+        sections={[["Calculator", "calculator"], ["What's included", "included"], ["Getting started", "onboarding"], ["Compare", "compare"], ["FAQ", "faq"]]}
         title="One plan. Per employee, per month. Everything included."
         lead={`No modules, no per-filing fees, no setup fee. ${inr(from)} per employee per month, or a flat ${inr(FOUNDER.price)} a month founder plan for the first ${FOUNDER.factories} factories to join.`}>
 
         {/* ═══ THE CARD ═══ */}
-        <Section className="!pt-0">
+        <Section id="calculator" className="!pt-16 md:!pt-20">
           <Reveal><PricingCalculator /></Reveal>
           {!CONFIRMED && (
             <p className="mx-auto mt-5 max-w-[70ch] text-center text-[12.5px] leading-relaxed text-ink-muted">
@@ -171,7 +173,7 @@ export default function Pricing() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy text-white">
+          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] text-white">
             <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
             <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14 [&>*]:min-w-0">
               <div>

@@ -16,7 +16,10 @@ const PRODUCTS = [
 
 export default function About() {
   return (
-    <PageShell photo="chennai" eyebrow="Company" title="About VOVIX"
+    <PageShell photo="chennai" variant="editorial" eyebrow="About VOVIX"
+      title={<>We automate the work <em className="serif-green">between</em> your systems.</>}
+      crumbs={[["Home", "/"], ["Company"]]}
+      facts={[["Incorporated", "2026 · Tamil Nadu"], ["Products", "Payroll · Connect"], ["Team", "Chennai, founder-led"], ["Languages", "Tamil & English"]]}
       lead="An engineering-led IT automation company. We build software that removes repetitive work, connects disconnected systems and turns unstructured data into something a business can act on.">
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.45fr_1fr]">

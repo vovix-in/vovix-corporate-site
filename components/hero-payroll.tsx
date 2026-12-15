@@ -103,18 +103,16 @@ function MonthCard() {
 
 export function HeroPayroll() {
   return (
-    <section aria-label="VOVIX Payroll" className="on-dark relative isolate overflow-hidden bg-navy text-white">
-      <div className="absolute inset-0 -z-20 opacity-40"><Photo name="payroll-desk" priority sizes="100vw" /></div>
+    <section aria-label="VOVIX Payroll" className="on-dark aurora-dark relative isolate overflow-hidden text-white">
+      <div className="absolute inset-0 -z-20 opacity-30 mix-blend-luminosity"><Photo name="payroll-desk" priority sizes="100vw" /></div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,27,37,0.98)_0%,rgba(7,40,54,0.92)_50%,rgba(7,40,54,0.7)_100%)]" />
       <div aria-hidden className="gridfield-dark absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
-      <div className="shell relative grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24 [&>*]:min-w-0">
+      <div className="shell relative grid items-center gap-12 pb-16 pt-[calc(var(--nav-h)+48px)] md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24 lg:pt-[calc(var(--nav-h)+72px)] [&>*]:min-w-0">
         <div className="max-w-[620px]">
-          <p className="rise flex items-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white/80">
-            <span className="brand-rule" aria-hidden />VOVIX Payroll · Tamil Nadu factories
-          </p>
-          <h1 className="rise mt-6 text-balance text-[clamp(38px,5vw,62px)] font-semibold leading-[1.04] tracking-[-0.038em] [animation-delay:.08s]">
-            Your factory&rsquo;s payroll, run every month. <span className="text-brand-fill">Every filing proven.</span>
+          <p className="rise kicker-dark"><span className="kicker-dot" aria-hidden />VOVIX Payroll · Tamil Nadu factories</p>
+          <h1 className="rise mt-6 text-balance text-[clamp(40px,5.6vw,72px)] font-semibold leading-[1.0] tracking-[-0.045em] [animation-delay:.08s]">
+            Your factory&rsquo;s payroll, run every month. <em className="serif-green text-[1.08em]">Every filing proven.</em>
           </h1>
           <p className="rise mt-6 max-w-[54ch] text-pretty text-lead font-normal text-white/80 [animation-delay:.16s]">
             Vovix runs the month and you approve it. PF, ESI, PT, LWF and TDS each carry their own evidence, workers get Tamil payslips, and the inspector gets a proof pack.

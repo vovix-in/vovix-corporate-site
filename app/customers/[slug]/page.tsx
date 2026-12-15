@@ -67,6 +67,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       <CaseViewed slug={c.slug} />
       <PageShell photo={c.photo}
         eyebrow={`Customer story · ${PRODUCT_LABEL[c.product]}`}
+        crumbs={[["Home", "/"], ["Customer stories", "/customers"], [c.title.length > 48 ? `${c.title.slice(0, 46)}…` : c.title]]}
         title={c.title}
         lead={c.summary}
         actions={<>

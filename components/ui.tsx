@@ -198,12 +198,9 @@ export function Section({ id, tone: toneProp, alt = false, children, className =
 export function SectionHead({ eyebrow, title, lead, center = false, dark = false, className = "" }: { eyebrow: string; title: ReactNode; lead?: ReactNode; center?: boolean; dark?: boolean; className?: string }) {
   return (
     <Reveal className={`mb-12 md:mb-16 ${center ? "mx-auto text-center" : ""} max-w-[760px] ${className}`}>
-      <div className={`mb-4 flex items-center gap-3 ${center ? "justify-center" : ""}`}>
-        <span className={dark ? "brand-rule" : "brand-rule-light"} aria-hidden />
-        <p className={dark ? "eyebrow-dark" : "eyebrow"}>{eyebrow}</p>
-      </div>
-      <h2 className={`text-balance text-[clamp(30px,3.8vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
-      {lead && <p className={`mt-5 text-pretty text-lead ${dark ? "text-ink-onspec" : "text-ink-secondary"} ${center ? "mx-auto" : ""} max-w-[64ch]`}>{lead}</p>}
+      <p className={dark ? "kicker-dark" : "kicker"}><span className="kicker-dot" aria-hidden />{eyebrow}</p>
+      <h2 className={`mt-5 text-balance text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.04] tracking-[-0.038em] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
+      {lead && <p className={`mt-5 text-pretty text-lead font-normal ${dark ? "text-ink-onspec" : "text-ink-secondary"} ${center ? "mx-auto" : ""} max-w-[62ch]`}>{lead}</p>}
     </Reveal>
   );
 }
@@ -211,7 +208,7 @@ export function SectionHead({ eyebrow, title, lead, center = false, dark = false
 /* ── Card ─────────────────────────────────────────────────────── */
 export function BentoCard({ children, className = "", interactive = true }: { children: ReactNode; className?: string; interactive?: boolean }) {
   return (
-    <div className={`group relative overflow-hidden rounded-card border border-line bg-ground-paper p-7 transition-all duration-300 ${
+    <div className={`spotlight group relative overflow-hidden rounded-card border border-line bg-ground-paper p-7 transition-all duration-300 ${
       interactive ? "hover:-translate-y-1 hover:border-brand-fill/40 hover:shadow-lifted" : ""
     } ${className}`}>
       {interactive && (

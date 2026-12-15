@@ -85,9 +85,12 @@ export default function Connect() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageShell photo="connect-phone"
+      <PageShell footerCta={false} photo="connect-phone"
         eyebrow="VOVIX Connect · Early access"
         title={CONNECT.title}
+        crumbs={[["Home", "/"], ["Products", "/products"], ["VOVIX Connect"]]}
+        highlights={["Replies in Tamil or English from your own catalogue", "Hands over to a person when it matters", "Your number, your data"]}
+        sections={[["Try it", "try"], ["Who it's for", "for"], ["How it works", "how"], ["Conversation", "demo"], ["Where the line is", "answers"], ["Your data", "data"], ["FAQ", "faq"]]}
         lead={CONNECT.body}
         actions={<>
           <Button href="#try" size="lg" track="cta_click" place="connect_hero">Try the demo agent <ArrowRight size={18} aria-hidden /></Button>
@@ -197,7 +200,7 @@ export default function Connect() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy px-6 py-12 text-center text-white sm:px-10 lg:py-16">
+          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] px-6 py-12 text-center text-white sm:px-10 lg:py-16">
             <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
             <div className="relative mx-auto max-w-[640px]">
               <h2 className="text-balance text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">Send us one question your customers keep asking.</h2>
