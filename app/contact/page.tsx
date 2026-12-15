@@ -26,7 +26,7 @@ export default function Contact() {
             <h2 className="mt-[13px] font-display text-[33px] font-bold leading-[36px] tracking-[-0.045em] text-vx-ink lg:text-[44px] lg:leading-[47px] lg:tracking-[-0.034em]">Talk to VOVIX.</h2>
             <address className="mt-[14px] not-italic text-[15px] leading-[23px] text-vx-subdued lg:text-[17px] lg:leading-[27px]">
               <a href="mailto:admin@vovix.in" className="text-vx-ink underline decoration-vx-line underline-offset-4 hover:decoration-vx-ink">admin@vovix.in</a><br />
-              Guduvancheri, Chennai, Tamil Nadu
+              Chennai, Tamil Nadu
             </address>
             <Btn href="mailto:admin@vovix.in" variant="outline" size="sm" track="email_click" place="contact_direct" className="mt-[34px] lg:mt-[26px]">Email VOVIX</Btn>
           </div>
