@@ -184,7 +184,7 @@ function PicApprove() {
             ))}
           </ul>
           <div className="mt-4 flex gap-2">
-            <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-control bg-brand-fill px-3 py-2 text-[12.5px] font-bold text-navy"><ShieldCheck size={14} aria-hidden /> Approve October</span>
+            <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-control bg-brand-fill px-3 py-2 text-[12.5px] font-bold text-white"><ShieldCheck size={14} aria-hidden /> Approve October</span>
             <span className="inline-flex items-center justify-center rounded-control border border-line px-3 py-2 text-[12.5px] font-semibold text-ink-secondary">Send back</span>
           </div>
         </div>

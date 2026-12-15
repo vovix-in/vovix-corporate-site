@@ -106,8 +106,8 @@ export const CASES: CaseStudy[] = [
       ],
     },
     related: [
-      { label: "How a payroll month runs", href: "/payroll#month" },
-      { label: "Estimate your PF cost", href: "/payroll#pf-estimate" },
+      { label: "How a payroll month runs", href: "/payroll" },
+      { label: "Estimate your PF cost", href: "/payroll/pricing#pf-estimate" },
       { label: "Payroll pricing", href: "/payroll/pricing" },
     ],
   },

@@ -3,6 +3,7 @@ import { Check, Minus, ArrowRight, Plus, Calculator, Users, FileCheck2, Wrench }
 import { PageShell } from "@/components/page-shell";
 import { Button, Reveal, Section, SectionHead } from "@/components/ui";
 import { PricingCalculator } from "@/components/pricing-calculator";
+import { PfEstimate } from "@/components/pf-estimate";
 import { ContactForm } from "@/components/contact-form";
 import { CONFIRMED, CURRENCY, RATE, MIN_MONTHLY, FOUNDER, SOURCE_DATE, INCLUDED, NOT_INCLUDED, FAQ, inr } from "@/components/pricing-data";
 
@@ -68,8 +69,15 @@ export default function Pricing() {
           )}
         </Section>
 
+        {/* ═══ PF estimate — moved here from /payroll in v11 ═══ */}
+        <Section id="pf-estimate" tone="sub" className="!py-14 md:!py-20">
+          <SectionHead className="!mb-8 md:!mb-10" eyebrow="Try it first" title="What does PF cost your plant each month?"
+            lead="Most owners have never seen the employer share added up for the whole plant, or what the long-discussed ceiling change would do to it. Two answers and you have both." />
+          <Reveal><PfEstimate /></Reveal>
+        </Section>
+
         {/* ═══ INCLUDED / NOT ═══ */}
-        <Section id="included" tone="sub">
+        <Section id="included">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 [&>*]:min-w-0">
             <div>
               <SectionHead eyebrow="What the fee covers" title="The whole month, not a licence." lead="Everything a factory needs to pay people correctly and prove it, done by Vovix each month." />
@@ -94,7 +102,7 @@ export default function Pricing() {
         </Section>
 
         {/* ═══ ONBOARDING ═══ */}
-        <Section id="onboarding">
+        <Section id="onboarding" tone="sub">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 [&>*]:min-w-0">
             <SectionHead className="!mb-0" eyebrow="Getting started" title="No setup fee, and the first month is already checked."
               lead="Getting started is free and follows a fixed sequence. By the time you approve your first live month, it has already been run in parallel against the previous one." />
@@ -121,7 +129,7 @@ export default function Pricing() {
         </Section>
 
         {/* ═══ COMPARE ═══ */}
-        <Section id="compare" tone="sub">
+        <Section id="compare">
           <SectionHead eyebrow="What to compare it with" title="Software gives you a tool. A retainer gives you a person. This gives you the month, done."
             lead="The honest comparison is not price per seat. It is who carries the work and who carries the proof." />
           <Reveal>
@@ -152,7 +160,7 @@ export default function Pricing() {
         </Section>
 
         {/* ═══ FAQ ═══ */}
-        <Section id="faq">
+        <Section id="faq" tone="sub">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 [&>*]:min-w-0">
             <SectionHead className="!mb-0" eyebrow="Pricing FAQ" title="The questions owners ask before they sign." />
             <Reveal>

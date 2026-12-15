@@ -125,7 +125,7 @@ export function ConnectTryIt() {
               {CONNECT_SIGNUP_URL
                 ? <Button href={signupHref} signup="connect" place="connect_tryit" size="md">Try it on my number <ArrowRight size={16} aria-hidden /></Button>
                 : <a href={signupHref} target="_blank" rel="noopener noreferrer" data-event="result_sent" data-product="connect" data-channel="whatsapp" data-tryit="demo_agent" data-place="connect_tryit"
-                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control bg-brand-fill px-5 py-3 text-small font-bold text-navy shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover"><MessageCircle size={16} aria-hidden /> Send to Vovix</a>}
+                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control bg-brand-fill px-5 py-3 text-small font-bold text-white shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover"><MessageCircle size={16} aria-hidden /> Send to Vovix</a>}
             </div>
             <p className="mt-2 text-[11.5px] text-ink-muted">{CONNECT_SIGNUP_URL ? "Opens VOVIX Connect sign-up with your business type and link filled in." : "Opens WhatsApp with your business type and link in the message. Nothing is sent until you press send."}</p>
           </div>
@@ -173,7 +173,7 @@ export function ConnectTryIt() {
             </div>
             <div className="flex items-center gap-2 bg-[#EEF3EF] px-3 pb-3">
               <span className="flex-1 rounded-full bg-white px-3 py-2 text-[12px] text-ink-muted">Reply in Tamil or English…</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-fill text-navy"><Send size={15} aria-hidden /></span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-fill text-white"><Send size={15} aria-hidden /></span>
             </div>
           </div>
         </div>

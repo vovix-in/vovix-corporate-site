@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 // Self-hosted variable fonts: no build-time call to Google Fonts, no runtime third-party request.
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/dm-sans/opsz.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 import { Effects } from "@/components/effects";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F4F3F1", width: "device-width", initialScale: 1 };
 
 const orgLd = {
   "@context": "https://schema.org",
@@ -76,12 +77,12 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" style={{ ["--font-sans" as string]: "'Plus Jakarta Sans Variable'", ["--font-mono" as string]: "'JetBrains Mono Variable'" }}>
+    <html lang="en-IN" style={{ ["--font-display" as string]: "'Space Grotesk Variable'", ["--font-sans" as string]: "'DM Sans Variable'", ["--font-mono" as string]: "'IBM Plex Mono'" }}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-navy focus:px-4 focus:py-2 focus:text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[5px] focus:bg-vx-violet focus:px-4 focus:py-2 focus:text-white">
           Skip to main content
         </a>
         <div className="scroll-progress" aria-hidden />
