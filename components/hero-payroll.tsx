@@ -3,7 +3,6 @@
 import { ArrowRight, Check, ShieldCheck, Clock, Banknote, FileCheck2 } from "lucide-react";
 import { Button, Illustrative, usePausable, useTicker } from "./ui";
 import { PAYROLL_BOOK_URL } from "@/lib/site";
-import { Photo } from "./photo";
 
 /* Homepage hero — v6, payroll-first.
    One promise, one product picture, two actions. Replaces the three-slide
@@ -49,7 +48,7 @@ function MonthCard() {
   const St = STATUS[s];
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-panel border border-white/15 bg-white text-ink shadow-floating">
+    <div ref={ref} className="overflow-hidden rounded-panel border border-line bg-white text-ink shadow-floating">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-ground-sub px-4 py-2.5">
         <span className="truncate font-mono text-[11px] font-semibold text-ink-muted">payroll.vovix.in · Chennai Precision Components · Oct 2026</span>
         <Illustrative />
@@ -103,31 +102,30 @@ function MonthCard() {
 
 export function HeroPayroll() {
   return (
-    <section aria-label="VOVIX Payroll" className="on-dark aurora-dark relative isolate overflow-hidden text-white">
-      <div className="absolute inset-0 -z-20 opacity-30 mix-blend-luminosity"><Photo name="payroll-desk" priority sizes="100vw" /></div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,27,37,0.98)_0%,rgba(7,40,54,0.92)_50%,rgba(7,40,54,0.7)_100%)]" />
-      <div aria-hidden className="gridfield-dark absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+    <section aria-label="VOVIX Payroll" className="relative isolate overflow-hidden border-b border-line bg-[linear-gradient(180deg,#F4F7F9_0%,#FFFFFF_100%)]">
+            <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(9,165,76,0.10),transparent_70%)]" />
+      <div aria-hidden className="dotfield absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
 
-      <div className="shell relative grid items-center gap-12 pb-16 pt-[calc(var(--nav-h)+48px)] md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24 lg:pt-[calc(var(--nav-h)+72px)] [&>*]:min-w-0">
+      <div className="shell relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24 [&>*]:min-w-0">
         <div className="max-w-[620px]">
-          <p className="rise kicker-dark"><span className="kicker-dot" aria-hidden />VOVIX Payroll · Tamil Nadu factories</p>
-          <h1 className="rise mt-6 text-balance text-[clamp(40px,5.6vw,72px)] font-semibold leading-[1.0] tracking-[-0.045em] [animation-delay:.08s]">
-            Your factory&rsquo;s payroll, run every month. <em className="serif-green text-[1.08em]">Every filing proven.</em>
+          <p className="rise kicker"><span className="kicker-dot" aria-hidden />VOVIX Payroll · Tamil Nadu factories</p>
+          <h1 className="rise mt-5 text-balance text-[clamp(30px,3.6vw,46px)] font-bold leading-[1.1] tracking-[-0.025em] text-ink [animation-delay:.08s]">
+            Your factory&rsquo;s payroll, run every month. <em className="serif-green">Every filing proven.</em>
           </h1>
-          <p className="rise mt-6 max-w-[54ch] text-pretty text-lead font-normal text-white/80 [animation-delay:.16s]">
+          <p className="rise mt-5 max-w-[54ch] text-pretty text-[17px] leading-[1.65] text-ink-secondary [animation-delay:.16s]">
             Vovix runs the month and you approve it. PF, ESI, PT, LWF and TDS each carry their own evidence, workers get Tamil payslips, and the inspector gets a proof pack.
           </p>
           <div className="rise mt-9 flex flex-col gap-3 sm:flex-row [animation-delay:.24s]">
             <Button href={PAYROLL_BOOK_URL} external={false} size="lg" signup="payroll" place="hero">Book a payroll walkthrough <ArrowRight size={18} aria-hidden /></Button>
-            <Button href="/payroll#month" size="lg" variant="onDark" track="cta_click" place="hero">See how a month runs</Button>
+            <Button href="/payroll#month" size="lg" variant="secondary" track="cta_click" place="hero">See how a month runs</Button>
           </div>
-          <ul className="rise mt-10 grid gap-2.5 border-t border-white/10 pt-6 sm:grid-cols-3 [animation-delay:.32s]">
+          <ul className="rise mt-10 grid gap-2.5 border-t border-line pt-6 sm:grid-cols-3 [animation-delay:.32s]">
             {PROOF.map((x) => (
-              <li key={x} className="flex items-start gap-2 text-[13.5px] leading-snug text-white/80"><Check size={15} className="mt-0.5 shrink-0 text-brand-fill" aria-hidden />{x}</li>
+              <li key={x} className="flex items-start gap-2 text-[13.5px] leading-snug text-ink-secondary"><Check size={15} className="mt-0.5 shrink-0 text-brand-ink" aria-hidden />{x}</li>
             ))}
           </ul>
-          <p className="rise mt-6 text-[13px] text-white/60 [animation-delay:.4s]">
-            Also from VOVIX: <a href="/connect" className="font-semibold text-white/85 hover:text-brand-fill">Connect</a> for customer conversations on WhatsApp, and <a href="/services" className="font-semibold text-white/85 hover:text-brand-fill">custom automation</a> for the work between your systems.
+          <p className="rise mt-6 text-[13px] text-ink-muted [animation-delay:.4s]">
+            Also from VOVIX: <a href="/connect" className="font-semibold text-ink hover:text-brand-ink">Connect</a> for customer conversations on WhatsApp, and <a href="/services" className="font-semibold text-ink hover:text-brand-ink">custom automation</a> for the work between your systems.
           </p>
         </div>
 

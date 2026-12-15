@@ -40,10 +40,7 @@ const SERVICES = [
   { id: "white-label", i: Layers,          h: "White-label engineering",      p: "Unbranded backends and integrations delivered under mutual NDA." },
 ];
 
-const TICKER = [
-  "PF ECR", "ESI", "Professional tax", "LWF", "TDS · 24Q", "Tamil payslips", "TallyPrime",
-  "WhatsApp Business", "Bank files", "Maker–checker", "Audit trail", "AWS Mumbai", "Tamil & English",
-];
+const TECH = ["TallyPrime", "Excel", "WhatsApp Business", "Gmail & Outlook", "AWS", "PostgreSQL", "MongoDB", "REST APIs & webhooks"];
 
 /* Trust strip: facts the site already states elsewhere, nothing new.
    DPIIT recognition and Meta Tech Provider status (named in the spec)
@@ -64,14 +61,13 @@ export default function Home() {
         {/* ═══ 1 · HERO (payroll-first, v6) + ROUTER ═══ */}
         <HeroPayroll />
 
-        {/* Capability ticker — facts the site states elsewhere, in place of a logo wall we cannot show yet. */}
-        <section aria-label="What VOVIX works with" className="border-b border-line bg-white">
-          <div className="marquee overflow-hidden py-5">
-            <ul className="marquee-track flex w-max items-center gap-10 pr-10">
-              {[...TICKER, ...TICKER].map((t, i) => (
-                <li key={i} aria-hidden={i >= TICKER.length || undefined} className="flex items-center gap-10 whitespace-nowrap font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                  {t}<span className="h-1.5 w-1.5 rounded-full bg-brand-fill/60" aria-hidden />
-                </li>
+        {/* Technology strip — the systems VOVIX builds on and connects to (same list as /platform#works-with). */}
+        <section aria-label="Technologies we work with" className="border-b border-line bg-white">
+          <div className="shell flex flex-col gap-4 py-7 lg:flex-row lg:items-center lg:gap-10">
+            <p className="shrink-0 text-[13px] font-semibold text-ink-muted lg:w-[200px]">Built on and integrated with the systems you already run</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {TECH.map((t) => (
+                <li key={t} className="rounded-control border border-line bg-ground-sub px-3.5 py-2 text-[13.5px] font-semibold text-ink-secondary">{t}</li>
               ))}
             </ul>
           </div>
@@ -90,14 +86,14 @@ export default function Home() {
             {PRODUCT_CARDS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.06}>
                 <a href={p.href} data-event="cta_click" data-place="home_product_card" data-product={p.name}
-                   className="spotlight group flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-raised transition-all duration-300 hover:-translate-y-1 hover:shadow-floating">
+                   className="spotlight group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-white shadow-raised transition-all duration-300 hover:-translate-y-1 hover:shadow-floating">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Photo name={p.photo} sizes="(min-width: 768px) 50vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
                     <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider ${p.live ? "bg-brand-fill text-navy" : "bg-white/90 text-ink"}`}>{p.status}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-ink">{p.tag}</p>
-                    <h3 className="mt-2 text-[26px] font-semibold tracking-[-0.03em] text-ink">{p.name}</h3>
+                    <h3 className="mt-2 text-[22px] font-bold tracking-[-0.02em] text-ink">{p.name}</h3>
                     <p className="mt-2 text-small leading-relaxed text-ink-secondary">{p.desc}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-small font-semibold text-brand-ink">{p.cta} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
                   </div>
@@ -116,7 +112,7 @@ export default function Home() {
               <Reveal as="li" key={s.h} delay={i * 0.06} className="spotlight rounded-panel border border-line bg-white p-7">
                 <div className="flex items-center justify-between">
                   <span className={`flex h-11 w-11 items-center justify-center rounded-full ${i === 0 ? "bg-navy text-brand-fill" : "bg-brand-wash text-brand-ink"}`}><s.i size={19} aria-hidden /></span>
-                  <span className="tnum font-mono text-[40px] font-semibold leading-none tracking-[-0.04em] text-ground-sunken">0{i + 1}</span>
+                  <span className="tnum text-[13px] font-semibold text-ink-muted">Step 0{i + 1}</span>
                 </div>
                 <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.015em] text-ink">{s.h}</h3>
                 <p className="mt-2 text-small leading-relaxed text-ink-secondary">{s.p}</p>
@@ -152,14 +148,13 @@ export default function Home() {
             {SERVICES.map((s, i) => (
               <Reveal as="li" key={s.id} delay={i * 0.03} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}>
                 {i === 0 ? (
-                  <a href={`/services#${s.id}`} className="on-dark group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-panel text-white">
-                    <div className="absolute inset-0 -z-0"><Photo name="svc-workflow" sizes="(min-width: 1024px) 50vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" /></div>
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
-                    <div className="relative p-7">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-control bg-brand-fill text-navy"><s.i size={20} aria-hidden /></span>
-                      <span className="mt-5 block text-[26px] font-semibold leading-tight tracking-[-0.03em]">{s.h}</span>
-                      <span className="mt-2 block max-w-[40ch] text-small text-white/75">{s.p}</span>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-brand-fill">Explore <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <a href={`/services#${s.id}`} className="spotlight group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lifted">
+                    <div className="relative aspect-[16/8] overflow-hidden"><Photo name="svc-workflow" sizes="(min-width: 1024px) 50vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" /></div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-control bg-brand-wash text-brand-ink"><s.i size={18} aria-hidden /></span>
+                      <span className="mt-4 text-[20px] font-bold leading-snug tracking-[-0.015em] text-ink">{s.h}</span>
+                      <span className="mt-1.5 max-w-[46ch] text-small text-ink-secondary">{s.p}</span>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-small font-semibold text-brand-ink">Explore <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
                     </div>
                   </a>
                 ) : (
@@ -172,13 +167,13 @@ export default function Home() {
               </Reveal>
             ))}
             <Reveal as="li" delay={0.24} className="sm:col-span-2">
-              <a href="/services#estimate" className="on-dark aurora-dark group flex h-full flex-col justify-between gap-6 rounded-panel p-6 text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lifted sm:flex-row sm:items-end">
+              <a href="/services#estimate" className="group flex h-full flex-col justify-between gap-6 rounded-panel border border-brand-fill/30 bg-brand-wash p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lifted sm:flex-row sm:items-end">
                 <span>
-                  <span className="kicker-dark"><span className="kicker-dot" aria-hidden />Try it</span>
-                  <span className="mt-4 block text-[20px] font-semibold leading-snug tracking-[-0.02em]">Roughly what would your build take?</span>
-                  <span className="mt-1.5 block text-[13.5px] leading-relaxed text-white/75">Pick what it connects to and get a timeline range, no sign-up.</span>
+                  <span className="kicker"><span className="kicker-dot" aria-hidden />Try it</span>
+                  <span className="mt-3 block text-[19px] font-bold leading-snug tracking-[-0.015em] text-ink">Roughly what would your build take?</span>
+                  <span className="mt-1.5 block text-[13.5px] leading-relaxed text-ink-secondary">Pick what it connects to and get a timeline range, no sign-up.</span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-brand-fill">Open the scope builder <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-brand-ink">Open the scope builder <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
               </a>
             </Reveal>
           </ul>
@@ -204,19 +199,17 @@ export default function Home() {
 
         {/* ═══ 7 · FINAL CTA ═══ */}
         <Section id="contact" className="!pt-16">
-          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] text-white">
-            <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
-            <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(9,165,76,0.22),transparent_70%)]" />
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] text-ink">
             <div className="relative grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:p-14">
               <div>
-                <p className="kicker-dark"><span className="kicker-dot" aria-hidden />Not sure where to start?</p>
-                <h2 className="mt-5 text-balance text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.04] tracking-[-0.038em]">Tell us what you run. We&rsquo;ll show you <em className="serif-green">what to try first.</em></h2>
-                <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">One message on WhatsApp, in Tamil or English. A person replies, usually within one business day, and says plainly if we are not the right fit.</p>
+                <p className="kicker"><span className="kicker-dot" aria-hidden />Not sure where to start?</p>
+                <h2 className="mt-5 text-balance text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.2] tracking-[-0.022em]">Tell us what you run. We&rsquo;ll show you <em className="serif-green">what to try first.</em></h2>
+                <p className="mt-5 text-pretty text-lead font-normal text-ink-secondary">One message on WhatsApp, in Tamil or English. A person replies, usually within one business day, and says plainly if we are not the right fit.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={whatsapp()} size="lg" place="home_final_cta"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
-                  <Button href={PAYROLL_BOOK_URL} external={false} size="lg" variant="onDark" signup="payroll" place="home_final_cta">Book a payroll walkthrough</Button>
+                  <Button href={PAYROLL_BOOK_URL} external={false} size="lg" variant="secondary" signup="payroll" place="home_final_cta">Book a payroll walkthrough</Button>
                 </div>
-                <p className="mt-4 text-[12.5px] text-white/55">Prefer email? <a href="mailto:admin@vovix.in" className="font-semibold text-white/80 hover:text-brand-fill">admin@vovix.in</a> · Mon–Sat, IST.</p>
+                <p className="mt-4 text-[12.5px] text-ink-muted">Prefer email? <a href="mailto:admin@vovix.in" className="font-semibold text-ink-secondary hover:text-brand-ink">admin@vovix.in</a> · Mon–Sat, IST.</p>
               </div>
               <div className="aspect-[4/3] overflow-hidden rounded-card lg:aspect-[5/4]"><Photo name="team-cta" sizes="(min-width: 1024px) 40vw, 100vw" /></div>
             </div>

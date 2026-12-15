@@ -5,24 +5,24 @@ import { Footer } from "./footer";
 import { Photo, type PhotoName } from "./photo";
 import { SubNav } from "./sub-nav";
 
-/* PageShell — v9.
-   v8 gave every inner page the same header: photo, dark wash, eyebrow,
-   H1, lead. v9 gives each kind of page its own shape, chosen with
-   `variant`:
+/* PageShell — v10.
+   Light, compact page headers in the manner of an enterprise IT site:
+   white and pale-grey surfaces, a restrained type scale, one photo at
+   most. Each kind of page still gets its own composition via `variant`:
 
-     split      product pages — text left, a framed photo right with a
-                glass card of highlights floating over it (dark aurora).
-     index      services, platform — an oversized headline beside a
-                numbered table of contents, then a wide photo band.
-     editorial  company pages — centred display type, then a full-width
-                photo that settles into place on scroll, with a facts bar.
-     compact    utility pages — light, two columns, a custom `aside`
+     split      product pages — text left, framed photo right, a white
+                card of highlights over the photo's corner.
+     index      services, platform — headline beside a numbered
+                "On this page" list.
+     editorial  company pages — text left, photo right, a strip of
+                company facts underneath.
+     compact    utility pages — text left, a custom `aside` right
                 (pricing, contact, legal, product index).
 
    Every variant carries breadcrumbs (with BreadcrumbList JSON-LD), and
    `sections` adds a sticky in-page nav with scroll-spy (components/sub-nav).
-   Titles accept nodes: wrap one or two words in <em className="serif-green">
-   for the editorial serif accent.                                       */
+   Wrap a word or two of the title in <em className="serif-green"> to set
+   it in the brand green.                                               */
 
 export type Crumb = [label: string, href?: string];
 type Variant = "split" | "index" | "editorial" | "compact";
@@ -79,144 +79,127 @@ function Kicker({ children, dark }: { children: ReactNode; dark: boolean }) {
   return <p className={`rise ${dark ? "kicker-dark" : "kicker"}`}><span className="kicker-dot" aria-hidden />{children}</p>;
 }
 
-const H1 = "rise text-balance font-semibold leading-[1.02] tracking-[-0.04em] [animation-delay:.06s]";
+const H1 = "rise text-balance font-bold leading-[1.12] tracking-[-0.025em] text-ink [animation-delay:.06s]";
+const H1_SIZE = "text-[clamp(30px,3.4vw,46px)]";
+const LEAD = "rise mt-5 max-w-[60ch] text-pretty text-[17px] leading-[1.65] text-ink-secondary [animation-delay:.12s]";
+const ACTIONS = "rise mt-8 flex flex-wrap gap-3 [animation-delay:.18s]";
+
+function HeroFrame({ children, trail }: { children: ReactNode; trail: Crumb[] }) {
+  return (
+    <section className="relative isolate overflow-hidden border-b border-line bg-[linear-gradient(180deg,#F4F7F9_0%,#FFFFFF_100%)]">
+      <div aria-hidden className="dotfield absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+      <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(9,165,76,0.08),transparent_70%)]" />
+      <div className="shell pb-14 pt-8 md:pb-20 md:pt-10">
+        <Breadcrumbs crumbs={trail} dark={false} />
+        <div className="mt-8 md:mt-10">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function Text({ eyebrow, title, lead, actions }: Pick<Props, "eyebrow" | "title" | "lead" | "actions">) {
+  return (
+    <div>
+      <Kicker dark={false}>{eyebrow}</Kicker>
+      <h1 className={`${H1} ${H1_SIZE} mt-4 max-w-[22ch]`}>{title}</h1>
+      {lead && <p className={LEAD}>{lead}</p>}
+      {actions && <div className={ACTIONS}>{actions}</div>}
+    </div>
+  );
+}
+
+function Framed({ photo, children }: { photo: PhotoName; children?: ReactNode }) {
+  return (
+    <div className="rise relative [animation-delay:.14s]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-line shadow-lifted">
+        <Photo name={photo} priority sizes="(min-width: 1024px) 44vw, 100vw" />
+      </div>
+      {children}
+    </div>
+  );
+}
 
 export function PageShell({
   eyebrow, title, lead, children, actions, photo, variant, crumbs, highlights, index, facts, aside, sections, footerCta = true,
 }: Props) {
   const v: Variant = variant ?? (photo ? "split" : "compact");
   const trail: Crumb[] = crumbs ?? [["Home", "/"], [eyebrow.split(" · ")[0]]];
-  const dark = v === "split";
+  const text = <Text eyebrow={eyebrow} title={title} lead={lead} actions={actions} />;
 
-  let hero: ReactNode;
-
+  let body: ReactNode;
   if (v === "split") {
-    hero = (
-      <section className="on-dark aurora-dark relative isolate overflow-hidden text-white">
-        <div aria-hidden className="gridfield-dark absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_30%_20%,black,transparent_70%)]" />
-        <div className="shell relative grid items-center gap-12 pb-16 pt-[calc(var(--nav-h)+40px)] md:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-[calc(var(--nav-h)+56px)]">
-          <div>
-            <Breadcrumbs crumbs={trail} dark />
-            <div className="mt-8"><Kicker dark>{eyebrow}</Kicker></div>
-            <h1 className={`${H1} mt-5 max-w-[18ch] text-[clamp(38px,5.4vw,68px)]`}>{title}</h1>
-            {lead && <p className="rise mt-6 max-w-[56ch] text-pretty text-lead font-normal text-white/75 [animation-delay:.12s]">{lead}</p>}
-            {actions && <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:.18s]">{actions}</div>}
-          </div>
-          {aside ?? (photo && (
-            <div className="rise relative [animation-delay:.14s]">
-              <div aria-hidden className="absolute -inset-6 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgba(9,165,76,0.35),transparent)] blur-2xl" />
-              <div className="relative aspect-[4/3.2] overflow-hidden rounded-[28px] ring-1 ring-white/15 shadow-floating">
-                <Photo name={photo} priority sizes="(min-width: 1024px) 46vw, 100vw" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent" />
-              </div>
-              {highlights && highlights.length > 0 && (
-                <ul className="glass absolute -bottom-6 left-4 right-4 rounded-card border border-white/70 p-4 text-ink shadow-floating sm:left-auto sm:right-[-12px] sm:w-[320px] lg:-left-10 lg:right-auto">
-                  {highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 py-1 text-[13.5px] font-medium leading-snug">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-fill text-navy"><Check size={11} strokeWidth={3} aria-hidden /></span>{h}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+    body = (
+      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        {text}
+        {aside ?? (photo && (
+          <Framed photo={photo}>
+            {highlights && highlights.length > 0 && (
+              <ul className="relative -mt-10 ml-4 mr-4 rounded-card border border-line bg-white p-4 shadow-lifted sm:absolute sm:-bottom-8 sm:-left-8 sm:m-0 sm:w-[330px]">
+                {highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2.5 py-1 text-[13.5px] font-medium leading-snug text-ink">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-wash text-brand-ink"><Check size={11} strokeWidth={3} aria-hidden /></span>{h}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Framed>
+        ))}
+      </div>
     );
   } else if (v === "index") {
-    hero = (
-      <section className="aurora-light relative isolate overflow-hidden border-b border-line">
-        <div aria-hidden className="dotfield absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
-        <div className="shell pt-[calc(var(--nav-h)+40px)] lg:pt-[calc(var(--nav-h)+56px)]">
-          <Breadcrumbs crumbs={trail} dark={false} />
-          <div className="mt-8 grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
-            <div>
-              <Kicker dark={false}>{eyebrow}</Kicker>
-              <h1 className={`${H1} mt-5 text-[clamp(40px,6.2vw,84px)] text-ink`}>{title}</h1>
-              {lead && <p className="rise mt-7 max-w-[60ch] text-pretty text-lead font-normal text-ink-secondary [animation-delay:.12s]">{lead}</p>}
-              {actions && <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:.18s]">{actions}</div>}
-            </div>
-            {index && (
-              <nav aria-label="On this page" className="rise self-end [animation-delay:.16s]">
-                <p className="eyebrow mb-3">On this page</p>
-                <ol className="divide-y divide-line border-y border-line">
-                  {index.map((e, i) => (
-                    <li key={e.href}>
-                      <a href={e.href} className="group flex items-baseline gap-4 py-3 transition-colors hover:text-brand-ink">
-                        <span className="tnum font-mono text-[11px] font-semibold text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="flex-1">
-                          <span className="block text-[15px] font-semibold text-ink group-hover:text-brand-ink">{e.label}</span>
-                          {e.desc && <span className="block text-[12.5px] text-ink-muted">{e.desc}</span>}
-                        </span>
-                        <ArrowRight size={15} aria-hidden className="-translate-x-1 self-center text-ink-muted opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-          </div>
-          {photo && (
-            <div className="media-settle relative mt-14 aspect-[16/7] overflow-hidden rounded-t-[28px] md:mt-20 md:aspect-[16/5.5]">
-              <Photo name={photo} priority sizes="(min-width: 1200px) 1200px, 100vw" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy/40 via-transparent to-transparent" />
-            </div>
-          )}
-          {!photo && <div className="h-16 md:h-24" />}
-        </div>
-      </section>
+    body = (
+      <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+        {text}
+        {index && (
+          <nav aria-label="On this page" className="rise self-start rounded-card border border-line bg-white p-5 shadow-raised [animation-delay:.16s]">
+            <p className="eyebrow mb-2 px-1">On this page</p>
+            <ol className="divide-y divide-line">
+              {index.map((e, i) => (
+                <li key={e.href}>
+                  <a href={e.href} className="group flex items-center gap-3 px-1 py-2.5">
+                    <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-ground-sub text-[12px] font-semibold text-ink-secondary transition-colors group-hover:bg-brand-wash group-hover:text-brand-ink">{i + 1}</span>
+                    <span className="flex-1">
+                      <span className="block text-[14.5px] font-semibold text-ink group-hover:text-brand-ink">{e.label}</span>
+                      {e.desc && <span className="block text-[12.5px] text-ink-muted">{e.desc}</span>}
+                    </span>
+                    <ArrowRight size={14} aria-hidden className="text-ink-muted opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+      </div>
     );
   } else if (v === "editorial") {
-    hero = (
-      <section className="aurora-light relative isolate overflow-hidden">
-        <div className="shell pt-[calc(var(--nav-h)+40px)] lg:pt-[calc(var(--nav-h)+56px)]">
-          <Breadcrumbs crumbs={trail} dark={false} />
-          <div className="mx-auto mt-10 max-w-[980px] text-center md:mt-14">
-            <Kicker dark={false}>{eyebrow}</Kicker>
-            <h1 className={`${H1} mx-auto mt-6 text-[clamp(42px,7vw,96px)] text-ink`}>{title}</h1>
-            {lead && <p className="rise mx-auto mt-7 max-w-[62ch] text-pretty text-lead font-normal text-ink-secondary [animation-delay:.12s]">{lead}</p>}
-            {actions && <div className="rise mt-9 flex flex-wrap justify-center gap-3 [animation-delay:.18s]">{actions}</div>}
-          </div>
+    body = (
+      <>
+        <div className={`grid items-center gap-12 ${photo ? "lg:grid-cols-[1.05fr_0.95fr] lg:gap-16" : ""}`}>
+          {text}
+          {photo && <Framed photo={photo} />}
         </div>
-        {photo ? (
-          <div className="shell mt-14 md:mt-20">
-            <div className="media-settle on-dark relative aspect-[4/3] overflow-hidden rounded-[28px] text-white sm:aspect-[16/8] md:aspect-[16/6.5]">
-              <Photo name={photo} priority sizes="(min-width: 1200px) 1200px, 100vw" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
-              {facts && (
-                <dl className="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/15 md:inset-x-5 md:bottom-5 md:grid-cols-4">
-                  {facts.map(([k, val]) => (
-                    <div key={k} className="glass-dark px-4 py-3 md:px-5 md:py-4">
-                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/60">{k}</dt>
-                      <dd className="mt-1 text-[15px] font-semibold md:text-[17px]">{val}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
-          </div>
-        ) : <div className="h-14 md:h-20" />}
-      </section>
+        {facts && (
+          <dl className="rise mt-12 grid grid-cols-2 overflow-hidden rounded-card border border-line bg-white shadow-raised md:grid-cols-4 [animation-delay:.2s]">
+            {facts.map(([k, val], i) => (
+              <div key={k} className={`px-5 py-4 ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-muted">{k}</dt>
+                <dd className="mt-1 text-[16px] font-semibold text-ink">{val}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </>
     );
   } else {
-    hero = (
-      <section className="aurora-light relative isolate overflow-hidden border-b border-line">
-        <div aria-hidden className="dotfield absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
-        <div className="shell pb-14 pt-[calc(var(--nav-h)+40px)] md:pb-20 lg:pt-[calc(var(--nav-h)+56px)]">
-          <Breadcrumbs crumbs={trail} dark={false} />
-          <div className={`mt-8 grid gap-10 ${aside ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16" : ""}`}>
-            <div>
-              <Kicker dark={false}>{eyebrow}</Kicker>
-              <h1 className={`${H1} mt-5 max-w-[20ch] text-[clamp(36px,5vw,64px)] text-ink`}>{title}</h1>
-              {lead && <p className="rise mt-6 max-w-[62ch] text-pretty text-lead font-normal text-ink-secondary [animation-delay:.12s]">{lead}</p>}
-              {actions && <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:.18s]">{actions}</div>}
-            </div>
-            {aside && <div className="rise [animation-delay:.16s]">{aside}</div>}
-          </div>
-        </div>
-      </section>
+    body = (
+      <div className={`grid gap-10 ${aside ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16" : ""}`}>
+        {text}
+        {aside && <div className="rise [animation-delay:.16s]">{aside}</div>}
+      </div>
     );
   }
+
+  const hero = <HeroFrame trail={trail}>{body}</HeroFrame>;
 
   return (
     <>

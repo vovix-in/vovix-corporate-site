@@ -125,7 +125,7 @@ export function PfEstimate() {
           {!result && !error && (
             <div className="flex h-full min-h-[280px] flex-col justify-center text-center">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Your plant's employer PF cost</p>
-              <p className="mt-3 text-[clamp(36px,4.5vw,52px)] font-bold leading-none tracking-[-0.035em] text-ink/20 tnum">₹ —</p>
+              <p className="mt-3 text-[clamp(28px,2.8vw,38px)] font-bold leading-none tracking-[-0.035em] text-ink/20 tnum">₹ —</p>
               <p className="mt-3 text-small text-ink-muted">per month, with the per-worker split and the ceiling scenario.</p>
             </div>
           )}
@@ -154,7 +154,7 @@ function Result({ e, bandLabel, busy, handoff }: { e: Estimate; bandLabel: strin
     <div className={`transition-opacity ${busy ? "opacity-60" : ""}`}>
       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Employer PF cost · {e.inputs.workers} workers · {bandLabel}</p>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
-        <span className="text-[clamp(36px,4.5vw,52px)] font-bold leading-none tracking-[-0.035em] text-ink tnum">{inr(e.current.employer_monthly)}</span>
+        <span className="text-[clamp(28px,2.8vw,38px)] font-bold leading-none tracking-[-0.035em] text-ink tnum">{inr(e.current.employer_monthly)}</span>
         <span className="text-[15px] text-ink-secondary">per month</span>
       </p>
       <p className="mt-1 text-small text-ink-secondary">{inr(e.current.employer_yearly)} a year, on top of wages. Today's ceiling is {inr(e.current.ceiling)}.</p>

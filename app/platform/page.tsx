@@ -74,12 +74,12 @@ export default function Platform() {
       {/* ═══ ENGINEERS + SECURITY ═══ */}
       <Section id="security" tone="sub">
         <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
-          <Reveal className="on-dark flex flex-col rounded-[24px] bg-navy p-7 text-white sm:p-10">
-            <div className="flex items-center gap-3"><span className="brand-rule" aria-hidden /><p className="eyebrow-dark">For engineers</p></div>
+          <Reveal className="flex flex-col rounded-[20px] border border-line bg-white p-7 text-ink shadow-raised sm:p-10">
+            <div className="flex items-center gap-3"><span className="brand-rule-light" aria-hidden /><p className="eyebrow">For engineers</p></div>
             <h2 className="mt-5 text-[clamp(24px,2.6vw,30px)] font-semibold leading-tight tracking-[-0.025em]">Every payroll month is a state your systems can read.</h2>
-            <p className="mt-3 text-small text-ink-onspec">Each run and each statutory filing carries its state, who moved it there and the evidence attached. Nothing is reported as done without proof.</p>
-            <pre className="mt-6 overflow-x-auto rounded-card bg-navy-raised p-5 font-mono text-[12px] leading-[1.7] text-ink-onspec"><code>
-<span className="text-brand-fill">POST</span>{` /webhooks/payroll  · payroll_run.approved
+            <p className="mt-3 text-small text-ink-secondary">Each run and each statutory filing carries its state, who moved it there and the evidence attached. Nothing is reported as done without proof.</p>
+            <pre className="mt-6 overflow-x-auto rounded-card border border-line bg-ground-sub p-5 font-mono text-[12px] leading-[1.7] text-ink-secondary"><code>
+<span className="text-brand-ink">POST</span>{` /webhooks/payroll  · payroll_run.approved
 {
   "tenant": "chennai-precision",
   "period": "2026-10",
@@ -93,7 +93,7 @@ export default function Platform() {
     { "filing": "ESI",    "state": "PAID",     "evidence": ["challan"] }
   ]
 }`}</code></pre>
-            <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/50">Illustrative payload</p>
+            <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-muted">Illustrative payload</p>
           </Reveal>
           <Reveal delay={0.08} className="rounded-[24px] border border-line bg-white p-7 sm:p-10">
             <div className="flex items-center gap-3"><span className="brand-rule-light" aria-hidden /><p className="eyebrow">Security & data handling</p></div>
@@ -116,14 +116,13 @@ export default function Platform() {
 
       {/* ═══ CLOSING ═══ */}
       <Section className="!pt-4">
-        <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy px-6 py-12 text-center text-white sm:px-10 lg:py-16">
-          <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+        <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] px-6 py-12 text-center text-ink sm:px-10 lg:py-16">
           <div className="relative mx-auto max-w-[640px]">
-            <h2 className="text-balance text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">Want it running your workflow?</h2>
-            <p className="mt-4 text-pretty text-lead text-ink-onspec">Tell us what you run. We will say what to try first, and say so if it is not a fit.</p>
+            <h2 className="text-balance text-[clamp(24px,2.6vw,32px)] font-bold leading-[1.2] tracking-[-0.022em]">Want it running your workflow?</h2>
+            <p className="mt-4 text-pretty text-lead text-ink-secondary">Tell us what you run. We will say what to try first, and say so if it is not a fit.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button href={whatsapp("Hi Vovix, I read the platform page and want to talk about automating a workflow.")} size="lg" place="platform_cta">WhatsApp us</Button>
-              <Button href="/contact" size="lg" variant="onDark" track="cta_click" place="platform_cta">Discuss a project</Button>
+              <Button href="/contact" size="lg" variant="secondary" track="cta_click" place="platform_cta">Discuss a project</Button>
             </div>
           </div>
         </div>

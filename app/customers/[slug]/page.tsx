@@ -72,7 +72,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         lead={c.summary}
         actions={<>
           <Button href={contactHref} size="lg" track="case_cta_clicked" place="case_hero" params={{ case: c.slug }}>Book a call <ArrowRight size={18} aria-hidden /></Button>
-          <Button href={`#${draft ? "problem" : "result"}`} size="lg" variant="onDark">{draft ? "Read the story" : "See the result"}</Button>
+          <Button href={`#${draft ? "problem" : "result"}`} size="lg" variant="secondary">{draft ? "Read the story" : "See the result"}</Button>
         </>}
       >
         {draft && (
@@ -161,11 +161,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         {/* ═══ QUOTE (only when approved in writing) ═══ */}
         {c.quote && (
           <Section tone="sub" className="!py-14 md:!py-20">
-            <Reveal className="on-dark relative mx-auto max-w-[840px] overflow-hidden rounded-[24px] bg-navy p-8 text-white sm:p-12">
-              <Quote size={40} className="absolute right-8 top-8 text-brand-fill/30" aria-hidden />
+            <Reveal className="relative mx-auto max-w-[840px] overflow-hidden rounded-[20px] border border-line bg-ground-sub p-8 text-ink sm:p-12">
+              <Quote size={40} className="absolute right-8 top-8 text-brand-ink/30" aria-hidden />
               <blockquote className="relative">
                 <p className="text-balance text-[clamp(20px,2.2vw,26px)] font-medium leading-snug tracking-[-0.015em]">&ldquo;{c.quote.text}&rdquo;</p>
-                <footer className="mt-6 text-small text-ink-onspec"><span className="font-semibold text-white">{c.quote.name}</span> · {c.quote.role}, {c.client}</footer>
+                <footer className="mt-6 text-small text-ink-secondary"><span className="font-semibold text-ink">{c.quote.name}</span> · {c.quote.role}, {c.client}</footer>
               </blockquote>
             </Reveal>
           </Section>
@@ -183,15 +183,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 <li><a href="/customers" className="flex items-center justify-between py-3.5 text-small font-semibold text-ink transition-colors hover:text-brand-ink">All customer stories<ArrowRight size={15} aria-hidden /></a></li>
               </ul>
             </Reveal>
-            <Reveal delay={0.06} className="on-dark relative overflow-hidden rounded-[24px] bg-navy p-7 text-white sm:p-10">
-              <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
+            <Reveal delay={0.06} className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] p-7 text-ink sm:p-10">
               <div className="relative">
-                <p className="eyebrow-dark">Book a call</p>
+                <p className="eyebrow">Book a call</p>
                 <h2 className="mt-3 text-balance text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight tracking-[-0.025em]">Run something like this? Tell us what you run.</h2>
-                <p className="mt-3 max-w-[52ch] text-small text-ink-onspec">Thirty minutes with the people who scoped this build. We will say what to try first, and say so if it is not a fit.</p>
+                <p className="mt-3 max-w-[52ch] text-small text-ink-secondary">Thirty minutes with the people who scoped this build. We will say what to try first, and say so if it is not a fit.</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button href={contactHref} size="lg" track="case_cta_clicked" place="case_footer" params={{ case: c.slug }}>Book a call <ArrowRight size={18} aria-hidden /></Button>
-                  <Button href={whatsapp(waText)} size="lg" variant="onDark" place="case_footer"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
+                  <Button href={whatsapp(waText)} size="lg" variant="secondary" place="case_footer"><MessageCircle size={18} aria-hidden /> WhatsApp us</Button>
                 </div>
               </div>
             </Reveal>

@@ -219,19 +219,19 @@ export default function Services() {
           <p className="mt-4 text-small text-ink-muted">Send the requirement and we&rsquo;ll return the NDA first. Typical first reply within one business day (IST, Mon–Fri).</p>
         </Reveal>
       </Section>
-      <Section id="why" tone="navy">
-        <SectionHead dark eyebrow="Why VOVIX" title="An AI demo and automation a business can run on are different things."
+      <Section id="why" tone="sub">
+        <SectionHead eyebrow="Why VOVIX" title="An AI demo and automation a business can run on are different things."
           lead="Most of the engineering in a reliable automation is everything around the model: validation, exception handling, integration and monitoring." />
         <Reveal>
-          <div className="overflow-hidden rounded-panel border border-white/10">
-            <div className="hidden grid-cols-[0.5fr_1fr_1fr] bg-white/[0.04] font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/55 sm:grid">
-              <span className="px-6 py-3" /><span className="border-l border-white/10 px-6 py-3">Superficial AI demo</span><span className="border-l border-white/10 px-6 py-3 text-brand-fill">VOVIX automation</span>
+          <div className="overflow-hidden rounded-panel border border-line">
+            <div className="hidden grid-cols-[0.5fr_1fr_1fr] bg-white font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink-muted sm:grid">
+              <span className="px-6 py-3" /><span className="border-l border-line px-6 py-3">Superficial AI demo</span><span className="border-l border-line px-6 py-3 text-brand-ink">VOVIX automation</span>
             </div>
             {CONTRAST.map(([k, a, b]) => (
-              <div key={k} className="grid border-t border-white/10 [&:nth-child(2)]:border-t-0 sm:grid-cols-[0.5fr_1fr_1fr] sm:[&:nth-child(2)]:border-t">
-                <span className="px-4 pb-1 pt-4 text-[13px] font-semibold text-white sm:px-6 sm:py-4">{k}</span>
-                <span className="flex items-start gap-2 px-4 py-1.5 text-[13px] text-white/55 sm:border-l sm:border-white/10 sm:px-6 sm:py-4"><X size={14} className="mt-0.5 shrink-0 text-white/35" aria-label="Demo:" />{a}</span>
-                <span className="flex items-start gap-2 px-4 pb-4 pt-1.5 text-[13px] text-white sm:border-l sm:border-white/10 sm:bg-brand-fill/[0.05] sm:px-6 sm:py-4"><Check size={14} className="mt-0.5 shrink-0 text-brand-fill" aria-label="VOVIX:" />{b}</span>
+              <div key={k} className="grid border-t border-line [&:nth-child(2)]:border-t-0 sm:grid-cols-[0.5fr_1fr_1fr] sm:[&:nth-child(2)]:border-t">
+                <span className="px-4 pb-1 pt-4 text-[13px] font-semibold text-ink sm:px-6 sm:py-4">{k}</span>
+                <span className="flex items-start gap-2 px-4 py-1.5 text-[13px] text-ink-muted sm:border-l sm:border-line sm:px-6 sm:py-4"><X size={14} className="mt-0.5 shrink-0 text-line-strong" aria-label="Demo:" />{a}</span>
+                <span className="flex items-start gap-2 px-4 pb-4 pt-1.5 text-[13px] text-ink sm:border-l sm:border-line sm:bg-brand-wash/60 sm:px-6 sm:py-4"><Check size={14} className="mt-0.5 shrink-0 text-brand-ink" aria-label="VOVIX:" />{b}</span>
               </div>
             ))}
           </div>

@@ -173,17 +173,16 @@ export default function Pricing() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] text-white">
-            <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] text-ink">
             <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14 [&>*]:min-w-0">
               <div>
-                <p className="eyebrow-dark">Get a written quote</p>
-                <h2 className="mt-5 text-balance text-[clamp(30px,3.8vw,44px)] font-semibold leading-[1.08] tracking-[-0.03em]">Tell us your headcount. We send the number.</h2>
-                <p className="mt-5 text-pretty text-lead font-normal text-ink-onspec">Put your employee count and shift pattern in the message. You get the monthly fee on both plans and what the first month looks like, in writing, within one business day.</p>
-                <Button href="/payroll" variant="onDark" className="mt-8" track="cta_click" place="pricing_cta">What a month looks like <ArrowRight size={16} aria-hidden /></Button>
+                <p className="eyebrow">Get a written quote</p>
+                <h2 className="mt-5 text-balance text-[clamp(24px,2.6vw,34px)] font-bold leading-[1.2] tracking-[-0.022em]">Tell us your headcount. We send the number.</h2>
+                <p className="mt-5 text-pretty text-lead font-normal text-ink-secondary">Put your employee count and shift pattern in the message. You get the monthly fee on both plans and what the first month looks like, in writing, within one business day.</p>
+                <Button href="/payroll" variant="secondary" className="mt-8" track="cta_click" place="pricing_cta">What a month looks like <ArrowRight size={16} aria-hidden /></Button>
               </div>
-              <div className="rounded-panel border border-white/10 bg-white/[0.04] p-5 sm:p-7">
-                <ContactForm dark defaultTopic="VOVIX Payroll" />
+              <div className="rounded-panel border border-line bg-white p-5 sm:p-7">
+                <ContactForm defaultTopic="VOVIX Payroll" />
               </div>
             </div>
           </div>

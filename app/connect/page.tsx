@@ -94,7 +94,7 @@ export default function Connect() {
         lead={CONNECT.body}
         actions={<>
           <Button href="#try" size="lg" track="cta_click" place="connect_hero">Try the demo agent <ArrowRight size={18} aria-hidden /></Button>
-          <Button href="/contact?topic=VOVIX+Connect" size="lg" variant="onDark" track="cta_click" place="connect_hero">Talk to us</Button>
+          <Button href="/contact?topic=VOVIX+Connect" size="lg" variant="secondary" track="cta_click" place="connect_hero">Talk to us</Button>
         </>}
       >
         {/* ═══ TRY IT ═══ */}
@@ -135,17 +135,16 @@ export default function Connect() {
         </Section>
 
         {/* ═══ LIVE DEMO ═══ */}
-        <Section id="demo" tone="navy" className="overflow-hidden">
-          <div aria-hidden className="gridfield-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+        <Section id="demo" tone="sub" className="overflow-hidden">
           <div className="relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 [&>*]:min-w-0">
             <div>
-              <SectionHead dark className="!mb-6" eyebrow="A whole conversation" title="Tamil in, Tamil out. English in, English out. One tap to a person." />
+              <SectionHead className="!mb-6" eyebrow="A whole conversation" title="Tamil in, Tamil out. English in, English out. One tap to a person." />
               <ul className="space-y-2.5">
                 {CONNECT.points.map((b) => (
-                  <li key={b} className="flex gap-2.5 text-small text-ink-onspec"><Check size={16} className="mt-[3px] shrink-0 text-brand-fill" aria-hidden />{b}</li>
+                  <li key={b} className="flex gap-2.5 text-small text-ink-secondary"><Check size={16} className="mt-[3px] shrink-0 text-brand-ink" aria-hidden />{b}</li>
                 ))}
               </ul>
-              <p className="mt-6 border-l-2 border-brand-fill/60 pl-3 text-[12.5px] leading-relaxed text-white/60">{CONNECT.note}</p>
+              <p className="mt-6 border-l-2 border-brand-fill pl-3 text-[12.5px] leading-relaxed text-ink-muted">{CONNECT.note}</p>
             </div>
             <Reveal delay={0.1}><ConnectDemo /></Reveal>
           </div>
@@ -200,14 +199,13 @@ export default function Connect() {
 
         {/* ═══ CTA ═══ */}
         <Section id="contact" className="!pt-4">
-          <div className="on-dark aurora-dark relative overflow-hidden rounded-[28px] px-6 py-12 text-center text-white sm:px-10 lg:py-16">
-            <div aria-hidden className="gridfield-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-[linear-gradient(135deg,#E8F6EE_0%,#FFFFFF_55%,#E5FBFB_100%)] px-6 py-12 text-center text-ink sm:px-10 lg:py-16">
             <div className="relative mx-auto max-w-[640px]">
-              <h2 className="text-balance text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">Send us one question your customers keep asking.</h2>
-              <p className="mt-4 text-pretty text-lead text-ink-onspec">We will show you the reply VOVIX Connect would give, from your own catalogue, before you commit to anything.</p>
+              <h2 className="text-balance text-[clamp(24px,2.6vw,32px)] font-bold leading-[1.2] tracking-[-0.022em]">Send us one question your customers keep asking.</h2>
+              <p className="mt-4 text-pretty text-lead text-ink-secondary">We will show you the reply VOVIX Connect would give, from your own catalogue, before you commit to anything.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button href={whatsapp("Hi Vovix, my customers keep asking: ______. I want to see how VOVIX Connect would answer it.")} size="lg" place="connect_cta">WhatsApp us the question</Button>
-                <Button href="/contact?topic=VOVIX+Connect#form" size="lg" variant="onDark" track="cta_click" place="connect_cta">Book a walkthrough</Button>
+                <Button href="/contact?topic=VOVIX+Connect#form" size="lg" variant="secondary" track="cta_click" place="connect_cta">Book a walkthrough</Button>
               </div>
             </div>
           </div>

@@ -10,14 +10,12 @@ import { Button, Logo } from "./ui";
 import { Photo } from "./photo";
 import { PAYROLL_BOOK_URL, whatsapp } from "@/lib/site";
 
-/* Navigation — v9, the floating island.
-   The bar is a detached pill that floats over each page's hero and turns
-   to frosted glass once the page scrolls. It marks the section you are in,
-   opens mega panels on hover intent or click, and carries the ⌘K search
-   (components/command-palette.tsx). The header keeps a fixed footprint
-   (--nav-h) and pulls the page up beneath it, so every hero pads by that
-   height. It is named for View Transitions, so it holds still between
-   pages while the content cross-fades.                                 */
+/* Navigation — v10.
+   A full-width white bar, sticky, --nav-h tall. It underlines the
+   section you are in, opens full-width mega panels on hover intent or
+   click, and carries the ⌘K search (components/command-palette.tsx).
+   It is named for View Transitions, so it holds still between pages
+   while the content cross-fades.                                 */
 
 export const PRODUCTS = [
   { name: "VOVIX Payroll", desc: "Managed payroll and statutory compliance for Tamil Nadu factories", href: "/payroll", icon: Factory, tag: "Payroll & compliance" },
@@ -102,12 +100,12 @@ export function Navbar() {
   }, [open]);
 
   const item = (on: boolean) =>
-    `relative flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] font-medium transition-colors xl:px-3.5 ${on ? "text-ink" : "text-ink-secondary hover:text-ink"}`;
-  const dot = <span aria-hidden className="absolute bottom-[3px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand-fill" />;
+    `relative flex h-[var(--nav-h)] items-center gap-1 px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${on ? "text-ink" : "text-ink-secondary hover:text-ink"}`;
+  const dot = <span aria-hidden className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-fill xl:inset-x-3.5" />;
 
   const trigger = (id: Exclude<Menu, null>, label: string) => (
     <button
-      className={`${item(open === id || here === id)} ${open === id ? "bg-ground-sub" : ""}`}
+      className={item(open === id || here === id)}
       aria-expanded={open === id} aria-controls={`mega-${id}`}
       onClick={() => { clearTimeout(hoverT.current); setOpen(open === id ? null : id); }} onMouseEnter={() => hoverOpen(id)} onMouseLeave={() => clearTimeout(hoverT.current)}
     >
@@ -126,24 +124,21 @@ export function Navbar() {
   return (
     <>
       {/* Announcement — a real, current product fact, not a promo */}
-      <div className="on-dark relative z-[51] bg-navy-deep text-white">
+      <div className="relative z-[51] border-b border-line bg-ground-sub">
         <a href={PAYROLL} data-event="cta_click" data-place="announcement"
            className="shell flex items-center justify-center gap-3 py-2 text-[12.5px] sm:text-[13px]">
-          <span className="rounded-full bg-brand-fill/15 px-2 py-px font-mono text-[10px] font-bold uppercase tracking-wider text-brand-fill ring-1 ring-brand-fill/30">New</span>
-          <span className="truncate text-white/85">VOVIX Payroll runs your factory&rsquo;s payroll every month, with PF, ESI, PT, LWF and TDS proven</span>
-          <span className="hidden shrink-0 font-semibold text-brand-fill sm:inline">Learn more →</span>
+          <span className="rounded bg-brand-fill px-1.5 py-px text-[10.5px] font-bold uppercase tracking-wider text-navy">New</span>
+          <span className="truncate text-ink-secondary">VOVIX Payroll runs your factory&rsquo;s payroll every month, with PF, ESI, PT, LWF and TDS proven</span>
+          <span className="hidden shrink-0 font-semibold text-brand-ink sm:inline">Learn more →</span>
         </a>
       </div>
 
-      <header className="pointer-events-none sticky top-0 z-50 -mb-[var(--nav-h)] h-[var(--nav-h)]">
-        <div ref={barRef} onMouseLeave={() => hoverOpen(null)} className="shell pointer-events-auto relative pt-2.5 md:pt-3">
-          <nav aria-label="Primary"
-               className={`vt-nav flex h-[58px] items-center justify-between gap-4 rounded-full border pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 md:h-[64px] md:pl-5 ${
-                 scrolled || open || sheet ? "glass border-line shadow-lifted" : "border-white/70 bg-white shadow-[0_8px_30px_rgba(4,27,37,0.12)]"
-               }`}>
+      <header className={`vt-nav sticky top-0 z-50 border-b bg-white transition-shadow duration-300 ${scrolled || open || sheet ? "border-line shadow-[0_4px_20px_rgba(7,40,54,0.06)]" : "border-line/70"}`}>
+        <div ref={barRef} onMouseLeave={() => hoverOpen(null)} className="relative">
+          <nav aria-label="Primary" className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
             <a href="/" className="flex shrink-0 items-center" aria-label="VOVIX home">
-              <Logo height={34} className="md:hidden" priority />
-              <Logo height={40} className="hidden md:block" priority />
+              <Logo height={36} className="md:hidden" priority />
+              <Logo height={44} className="hidden md:block" priority />
             </a>
 
             <div className="hidden items-center lg:flex">
@@ -155,13 +150,13 @@ export function Navbar() {
 
             <div className="flex items-center gap-1.5 md:gap-2">
               <button data-palette aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"
-                      className="flex h-10 items-center gap-2 rounded-full border border-line bg-white/60 px-3 text-[13px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink">
+                      className="flex h-10 items-center gap-2 rounded-control border border-line bg-ground-sub px-3 text-[13px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink">
                 <Search size={15} aria-hidden />
                 <kbd className="hidden whitespace-nowrap rounded border border-line bg-ground-sub px-1 font-mono text-[10px] xl:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
               </button>
-              <a href="/contact" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-medium text-ink-secondary hover:text-ink 2xl:inline">Discuss a project</a>
-              <Button href={WALKTHROUGH} external={false} size="sm" className="hidden whitespace-nowrap !rounded-full !px-4 !py-2.5 lg:inline-flex" signup="payroll" place="nav">Book a walkthrough</Button>
-              <button ref={toggleRef} className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white lg:hidden"
+              <a href="/contact" className="hidden whitespace-nowrap px-2 py-2 text-[14.5px] font-medium text-ink-secondary hover:text-ink 2xl:inline">Discuss a project</a>
+              <Button href={WALKTHROUGH} external={false} size="sm" className="hidden whitespace-nowrap !px-4 !py-2.5 lg:inline-flex" signup="payroll" place="nav">Book a walkthrough</Button>
+              <button ref={toggleRef} className="flex h-10 w-10 items-center justify-center rounded-control border border-line text-ink lg:hidden"
                       onClick={() => setSheet(!sheet)} aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} aria-controls="mobile-nav">
                 {sheet ? <X size={19} /> : <Menu size={19} />}
               </button>
@@ -170,10 +165,10 @@ export function Navbar() {
 
           {/* Mega panels (desktop) — float under the pill */}
           {open === "products" && (
-            <div id="mega-products" className="menu-in absolute inset-x-4 top-full mt-2 overflow-hidden rounded-panel border border-line bg-white shadow-floating sm:inset-x-6 max-lg:hidden">
+            <div id="mega-products" className="menu-in absolute inset-x-0 top-full border-y border-line bg-white shadow-lifted max-lg:hidden"><div className="shell">
               <div className="grid grid-cols-[1fr_1fr_0.9fr]">
                 {PRODUCTS.map((p, i) => (
-                  <a key={p.name} href={p.href} {...ext(p.href)} className="spotlight group flex flex-col gap-4 border-r border-line p-6 transition-colors hover:bg-ground-sub/60">
+                  <a key={p.name} href={p.href} {...ext(p.href)} className="group flex flex-col gap-4 py-6 pr-6 transition-colors">
                     <div className="relative aspect-[16/9] overflow-hidden rounded-card">
                       <Photo name={i === 0 ? "payroll-desk" : "connect-phone"} sizes="380px" className="transition-transform duration-700 group-hover:scale-105" />
                       <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink">Early access</span>
@@ -185,7 +180,7 @@ export function Navbar() {
                     </span>
                   </a>
                 ))}
-                <div className="flex flex-col bg-ground-sub p-6">
+                <div className="my-6 flex flex-col rounded-card bg-ground-sub p-6">
                   <p className="eyebrow mb-4">Platform</p>
                   <ul className="space-y-1 text-[14.5px]">
                     {[["How the engine works", "/platform#engine"], ["Integrations", "/platform#works-with"], ["Security & data handling", "/platform#security"], ["Payroll pricing", "/payroll/pricing"], ["All products", "/products"]].map(([l, h]) => (
@@ -197,12 +192,12 @@ export function Navbar() {
                   </a>
                 </div>
               </div>
-            </div>
+            </div></div>
           )}
           {open === "services" && (
-            <div id="mega-services" className="menu-in absolute inset-x-4 top-full mt-2 overflow-hidden rounded-panel border border-line bg-white shadow-floating sm:inset-x-6 max-lg:hidden">
-              <div className="grid grid-cols-[2.1fr_1fr]">
-                <div className="p-6">
+            <div id="mega-services" className="menu-in absolute inset-x-0 top-full border-y border-line bg-white shadow-lifted max-lg:hidden"><div className="shell">
+              <div className="grid grid-cols-[2.1fr_1fr] gap-6">
+                <div className="py-6">
                   <p className="eyebrow mb-3 px-2.5">Engineering services</p>
                   <div className="grid grid-cols-2 gap-1">
                     {SERVICES.map((s) => (
@@ -216,21 +211,21 @@ export function Navbar() {
                     ))}
                   </div>
                 </div>
-                <div className="on-dark aurora-dark flex flex-col p-7 text-white">
-                  <span className="kicker-dark self-start"><span className="kicker-dot" />How we engage</span>
-                  <p className="mt-5 text-[19px] font-semibold leading-snug">A written scope first, <span className="serif-green text-[22px]">including</span> what we&rsquo;d advise you not to automate yet.</p>
-                  <p className="mt-3 text-small text-ink-onspec">Direct, or white-label behind your brand under mutual NDA.</p>
-                  <a href="/services#estimate" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-semibold text-brand-fill">Estimate a timeline <ArrowRight size={15} aria-hidden /></a>
+                <div className="my-6 flex flex-col rounded-card border border-line bg-ground-sub p-6">
+                  <span className="kicker self-start"><span className="kicker-dot" />How we engage</span>
+                  <p className="mt-4 text-[17px] font-semibold leading-snug text-ink">A written scope first, including what we&rsquo;d advise you not to automate yet.</p>
+                  <p className="mt-2 text-small text-ink-secondary">Direct, or white-label behind your brand under mutual NDA.</p>
+                  <a href="/services#estimate" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-small font-semibold text-brand-ink">Estimate a timeline <ArrowRight size={15} aria-hidden /></a>
                 </div>
               </div>
-            </div>
+            </div></div>
           )}
         </div>
 
         {/* Mobile sheet — full screen, under the pill */}
         <div id="mobile-nav" ref={sheetRef} hidden={!sheet}
-             className="pointer-events-auto fixed inset-0 -z-10 overflow-y-auto bg-white pt-[calc(var(--nav-h)+48px)] lg:hidden">
-          <div className="shell flex min-h-full flex-col pb-8">
+             className="pointer-events-auto absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-t border-line bg-white lg:hidden">
+          <div className="shell flex min-h-full flex-col pb-8 pt-2">
             <p className="eyebrow mb-2 mt-4">Products</p>
             {PRODUCTS.map((p) => (
               <a key={p.name} href={p.href} onClick={() => setSheet(false)} {...ext(p.href)} className="slide-in flex items-center gap-3 border-b border-line py-4">
@@ -246,7 +241,7 @@ export function Navbar() {
               {[["Services", "/services"], ...LINKS, ["Contact", "/contact"]].map(([l, h], i) => (
                 <li key={l}>
                   <a href={h} onClick={() => setSheet(false)} style={{ animationDelay: `${0.03 * (i + 2)}s` }}
-                     className="slide-in flex items-center justify-between py-3 text-[26px] font-semibold tracking-[-0.03em] text-ink">
+                     className="slide-in flex items-center justify-between border-b border-line py-3.5 text-[18px] font-semibold text-ink">
                     {l}<ArrowRight size={20} className="text-ink-muted" aria-hidden />
                   </a>
                 </li>
