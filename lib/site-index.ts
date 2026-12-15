@@ -32,7 +32,7 @@ export const SITE_INDEX: IndexItem[] = [
   { group: "Pages", label: "Privacy policy", hint: "Legal", href: "/legal/privacy" },
   { group: "Pages", label: "Terms of use", hint: "Legal", href: "/legal/terms" },
 
-  { group: "Actions", label: "Book a payroll walkthrough", hint: "payroll.vovix.in", href: PAYROLL_BOOK_URL, keywords: "demo meeting call" },
+  { group: "Actions", label: "Book a payroll walkthrough", hint: "Contact form", href: PAYROLL_BOOK_URL, keywords: "demo meeting call" },
   { group: "Actions", label: "Message us on WhatsApp", hint: "Tamil or English", href: whatsapp(), keywords: "chat" },
   { group: "Actions", label: "Email admin@vovix.in", hint: "A person replies", href: "mailto:admin@vovix.in", keywords: "mail" },
   { group: "Actions", label: "Call +91 90806 40562", hint: "Phone", href: "tel:+919080640562", keywords: "phone" },
