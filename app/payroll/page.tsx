@@ -248,12 +248,12 @@ export default function Payroll() {
                 <p className="mt-4 text-[12.5px] text-ink-muted">Typical first reply within one business day (IST, Mon–Fri).</p>
               </div>
               <div className="rounded-panel border border-line bg-white p-6 sm:p-8">
-                <p className="eyebrow">On the Payroll site</p>
+                <p className="eyebrow">Book a walkthrough</p>
                 <h3 className="mt-3 text-balance text-[clamp(22px,2.4vw,28px)] font-semibold leading-tight tracking-[-0.02em]">See your own month in VOVIX Payroll.</h3>
                 <p className="mt-3 text-small text-ink-secondary">The booking form takes two minutes: your name, company, how many people are on the payroll and how payroll is done today. No calendar to fight with.</p>
                 <ol className="mt-6 space-y-3">
                   {[
-                    ["Send the request", "On payroll.vovix.in, where the walkthrough is run."],
+                    ["Send the request", "Your name, company, headcount and how payroll is done today."],
                     ["We confirm a slot", "Within one business day, by email or WhatsApp."],
                     ["Bring one real month", "Attendance exports and last month's challans are enough."],
                   ].map(([h, p], i) => (

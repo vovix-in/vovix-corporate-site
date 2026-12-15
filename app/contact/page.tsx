@@ -23,11 +23,10 @@ const DETAILS = [
   { i: Clock, k: "Hours", v: "Mon–Fri, 9am – 6pm IST" },
 ];
 
-/* Three routes in, each saying what happens next. The Payroll walkthrough
-   is booked on the product site, which asks the right questions; the
-   other two use the form below with the topic preselected.             */
+/* Three routes in, each saying what happens next. All three use the
+   form below with the topic preselected.                               */
 const ROUTES = [
-  { i: Factory, h: "Payroll walkthrough", p: "A 30-minute look at a real month in VOVIX Payroll: the run, the owner's approval screen and the proof ledger for your plant.", next: "Takes you to the booking form on payroll.vovix.in. We confirm a slot within one business day.", cta: "Book on the Payroll site", href: PAYROLL_BOOK_URL, signup: "payroll" },
+  { i: Factory, h: "Payroll walkthrough", p: "A 30-minute look at a real month in VOVIX Payroll: the run, the owner's approval screen and the proof ledger for your plant.", next: "Tell us your headcount and how payroll is done today. We confirm a slot within one business day.", cta: "Book a payroll walkthrough", href: PAYROLL_BOOK_URL, signup: "payroll" },
   { i: MessageSquare, h: "Connect walkthrough", p: "See the WhatsApp agent answer your customers' questions in Tamil or English from your own catalogue, and hand over when it should.", next: "Tell us your business type and paste a link. We reply within one business day with a demo on your number.", cta: "Request a Connect walkthrough", href: "/contact?topic=VOVIX+Connect#form" },
   { i: Workflow, h: "Engineering project", p: "A workflow to automate, documents to read into data, two systems to connect, or a white-label build under NDA.", next: "Describe one process you repeat every week. You get a straight answer on feasibility, a timeline and a first slice, or an honest not-a-fit.", cta: "Describe the project", href: "#form" },
 ];

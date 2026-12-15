@@ -84,7 +84,7 @@ export function Analytics() {
       }
       const signup = t?.closest<HTMLAnchorElement>("a[data-signup]");
       if (signup) {
-        signup.href = withJourney(signup.href);
+        if (signup.origin !== location.origin) signup.href = withJourney(signup.href);
         track("product_signup_clicked", { product: signup.dataset.signup ?? "", ref: captureJourney().ref, place: signup.dataset.place ?? "" });
         return;
       }
