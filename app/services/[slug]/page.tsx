@@ -5,7 +5,7 @@ import { Btn, Container, Eyebrow } from "@/components/site/primitives";
 import { SERVICES, serviceBySlug } from "@/lib/services";
 
 /* Service detail template — Figma "Workflow automation" (2:5277 / 2:5337) and
-   its six siblings: introduction, "From input to outcome." stages on ice,
+   its five siblings: introduction, "From input to outcome." stages on ice,
    "Before we build" question, project invitation, footer. */
 
 export const dynamicParams = false;

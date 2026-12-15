@@ -4,44 +4,46 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Photo } from "@/components/photo";
 import { Eyebrow } from "./primitives";
 
-/* Interactive invoice walkthrough — Figma "Workflow example" (2:4265 desktop,
-   2:4374 mobile). Four stages of one sample invoice. Selecting a stage swaps
-   the number, caption, heading, explanation, data rows and outcome together.
-   Sample data only: nothing is processed. A WAI-ARIA tab set (arrow keys,
-   Home/End) with the stage panel as the tabpanel. */
+/* Interactive pay-run walkthrough — Figma "Workflow example" layout (2:4265
+   desktop, 2:4374 mobile), with the invoice sample replaced by one VOVIX
+   Payroll month (document processing is no longer offered). Every step is a
+   published VOVIX Payroll behaviour: punches reconciled to shifts, exceptions
+   queued for a person, the owner approves before payment, and a challan is
+   Verified only when the bank debit matches. Sample data only. A WAI-ARIA tab
+   set (arrow keys, Home/End) with the stage panel as the tabpanel. */
 
 const STAGES = [
   {
-    id: "intake", label: "Intake", n: "01", caption: "Original document",
-    heading: "One invoice arrives.",
-    body: "The file enters the workflow with its original source attached.",
-    rows: [["Invoice", "DEMO-104"], ["Supplier", "Demo Parts Co."], ["Stated total", "₹7,800"]],
-    status: "Ready for validation",
+    id: "attendance", label: "Attendance", n: "01", caption: "Biometric punches",
+    heading: "One month of punches arrives.",
+    body: "Attendance comes in from the biometric device and is matched to each person’s shift.",
+    rows: [["Employee", "DEMO-017"], ["Shift", "General shift"], ["Overtime punched", "10 hours"]],
+    status: "Ready for checks",
   },
   {
-    id: "validate", label: "Validate", n: "02", caption: "Rule check",
-    heading: "The numbers disagree.",
-    body: "Ten units at ₹800 gives ₹8,000. The stated invoice total is ₹7,800.",
-    rows: [["Stated total", "₹7,800"], ["Calculated total", "₹8,000"], ["Difference", "₹200"]],
-    status: "Held for review",
+    id: "check", label: "Check", n: "02", caption: "Exception",
+    heading: "The hours disagree.",
+    body: "The punches show 10 hours of overtime. The approved roster allows 8 for the month.",
+    rows: [["Overtime punched", "10 hours"], ["Overtime rostered", "8 hours"], ["Difference", "2 hours"]],
+    status: "Held as an exception",
   },
   {
-    id: "review", label: "Review", n: "03", caption: "Human decision",
-    heading: "Someone checks the source.",
-    body: "A reviewer checks the source and records that a corrected invoice was received in this sample.",
-    rows: [["Reviewer", "Accounts team"], ["Corrected total", "₹8,000"], ["Decision", "Approved for export"]],
-    status: "Approved by reviewer",
+    id: "approve", label: "Approve", n: "03", caption: "Owner decision",
+    heading: "The owner signs off.",
+    body: "A named person resolves the exception, then the owner approves the run. Nothing is paid before that.",
+    rows: [["Exception owner", "Plant supervisor"], ["Overtime paid", "8 hours at 2x"], ["Decision", "Run approved by owner"]],
+    status: "Approved for payment",
   },
   {
-    id: "deliver", label: "Deliver", n: "04", caption: "Delivery record",
-    heading: "The approved record can move.",
-    body: "The approved record is prepared for the agreed accounting destination, with the review decision attached.",
-    rows: [["Invoice", "DEMO-104"], ["Approved total", "₹8,000"], ["Destination", "Accounting export"]],
-    status: "Ready for export",
+    id: "prove", label: "Prove", n: "04", caption: "Filing evidence",
+    heading: "Each filing carries its proof.",
+    body: "Your business pays from its own bank. The PF challan counts as done only when the bank debit matches it.",
+    rows: [["Filing", "PF ECR · sample month"], ["Bank debit", "Matched to challan"], ["Status", "Verified"]],
+    status: "Evidence filed",
   },
 ] as const;
 
-export function InvoiceWalkthrough() {
+export function PayrollWalkthrough() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const s = STAGES[active];
@@ -61,10 +63,10 @@ export function InvoiceWalkthrough() {
     <div className="overflow-hidden rounded-[8px] bg-vx-white lg:grid lg:grid-cols-[535fr_793fr]">
       {/* Photo column */}
       <div className="on-dark relative h-[222px] overflow-hidden bg-vx-dark lg:h-[440px]">
-        <Photo name="v11-ledger-review" position="55% 55%" sizes="(min-width: 1024px) 535px, 100vw"
-          alt="Illustrative photograph: a finance reviewer checks a printed invoice with a pen and ruler under a desk lamp" />
+        <Photo name="v11-factory-floor" position="55% 45%" sizes="(min-width: 1024px) 535px, 100vw"
+          alt="Illustrative photograph: factory workers in navy uniforms walk through a shop-floor aisle at the start of a shift" />
         <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "linear-gradient(180deg, rgba(25,25,34,0.02) 0%, rgba(25,25,34,0.25) 40%, rgba(25,25,34,0.97) 100%)" }} />
-        <Eyebrow tone="cream" className="absolute left-[13px] top-4 !text-[8px] !leading-[13px] sm:!text-[10px] sm:!leading-[15px] lg:left-[23px]">Illustrative workflow / Finance operations</Eyebrow>
+        <Eyebrow tone="cream" className="absolute left-[13px] top-4 !text-[8px] !leading-[13px] sm:!text-[10px] sm:!leading-[15px] lg:left-[23px]">Illustrative workflow / Payroll operations</Eyebrow>
         <p aria-hidden className="absolute left-[13px] top-[70px] font-display text-[82px] font-bold leading-[84px] tracking-[-0.055em] text-vx-signal lg:left-[23px] lg:top-[178px] lg:text-[132px] lg:leading-[137px] lg:tracking-[-0.053em]">
           {s.n}
         </p>
@@ -73,7 +75,7 @@ export function InvoiceWalkthrough() {
 
       {/* Stage details */}
       <div className="px-[13px] pb-6 pt-[13px] lg:px-[23px] lg:pb-7">
-        <div role="tablist" aria-label="Invoice workflow stages" className="grid grid-cols-4 gap-[5px] lg:flex">
+        <div role="tablist" aria-label="Pay run stages" className="grid grid-cols-4 gap-[5px] lg:flex">
           {STAGES.map((x, i) => (
             <button
               key={x.id} ref={(el) => { tabs.current[i] = el; }}

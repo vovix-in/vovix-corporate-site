@@ -5,9 +5,9 @@ import { Btn, Container, Eyebrow } from "@/components/site/primitives";
 import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Engineering services — workflow automation, document intelligence and integration",
+  title: "Engineering services — workflow automation, data engineering and integration",
   description:
-    "Seven VOVIX engineering services: workflow automation, document intelligence, data engineering, systems integration, web data monitoring, custom software and white-label engineering.",
+    "Six VOVIX engineering services: workflow automation, data engineering, systems integration, web data monitoring, custom software and white-label engineering.",
   alternates: { canonical: "/services" },
 };
 
@@ -24,12 +24,12 @@ export default function ServicesDirectory() {
       <PageIntro
         eyebrow="Engineering services"
         title="We build the work between systems."
-        lead="Workflow automation, AI document processing and connected data systems, scoped around the work your team actually does."
+        lead="Workflow automation, data engineering and connected systems, scoped around the work your team actually does."
         photo="v11-team-planning" photoPosition="50% 40%"
       />
       <section aria-labelledby="directory" className="bg-vx-white">
         <Container className="pb-[70px] pt-9 lg:pb-[110px] lg:pt-[57px]">
-          <SectionHead eyebrow="Find the work you need done" title="Seven ways we can help." id="directory" />
+          <SectionHead eyebrow="Find the work you need done" title="Six ways we can help." id="directory" />
           <ol className="mt-[26px] lg:mt-[45px]">
             {SERVICES.map((s, i) => (
               /* id keeps the pre-v11 anchors (/services#workflow, #ai-docs …) working */
