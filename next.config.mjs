@@ -16,6 +16,7 @@ const nextConfig = {
       { source: "/demo/phonics", destination: "/demo/phonics.html" },
       { source: "/demo/driving-school", destination: "/demo/driving-school.html" },
       { source: "/demo/centre-management", destination: "/demo/centre-management.html" },
+      { source: "/demo/zing", destination: "/demo/zing.html" },
     ];
   },
   // The static site shipped .html URLs that are indexed. Keep them working.
