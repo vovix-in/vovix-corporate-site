@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zing Phonics app demo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F0FB;--ink:#2B1238;--mute:#6B5678;--line:#E3D6EC;--pur:#74208A;--purl:#EEDFF5;--org:#FF8A1F;--orgl:#FFE9D2;--grn:#1E9E5A;--grnl:#D9F3E4;--red:#D3303F;--redl:#FCE0E2;--yel:#FFD04A;--yell:#FFF3CC;--sky:#2F8FE0;--skyl:#DDEEFC;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Lexend,sans-serif;line-height:1.12;margin:0;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mut{color:var(--mute);font-size:14px}.sm{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.bt{justify-content:space-between}.wr{flex-wrap:wrap}.gr{flex:1}
+
+/* top bar */
+.top{background:var(--pur);color:#fff;padding:14px max(3vw,16px) 0}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;justify-content:space-between}
+.top h1{font-size:clamp(24px,3.4vw,34px)}
+.top p{font-size:14px;opacity:.9}
+.top .tools{display:flex;gap:8px}
+.top .tools button{white-space:nowrap;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:0 16px;min-height:44px;font-weight:500;font-size:15px}
+.top .tools .pri{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.views{max-width:1240px;margin:12px auto 0;display:flex;gap:4px}
+.views button{white-space:nowrap;background:rgba(255,255,255,.14);border-radius:16px 16px 0 0;padding:0 18px;min-height:46px;font:600 17px Fredoka,sans-serif}
+.views button[aria-pressed=true]{background:var(--bg);color:var(--pur)}
+main{max-width:1240px;margin:auto;padding:18px max(3vw,16px) 40px}
+.tour{background:var(--yel);border:2px solid var(--ink);border-radius:22px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.tour .gr{flex:1 1 260px}.tour b{font-weight:600}
+.btn{border:2px solid var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:600 16px Fredoka,sans-serif;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn.p{background:var(--org)}.btn.v{background:var(--pur);color:#fff}
+.btn:active{transform:translateY(1px)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:16px}
+.card h2{font-size:20px}.card+.card{margin-top:14px}
+
+/* head office */
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;margin:16px 0}
+.kpi>div{padding:14px 16px;border-left:2px solid var(--line)}.kpi>div:first-child{border:0;background:var(--orgl)}
+.kpi b{display:block;font:600 clamp(26px,3.4vw,38px)/1.1 Fredoka,sans-serif}
+.hq2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.brs{display:grid;margin-top:8px}
+.br{display:grid;grid-template-columns:minmax(0,1.5fr) 72px 82px minmax(0,1.4fr) 62px;gap:10px;align-items:center;text-align:left;padding:9px 8px;border-top:1px solid var(--line);min-height:50px;width:100%}
+button.br:hover{background:var(--bg)}
+.br.hd{font-size:13px;color:var(--mute);border:0;min-height:0;padding-block:4px}
+.br .n{text-align:right;font-variant-numeric:tabular-nums}
+.br strong{font:600 17px Fredoka,sans-serif}
+.meter{height:12px;border-radius:6px;background:var(--purl);overflow:hidden}.meter i{display:block;height:100%;background:var(--grn);border-radius:6px}.meter.low i{background:var(--org)}
+.fld{border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:46px;font-size:16px;background:#fff;width:100%}
+.srt{display:flex;gap:8px;margin-top:12px}.srt .fld:last-child{max-width:210px}
+.at{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);text-align:left;width:100%;align-items:center}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
+textarea.fld{padding:10px 12px;resize:vertical;line-height:1.45}
+
+/* phones */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,392px)) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.lbl{font:600 17px Fredoka,sans-serif;margin:0 0 8px 8px}
+.phone{border:9px solid var(--ink);border-radius:44px;background:var(--bg);height:790px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.ph{background:#fff;padding:14px 16px 10px;border-bottom:2px solid var(--line)}
+.ph h2{font-size:22px}
+.scr{flex:1;overflow:auto;padding:14px 14px 18px;scrollbar-width:thin}
+.scr>*+*{margin-top:12px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-top:2px solid var(--ink);padding:4px 4px 8px}
+.tabs button{display:grid;justify-items:center;gap:1px;font-size:13px;min-height:50px;align-content:center;border-radius:14px;color:var(--mute);position:relative}
+.tabs button[aria-pressed=true]{background:var(--purl);color:var(--pur);font-weight:600}
+.bdg{position:absolute;top:2px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:9px;min-width:18px;height:18px;font-size:12px;line-height:18px;text-align:center;font-weight:600}
+.say h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}.say li{margin:8px 0}.say ul{padding-left:20px}
+.jr{display:flex;justify-content:space-between;text-align:center;font-size:13px;margin-top:10px}
+.jr b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--ink);font:600 20px Fredoka,sans-serif}
+.li{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.li+.li{margin-top:8px}.li b{font-weight:600;display:block;line-height:1.25}.li .mut{font-size:13px;line-height:1.35}
+.li .btn{padding:0 13px;font-size:15px}
+.av{width:42px;height:42px;flex:none}
+.tag{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;white-space:nowrap;display:inline-block}
+.g{background:var(--grnl);color:#0E6637}.o{background:var(--orgl);color:#8A4300}.r{background:var(--redl);color:#9C1624}.u{background:var(--purl);color:var(--pur)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+.chips button{flex:none;border:2px solid var(--ink);border-radius:999px;padding:0 14px;min-height:44px;font-size:14px;background:#fff;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bub{max-width:84%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:#fff;border:2px solid var(--line);width:fit-content;overflow-wrap:anywhere}
+.bub.me{margin-left:auto;background:var(--purl);border-color:var(--purl);border-radius:18px 18px 5px 18px}
+.bub+.bub{margin-top:8px}.bub small{display:block;color:var(--mute);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:10px}
+.bars div{flex:1;text-align:center;font-size:13px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--grn);border-radius:6px 6px 2px 2px}.bars .now i{background:var(--ink)}
+.push{position:absolute;left:10px;right:10px;top:10px;background:var(--ink);color:#fff;border-radius:20px;padding:12px 14px;z-index:5;animation:dn .3s ease;font-size:14px}
+@keyframes dn{from{transform:translateY(-120%)}}
+.shade{position:absolute;inset:0;background:rgba(43,18,56,.5);z-index:6;display:flex;align-items:flex-end}
+.sheet{background:#fff;border-radius:26px 26px 0 0;padding:20px 18px;width:100%;max-height:92%;overflow:auto}
+.sheet h3{font-size:22px;margin-bottom:6px}
+.opt{display:flex;width:100%;text-align:left;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:9px 12px;margin-top:8px;min-height:54px}
+.opt[aria-pressed=true]{border-color:var(--pur);background:var(--purl)}
+.rcp{border:2px dashed var(--mute);border-radius:16px;padding:14px;margin:12px 0}
+.rcp div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}.rcp div span:last-child{text-align:right}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:11px 18px;z-index:20;max-width:min(92vw,440px);width:max-content;font-size:15px}
+footer{max-width:1240px;margin:auto;padding:0 max(3vw,16px) 36px;color:var(--mute);font-size:14px}
+
+
+/* child app, enquiry assistant, briefing */
+.views{position:relative}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,392px)) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.duo{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.seg{display:none;margin:0;padding:10px 12px 0}
+.how h2.big{font-size:clamp(24px,2.4vw,32px);margin-bottom:10px}
+.how ul{padding-left:20px;margin:8px 0}.how li{margin:7px 0}
+.how a{color:var(--pur);font-weight:600}
+.sys{text-align:center;font-size:13px;color:var(--mute);background:var(--purl);border-radius:12px;padding:6px 10px;margin:10px auto;width:fit-content;max-width:92%}
+.qr{background:#fff;border-top:2px solid var(--ink);padding:8px 10px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.qr .btn{white-space:normal;text-align:left;justify-content:flex-start;padding:8px 14px;font-size:15px;line-height:1.25;flex:1 1 44%}
+.qr .stp{flex:1 1 100%;font-size:13px;color:var(--mute)}
+.loop{list-style:none;padding:0;margin:10px 0 0;counter-reset:s}
+.loop li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:14px;color:var(--mute);margin:0}
+.loop li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 14px Fredoka,sans-serif;background:#fff;color:var(--ink)}
+.loop li.dn{color:var(--ink)}.loop li.dn::before{background:var(--grnl);border-color:var(--grn)}
+.loop li.on{background:var(--yell);color:var(--ink)}.loop li.on::before{background:var(--org);border-color:var(--ink)}
+.loop b{font:600 16px/1.75 Fredoka,sans-serif;display:block}.loop span{font-size:14px;display:block}
+.bf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.bf div{border:2px solid var(--line);border-radius:16px;padding:10px 12px}.bf b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
+.wrapc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.wrapc .tag{font-size:14px;padding:5px 12px}
+.tile{border:2px solid var(--ink);border-radius:18px;min-height:64px;padding:0 8px;font:600 30px Fredoka,sans-serif;background:#fff;flex:1}
+.tile.hit{background:var(--grnl)}.tile.no{background:var(--redl);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pic{font-size:64px;line-height:1.1;text-align:center}
+.wd{font:600 44px/1.2 Fredoka,sans-serif;text-align:center;letter-spacing:2px}
+.stars{font:600 20px Fredoka,sans-serif;background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:2px 14px;white-space:nowrap}
+.bdgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:13px}
+.bdgs div{border:2px solid var(--line);border-radius:16px;padding:10px 4px;color:var(--mute)}.bdgs div.got{border-color:var(--ink);background:var(--yell);color:var(--ink)}
+.bdgs b{display:block;font-size:30px;line-height:1.2}
+footer details{margin-top:8px}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+footer ul{padding-left:20px;margin:0}footer li{margin:6px 0}
+
+@media(min-width:760px){#vPar{display:none}}
+@media(max-width:1080px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio .how{grid-column:1/-1}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.say{grid-column:1/-1;order:-1}.say ul{display:none}.say h2{margin:0}.hq2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:759px){
+ .views{overflow-x:auto;scrollbar-width:none}.views::-webkit-scrollbar{display:none}
+ .views button{flex:none;padding:0 13px;font-size:16px}
+ .trio,.duo{display:block}.seg{display:flex}.how{padding:14px 12px 28px}
+ .trio[data-p=chat] .po,.trio[data-p=chat] .how,.trio[data-p=owner] .pw,.trio[data-p=owner] .how,.trio[data-p=how] .pw,.trio[data-p=how] .po{display:none}
+ .qr{position:sticky;bottom:0;z-index:3;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ .bf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .in>div:first-child{flex:1 1 100%}.top .tools button{flex:1}.top .tools{width:100%}
+ main.app{padding:0}.app .tour{margin:12px 12px 0}
+ .pair{display:block}.say,.lbl{display:none}
+ .phone{border:0;border-radius:0;height:auto;overflow:visible;min-height:70vh}
+ .ph{position:sticky;top:0;z-index:3}.scr{overflow:visible;padding-bottom:28px}
+ .tabs{position:sticky;bottom:0;z-index:3;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ .shade,.push{position:fixed;z-index:12}
+ .pair[data-v=centre] .pp,.pair[data-v=parent] .pc{display:none}
+ .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi>div:nth-child(3){border-left:0}.kpi>div:nth-child(n+3){border-top:2px solid var(--line)}
+ .br{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:11px 4px}.br.hd{display:none}
+ .br .n{font-size:14px;color:var(--mute)}.br .kid::after{content:" children"}.br .ins::after{content:" in class now"}.br .pc1::after{content:" fees in"}.br .meter{grid-column:1}.br .pc1{grid-column:2}
+ .br .ins{grid-column:1;text-align:left;grid-row:2}.br .kid{grid-row:1;grid-column:2}.br .meter{grid-row:3}.br .pc1{grid-row:3}
+ footer.app{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div><h1>Zing Phonics Academy</h1><p>App demo by Vovix. All names, numbers, amounts and time slots are made-up samples.</p></div>
+  <div class="tools"><button class="pri" id="bTour">Guided demo</button><button id="bReset">Reset demo</button></div>
+ </div>
+ <nav class="views" aria-label="Demo views">
+  <button id="vHq" data-view="head-office">Head office</button>
+  <button id="vCen" data-view="centre">Centre app</button>
+  <button id="vPar" data-view="parent">Parent app</button>
+  <button id="vKid" data-view="child">Child app</button>
+  <button id="vEnq" data-view="enquiries">Enquiries</button>
+ </nav>
+</header>
+<main id="main">
+ <div class="tour" id="tour" hidden></div>
+ <section id="hq"></section>
+ <section id="apps" hidden>
+  <div class="pair" id="pair">
+   <div class="pc"><p class="lbl">Centre app: centre head or teacher</p><div class="phone" id="cen"></div></div>
+   <div class="pp"><p class="lbl">Parent app: Meera, Tara's mother</p><div class="phone" id="par"></div></div>
+   <div class="say"><h2>Check Tara in on the left and her mother's phone updates on the right</h2>
+    <ul><li>Staff check children in and out. Parents only get the message.</li><li>Only people on the child's list can collect.</li><li>Fee reminders, receipts, chat and broadcasts all stay inside the app.</li><li>Teachers don't see fees. Switch the role at the top of the app.</li></ul></div>
+  </div>
+ </section>
+ <section id="kid" hidden>
+  <div class="duo">
+   <div><p class="lbl">Child app: Tara practises at home</p><div class="phone" id="kph"></div></div>
+   <div class="how"><h2 class="big">Tara plays at home, and her mother sees the stars</h2>
+    <div class="card"><h2>What the child app does</h2>
+     <ul><li>The child taps sounds and blends them into words.</li><li>Each right answer on the first try earns a star, and stars unlock rewards.</li><li>The sounds follow the level the child is learning at the centre.</li><li>The parent sees today's stars in the parent app. Finish a game, then open the parent app to check.</li></ul>
+     <p class="mut">This demo is silent. To hear recorded sounds, open the <a href="https://www.vovix.in/demo/phonics">Vovix home-practice demo</a>.</p></div>
+   </div>
+  </div>
+ </section>
+ <section id="enq" hidden></section>
+</main>
+<footer id="foot">Demo by Vovix. Every name, number, amount, time slot and message on these screens is sample data, and nothing is sent to anyone.
+ <details><summary>Presenter notes (not for the client)</summary><ul>
+  <li>Verify the real 15 branch names with Zing before the client demo. Researched so far: Thalambur, Pudhupakkam, Guduvanchery, Padur/Kazhipattur and Chengalpattu.</li>
+  <li>Confirm the course list with Zing: phonics, spelling, handwriting, grammar, abacus, Vedic maths and Tamil phonics.</li>
+  <li>Fees, batch timings, demo slots and course-by-age suggestions are samples. Replace them only with figures Zing approves.</li>
+  <li>The enquiry assistant is a simulation. No WhatsApp message is sent.</li>
+ </ul></details></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inr=n=>'₹'+n.toLocaleString('en-IN'), lakh=n=>n>=1e5?'₹'+(n/1e5).toFixed(2)+' lakh':inr(n);
+const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',door:'M14 3h5v18h-5M4 12h11M11 8l4 4-4 4',rs:'M6 4h12M6 9h12M9 4c6 0 6 9 0 9H6l8 7',chat:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',more:'M4 6h16M4 12h16M4 18h16',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',staff:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 20c0-3.5 3-5.500 7-5.500s7 2 7 5.500M17 5a3.500 3.500 0 0 1 0 6M18 15c2.300.6 4 2.300 4 5',cake:'M4 21h16v-8H4zM4 17c3 2 5-2 8 0s5-2 8 0M12 13V8M12 5v.01',ok:'M5 12l5 5 9-10'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+
+/* ---------- sample data ---------- */
+const BR=[['Padur','PAD',46],['Kazhipattur','KAZ',38],['Thiruporur','TPR',41],['Siruseri','SIR',34],['Venbedu','VEN',22],['Chengalpattu','CGL',58],['Guduvanchery','GUD',36],['Mamallapuram','MAM',27],['Pudhupakkam','PUD',39],['Thalambur','THA',44],['Pudukkottai','PDK',25],['Kolathur','KOL',48],['Thanjavur','TNJ',31],['Sholinganallur','SHO',52],['Kovur','KOV',29]];
+const FN='Nila Kavin Iniya Dev Mira Arul Yazh Rohit Anvi Surya Diya Nakul Riya Tarun Isai Veda Kiran Lekha Manav Oviya Pranav Sana Vikram Zara Akil Bhavi Charan Eshan Farah Gauri Hari Ilan Jiya Krish Laya Mithran Naveen Pooja Rayan Sahana Tejas Uma Varsha Yuvan Aishu Benny Dhanya Edwin'.split(' ');
+const MOM='Kavitha Priya Anitha Revathi Sudha Latha Geetha Nithya Shalini Uma Fathima Mary'.split(' '),DAD='Suresh Karthik Ramesh Arun Vijay Prakash Senthil Imran Joseph Mohan Ganesh Balu'.split(' ');
+const TCH='Janani Sowmya Divya Preethi Hema Rekha Swathi Nandhini Asha Keerthi Pavithra Vani'.split(' ');
+const BT=[['p1','Jolly Phonics Level 1','Sat and Sun','10:30 – 11:30 AM',1],['p2','Jolly Phonics Level 2','Sat and Sun','11:45 AM – 12:45 PM',1],['p3','Jolly Phonics Level 3','Mon and Wed','4:30 – 5:30 PM',0],['li','Jolly Literacy','Tue and Thu','4:30 – 5:30 PM',0],['cw','Creative Writing','Friday','5:00 – 6:00 PM',0]];
+const FEE={p1:1500,p2:1500,p3:1800,li:1800,cw:1200};
+const bn=k=>k?BT.find(b=>b[0]===k)[1]:'No batch yet';
+let D,U,toastT,pushT;
+const CRS=['Phonics','Spelling','Handwriting','Grammar','Abacus','Vedic maths','Tamil phonics'];
+const AREA=[0,1,9,8,6,5],SLOT=[['Sat 9 Jan','10:30 AM'],['Sat 9 Jan','4:00 PM'],['Sun 10 Jan','11:00 AM']];
+const WF=['Listen','Understand','Clarify one question','Check live data','Prepare','Confirm','Execute','Report and remember'];
+const TAP=[['🌧️','r','ai','n',['ai','ee','oa']],['🐝','b','ee','',['oo','ee','ai']],['⛵','b','oa','t',['oa','ar','ee']],['🚢','','sh','ip',['ch','sh','th']],['🌙','m','oo','n',['ee','oo','ar']],['⭐','st','ar','',['ar','ai','or']]];
+const BL=[[['s','u','n'],'☀️',['🌙','☀️','⭐']],[['sh','i','p'],'🚢',['🚢','🐟','🚗']],[['r','ai','n'],'🌧️',['☀️','🌧️','❄️']],[['b','ee'],'🐝',['🐝','🐞','🦋']],[['m','oo','n'],'🌙',['⭐','☀️','🌙']]];
+const RW=[[3,'🎈','Sound Spotter'],[6,'🚀','Word Builder'],[10,'🏆','Star Reader']];
+const mk=()=>{
+ let s=20270103;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},pk=a=>a[r()*a.length|0];
+ const tm=m=>{const h=m/60|0;return(h>12?h-12:h)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+ const kids=[],staff=[],inv={};
+ BR.forEach(([b,c,n],bi)=>{
+  const pay=[.52,.44,.38,.5,.18,.47,.41,.36,.49,.55,.22,.51,.33,.46,.4][bi],used={};inv[c]=0;
+  for(let i=0;i<n;i++){
+   let nm;do nm=pk(FN)+' '+'ABDGJKMNPRSTV'[r()*13|0];while(used[nm]||nm.startsWith('Tara'));used[nm]=1;
+   const bt=['p1','p2','p1','p2','p3','li','p1','p3','cw','p2'][i%10],ini=nm.slice(-1);
+   const k={id:c+i,b:bi,n:nm,bt,mum:pk(MOM)+' '+ini,dad:pk(DAD)+' '+ini,gp:null,fee:FEE[bt],f:r()<pay?'Paid':r()<.09?'Overdue':'Due',st:'wait',f0:r()*6|0};
+   if(k.f==='Paid')k.inv=`ZP/${c}/2026-27/${String(++inv[c]+n*6).padStart(4,'0')}`,k.pd=1+(r()*3|0);
+   if(bt==='p1'){if(r()<.1)k.st='away';else{k.in=tm(622+(r()*12|0));k.st=r()<.72?'out':'in';if(k.st==='out')k.out=tm(690+(r()*9|0)),k.by=r()<.6?k.mum:k.dad}}
+   if(bt==='p2'&&r()<.45){k.st='in';k.in=tm(691+(r()*8|0))}
+   kids.push(k);
+  }
+  const q=3+(n>40)+(n>50),u=[];
+  for(let i=0;i<q;i++){let t;do t=pk(TCH);while(u.includes(t));u.push(t);const late=i===q-1&&[4,10].includes(bi);staff.push({id:c+'s'+i,b:bi,n:t,role:i?'Teacher':'Centre head',in:late?null:tm(602+(r()*16|0)),out:null})}
+ });
+ const t=kids[1];Object.assign(t,{n:'Tara V',mum:'Meera V',dad:'Vinod K',gp:'Raman K',bt:'p2',fee:1500,f:'Due',st:'wait',star:1});delete t.in;delete t.inv;
+ const b=kids[2];Object.assign(b,{bday:1});
+ kids.splice(3,0,{id:'PADnew',b:0,n:'Ishaan M',bt:null,mum:'Anitha M',dad:'Mohan S',gp:null,fee:0,f:'New',st:'none',f0:4});
+ return{kids,staff,inv,clock:700,
+  demos:[{id:'d1',par:'Divya S',kids:[[5,'Phonics']],b:0,day:'Today',time:'10:30 AM',st:'booked',fu:0},{id:'d2',par:'Farook A',kids:[[7,'Abacus']],b:9,day:'Today',time:'4:30 PM',st:'booked',fu:0},{id:'d3',par:'Nisha P',kids:[[4,'Phonics']],b:5,day:'Today',time:'10:00 AM',st:'came',fu:0}],
+  enq:[4,2,3,2,1,5,3,2,3,4,1,4,2,5,2],adm:[2,1,1,1,0,3,1,1,2,2,0,2,1,2,1],taken:{},own:[],wa:[],qr:[],wf:[-1,''],cx:{},ks:0,kdone:{},
+  chat:{Tara:[['p',"Good morning. Tara's grandfather Raman will collect her today.",'11:20 AM']],o1:[['p','Is there class on 14 January for Pongal?','10:52 AM'],['c','No, we are closed on the 14th. Classes start again on the 16th.','10:58 AM']],o2:[['p','Thank you for the reading book list!','Yesterday']]},
+  bc:[['Happy New Year! Classes start again on Saturday, 2 January, at the usual times.','All parents, Padur','1 Jan']],
+  note:[['rs','Fee reminder','January fee of ₹1,500 is due by 7 January.','Today, 9:00 AM'],['bell','From the centre','Happy New Year! Classes start again on Saturday, 2 January, at the usual times.','1 Jan'],['rs','Fee reminder','January fee of ₹1,500 is due by 7 January.','1 Jan']],
+  log:[['11:38 AM','Birthday message sent to '+b.mum+', the centre head and staff'],['11:31 AM','Pick-ups started for Jolly Phonics Level 1'],['10:20 AM','Centre opened, staff checked in']]}
+};
+const ui0=()=>({v:'head-office',b:0,tab:'home',pt:'home',role:'head',bat:'p2',ff:'All',seg:'chat',ch:null,more:null,q:'',sort:'name',sheet:null,step:-1,all:0,unread:1,pun:0,who:null,ep:'chat',kg:null});
+const now=()=>{D.clock++;const h=D.clock/60|0;return(h>12?h-12:h)+':'+String(D.clock%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const kidsOf=b=>D.kids.filter(k=>k.b===b),K=id=>D.kids.find(k=>k.id===id),tara=()=>D.kids.find(k=>k.star);
+const sum=b=>{const k=kidsOf(b).filter(x=>x.bt),td=k.filter(x=>['p1','p2'].includes(x.bt)),st=D.staff.filter(x=>x.b===b),cur=k.filter(x=>x.f!=='Overdue');
+ const exp=k.reduce((a,x)=>a+x.fee,0),col=k.filter(x=>x.f==='Paid').reduce((a,x)=>a+x.fee,0);
+ return{b,name:BR[b][0],n:k.length,td:td.length,ins:td.filter(x=>x.st==='in').length,out:td.filter(x=>x.st==='out').length,wait:td.filter(x=>x.st==='wait').length,away:td.filter(x=>x.st==='away').length,exp,col,pct:Math.round(col/exp*100),od:k.filter(x=>x.f==='Overdue').length,st:st.length,sin:st.filter(x=>x.in&&!x.out).length}};
+const face=(k,s='')=>{const h=['#2B1238','#4A2A1A','#1B1B2A'][k.f0%3],bg=['#FFD04A','#BFE3FF','#FFC7A1','#C9EFD8','#E3C6F2','#FFB9C1'][k.f0%6],sk=['#C98A5E','#A96C45','#DDA67A'][(k.f0+1)%3];
+ return`<svg class="av" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.500" fill="${bg}" stroke="#2B1238" stroke-width="2"/>${k.f0%2?`<path d="M10 24c-1-14 25-14 24 0v7H10z" fill="${h}"/>`:''}<circle cx="22" cy="24" r="10" fill="${sk}"/><path d="M12 22c0-13 20-13 20 0-4-1-7-3-9-6-2 3-6 5-11 6z" fill="${h}"/><circle cx="18.500" cy="25" r="1.300" fill="#2B1238"/><circle cx="25.500" cy="25" r="1.300" fill="#2B1238"/><path d="M19 29q3 2.500 6 0" stroke="#2B1238" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg>`};
+const log=t=>D.log.unshift([now(),t]);
+const tell=(i,h,t)=>{D.note.unshift([i,h,t,'Now']);U.pun++;const p=$('par');p.querySelector('.push')?.remove();if(U.v==='centre'&&innerWidth>=760){p.insertAdjacentHTML('beforeend',`<div class="push"><b>${E(h)}</b><br>${E(t)}</div>`);clearTimeout(pushT);pushT=setTimeout(()=>p.querySelector('.push')?.remove(),5000)}};
+const toast=t=>{$('toast').innerHTML=`<div class="toast">${E(t)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').innerHTML='',2800)};
+
+/* ---------- enquiry assistant ---------- */
+const sug=a=>a<6?'Phonics':a<8?'Spelling':'Grammar';
+const free=b=>SLOT.map((s,i)=>[s,i]).filter(x=>!D.taken[b+'-'+x[1]]);
+const slotQ=(b,a)=>free(b).map(x=>[x[0].join(', '),a,x[1]]);
+const kidsTxt=k=>k.map(x=>`${x[1]} for your ${x[0]}-year-old`).join(' and ');
+const kidsShort=k=>k.map(x=>`${x[1]} (age ${x[0]})`).join(' and ');
+const own=(h,t)=>D.own.unshift([h,t,now()]);
+const say=(w,t)=>D.wa.push([w,t]);
+const wfs=(i,t)=>D.wf=[i,t];
+const ages=()=>[['4 years','age',4],['7 years','age',7],['10 years','age',10]];
+const areas=()=>AREA.map(b=>[BR[b][0],'area',b]);
+const markMiss=d=>{d.st='noshow';d.fu=1;own('Missed demo',`${d.par} did not come to the demo at Zing ${BR[d.b][0]}. A polite message with new times has been sent.`)};
+const waMiss=()=>{const d=D.demos[0],n=BR[d.b][0],f=d.par.split(' ')[0];D.wa=[];D.cx={sc:'miss',par:d.par};
+ say('s',`${d.par} booked a free Phonics demo at Zing ${n} for today at 10:30 AM.`);
+ if(d.st==='came'){say('s','The centre marked that the child came, so no follow-up is sent.');wfs(7,'Nothing to send. The child attended.');D.qr=[];return}
+ if(!d.fu){wfs(0,'Waiting for the centre to mark the demo.');D.qr=[['Centre marks: did not come','miss']];return}
+ say('s','The centre marked: did not come.');say('a',`Hello ${f}, we missed you at today's demo. No problem at all. Would you like to choose another time?`);
+ if(d.fu>1){say('s','No reply. The next day:');say('a',`Hello ${f}, just checking once more. If you would still like a free demo, please pick a time that suits you.`)}
+ if(d.st==='closed'){say('s','Two follow-ups sent and no reply. The assistant stops here and passes this to the centre head.');wfs(7,'Stopped after 2 follow-ups. Owner told.');D.qr=[];return}
+ if(d.day!=='Today'){say('p',`${d.day}, ${d.time} suits us.`);say('a',`Done. Your demo at Zing ${n} is moved to ${d.day} at ${d.time}. See you then.`);say('s','Owner told.');wfs(7,'Demo moved to the new time. Owner told.');D.qr=[];return}
+ wfs(2,`Follow-up ${d.fu} of 2. One polite question.`);D.qr=[...slotQ(d.b,'re'),['Parent does not reply','quiet']]};
+const waStart=sc=>{D.wa=[];D.wf=[-1,''];D.cx={sc,par:{new:'Lakshmi R',sib:'Arun K'}[sc]};
+ if(sc==='miss')return waMiss();
+ say('s',sc==='sib'?'A parent with two children sees the WhatsApp button on the Zing website.':'A parent sees the WhatsApp button on the Zing website.');D.qr=[['Tap the WhatsApp button',sc==='sib'?'hi2':'hi']]};
+const W={
+ go:sc=>waStart(sc),
+ hi:()=>{say('p','Hi, I would like to know about classes for my child.');say('a','Welcome to Zing Phonics Academy. I can help you find the right class. How old is your child?');wfs(2,"One clear question at a time. First, the child's age.");D.qr=[...ages(),['First, what are the fees?','fee']]},
+ fee:()=>{say('p','First, what are the fees?');say('a','Fees depend on the course and the branch. I share only fees approved by the academy, and I do not have an approved fee for this yet, so I will not guess. The team will share the fee details at your free demo. How old is your child?');wfs(3,'Checked the approved fee list. Nothing is approved yet, so no amount was quoted.');D.qr=ages()},
+ age:v=>{v=+v;D.cx.kids=[[v,sug(v)]];say('p',`My child is ${v} years old.`);say('a',`Thank you. For a ${v}-year-old, ${sug(v)} is a good place to start. Which area do you live in?`);wfs(2,"Course suggested from the child's age. Next question: the parent's area.");D.qr=areas()},
+ hi2:()=>{D.cx.kids=[[5,'Phonics'],[9,'Grammar']];say('p','Hello, I have two children, aged 5 and 9. Do you have classes for both?');say('a','Yes, we do. For your 5-year-old I suggest Phonics, and for your 9-year-old I suggest Grammar. Shall I go ahead with these two courses?');wfs(1,'Two children understood from one message. One parent, one conversation.');D.qr=[['Yes, both are fine','sib',0],['Vedic maths for the older one','sib',1]]},
+ sib:v=>{if(+v)D.cx.kids[1][1]='Vedic maths';say('p',+v?'Vedic maths for the older one, please.':'Yes, both are fine.');say('a',`Noted: ${kidsTxt(D.cx.kids)}. Which area do you live in?`);wfs(2,"Both courses noted. Next question: the parent's area.");D.qr=areas()},
+ area:b=>{D.cx.b=+b;say('p',`We live in ${BR[+b][0]}.`);W.slots()},
+ other:()=>{say('p','Can I see the other slots?');W.slots()},
+ slots:()=>{const b=D.cx.b,f=slotQ(b,'slot');say('a',f.length?`Zing has a branch in ${BR[b][0]}. These free demo slots are open there. Which one suits you?`:`Zing has a branch in ${BR[b][0]}, but every demo slot there is taken. I have asked the centre head to call you with a new time.`);wfs(3,`Parent sent to the ${BR[b][0]} branch. Open demo slots checked there.`);if(f.length)D.qr=f;else{own('Call back needed',`${D.cx.par} wants a demo at Zing ${BR[b][0]}, but no slot is open.`);D.qr=[]}},
+ slot:i=>{const c=D.cx,s=SLOT[+i];c.s=+i;say('p',`${s[0]}, ${s[1]} suits us.`);say('a',`Please confirm: a free demo at Zing ${BR[c.b][0]} on ${s[0]} at ${s[1]}, ${c.kids.length>1?'one visit for both children: ':''}${kidsTxt(c.kids)}. Shall I book it?`);wfs(5,'Booking prepared. Waiting for the parent to say yes.');D.qr=[['Yes, book it','book'],['Show other slots','other']]},
+ book:()=>{const c=D.cx,s=SLOT[c.s],n=c.kids.length>1;D.taken[c.b+'-'+c.s]=1;c.id='w'+D.demos.length;D.demos.push({id:c.id,par:c.par,kids:c.kids,b:c.b,day:s[0],time:s[1],st:'booked',fu:0,ai:1});
+  say('p','Yes, book it.');say('a',`Booked. ${n?'One confirmation for both children: ':''}${kidsTxt(c.kids)}, at Zing ${BR[c.b][0]} on ${s[0]} at ${s[1]}. The team will share the fee details at the demo. See you there.`);
+  own('New demo booked',`${c.par}: ${kidsShort(c.kids)}. Zing ${BR[c.b][0]}, ${s[0]}, ${s[1]}.`);say('s',"Owner told. The parent's details are saved for next time.");wfs(7,"Booked, owner told, and the parent's details remembered.");D.qr=[['Jump ahead: the demo is over','after']]},
+ after:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id),n=c.kids.length>1;d.st='came';say('s','After the demo');say('a',`Thank you for visiting Zing ${BR[c.b][0]}. We hope ${n?'your children':'your child'} enjoyed the class. Would you like to reserve ${n?'the seats':'a seat'}?`);wfs(2,'Follow-up after the demo. One polite question.');D.qr=[['Yes, we would like to join','join'],['We need some time','later']]},
+ join:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id);d.st='join';D.adm[c.b]+=c.kids.length;say('p','Yes, we would like to join.');say('a','Wonderful. I have told the centre head, who will contact you to complete the admission.');own('Admission request',`${c.par} wants to join after the demo at Zing ${BR[c.b][0]}: ${kidsShort(c.kids)}.`);wfs(7,'Admission request passed to the centre head.');D.qr=[]},
+ later:()=>{const c=D.cx;say('p','We need some time.');say('a','Of course, take your time. I will check with you once more, and after that I will not disturb you.');own('Parent needs time',`${c.par} will decide later. One more follow-up is planned.`);wfs(7,'One more follow-up planned. Owner told.');D.qr=[]},
+ miss:()=>markMiss(D.demos[0]),
+ quiet:()=>{const d=D.demos[0];if(d.fu<2){d.fu=2;own('Second follow-up sent',`${d.par} has not replied. This is the last follow-up.`)}else{d.st='closed';own('Follow-ups stopped',`${d.par} did not reply after 2 follow-ups. No more messages will be sent.`)}},
+ re:i=>{const d=D.demos[0],s=SLOT[+i];D.taken[d.b+'-'+i]=1;d.day=s[0];d.time=s[1];d.st='booked';own('Demo rescheduled',`${d.par} moved the missed demo to ${s[0]}, ${s[1]} at Zing ${BR[d.b][0]}.`)}
+};
+const dTag=d=>({booked:d.day==='Today'?'<span class="tag o">Today</span>':'<span class="tag u">Booked</span>',came:'<span class="tag g">Came</span>',noshow:`<span class="tag r">Missed, ${d.fu} of 2 sent</span>`,closed:'<span class="tag r">Stopped after 2</span>',join:'<span class="tag g">Wants to join</span>'})[d.st];
+const dTxt=d=>`<div class="gr"><b>${E(d.par)}</b><span class="mut">${E(kidsShort(d.kids))}<br>Zing ${BR[d.b][0]}, ${d.day}, ${d.time}</span></div>`;
+const dLi=d=>`<div class="li">${dTxt(d)}${dTag(d)}</div>`;
+const brief=()=>{const td=D.demos.filter(d=>d.day==='Today'),by={};td.forEach(d=>by[BR[d.b][0]]=(by[BR[d.b][0]]||0)+1);
+ return{td:td.length,eq:D.enq.reduce((a,b)=>a+b,0),ad:D.adm.reduce((a,b)=>a+b,0),ai:D.demos.filter(d=>d.ai).length,by:Object.entries(by).map(x=>x.join(' ')).join(', ')||'none',br:BR.map((b,i)=>b[0]+' '+D.enq[i]).join(', ')}};
+const bfCard=()=>{const B=brief();return`<div class="card" style="margin-top:16px"><div class="row bt wr"><h2>Morning briefing</h2><span class="tag u">Sample data</span></div><div class="bf"><div><b>${B.td}</b><span class="mut">demos today</span></div><div><b>${B.eq}</b><span class="mut">enquiries yesterday</span></div><div><b>${B.ad}</b><span class="mut">pending admissions</span></div><div><b>${B.ai}</b><span class="mut">booked by the assistant today</span></div></div><p class="mut">Demos today by branch: ${B.by}.</p><p class="mut" style="margin-top:4px">Enquiries yesterday by branch: ${B.br}.</p><button class="btn v" style="margin-top:12px" data-view="enquiries">Open the enquiry assistant</button></div>`};
+const chatEnd=()=>{const s=$('wph')?.querySelector('.scr');if(s)s.scrollTop=s.scrollHeight;if(innerWidth<760&&U.ep==='chat')scrollTo({top:document.documentElement.scrollHeight})};
+const drawE=()=>{if(!D.cx.sc)waStart('new');if(D.cx.sc==='miss')waMiss();const B=brief(),sc=D.cx.sc,c=D.wf[0];
+ $('enq').innerHTML=`<div class="chips seg">${[['chat','Parent chat'],['owner','Owner'],['how','How it works']].map(x=>`<button data-a="ep" data-id="${x[0]}" aria-pressed="${U.ep===x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="trio" data-p="${U.ep}">
+ <div class="pw"><p class="lbl">Parent's WhatsApp: ${E(D.cx.par)}</p><div class="phone" id="wph"><div class="ph"><h2>Zing enquiry assistant</h2><p class="mut sm">WhatsApp chat with ${E(D.cx.par)}, a parent. A simulation with sample data.</p><div class="chips" style="margin-top:8px">${[['new','New enquiry'],['sib','Two children'],['miss','Missed demo']].map(x=>`<button data-a="w" data-id="go|${x[0]}" aria-pressed="${sc===x[0]}">${x[1]}</button>`).join('')}</div></div>
+ <div class="scr">${D.wa.map(m=>m[0]==='s'?`<p class="sys">${E(m[1])}</p>`:`<div class="bub${m[0]==='a'?'':' me'}">${m[0]==='a'?'<small>Assistant</small>':''}${E(m[1])}</div>`).join('')}</div>
+ <div class="qr"><span class="stp">${c<0?'Tap below to begin.':`Step ${c+1} of 8: ${WF[c]}.`}${D.qr.length&&c>=0?' Tap what happens next.':''}</span>${D.qr.map((q,i)=>`<button class="btn${i||D.qr.length>2?'':' p'}" data-a="w" data-id="${q[1]}|${q[2]??''}">${E(q[0])}</button>`).join('')||'<span class="mut">This story is complete. Choose another one above, or use Reset demo to play it again.</span>'}</div></div></div>
+ <div class="po"><p class="lbl">Owner's phone: Pradeepa</p><div class="phone"><div class="ph"><h2>Owner alerts</h2><p class="mut sm">What the assistant reports to Pradeepa. Sample data.</p></div>
+ <div class="scr"><div class="card" style="background:var(--yell)"><div class="row bt"><h2>Morning briefing</h2><span class="tag u">Sample</span></div><p style="margin-top:6px">Good morning, Pradeepa.</p><ul style="padding-left:20px;margin:6px 0 0"><li>Demos today: ${B.td} (${B.by})</li><li>Enquiries yesterday: ${B.eq}</li><li>Pending admissions: ${B.ad}</li><li>Booked by the assistant today: ${B.ai}</li></ul><p class="mut" style="margin-top:8px">Enquiries yesterday by branch: ${B.br}.</p></div>
+ <h3>Alerts today</h3><div>${D.own.map(o=>`<div class="li"><span class="dot" style="background:var(--purl)">${ic('bell')}</span><div class="gr"><b>${E(o[0])}</b><span class="mut">${E(o[1])}</span></div><span class="mut sm">${o[2]}</span></div>`).join('')||'<p class="mut">No alerts yet. Book a demo in the parent chat and it appears here.</p>'}</div>
+ <h3>Demo bookings</h3><div>${D.demos.map(dLi).join('')}</div></div></div></div>
+ <div class="how"><div class="card"><div class="row bt wr"><h2>How the assistant works</h2>${c<0?'':`<span class="tag u">Step ${c+1} of 8</span>`}</div><p class="mut">The same eight steps run for every message.</p><ol class="loop">${WF.map((w,i)=>`<li class="${i===c?'on':i<c?'dn':''}"><div><b>${w}</b>${i===c&&D.wf[1]?`<span>${E(D.wf[1])}</span>`:''}</div></li>`).join('')}</ol></div>
+ <div class="card"><h2>Built-in rules</h2><ul><li>Asks one clear question at a time.</li><li>Never invents a fee. If a fee is not approved, it books the demo and says the fee details will be shared there.</li><li>Sends each parent to the branch in their own area.</li><li>One parent can book for two children and gets one combined confirmation.</li><li>After a missed demo, it offers a new time politely and stops after 2 follow-ups.</li><li>Tells the owner about every booking, admission request and stop.</li></ul><p class="mut">Courses: ${CRS.join(', ')}. Course suggestions by age, demo slots and all names here are samples. Zing sets the real ones.</p></div></div></div>`;
+ chatEnd()};
+
+/* ---------- child app ---------- */
+const drawK=()=>{const g=U.kg,st=`<span class="stars" aria-label="${D.ks} stars">★ ${D.ks}</span>`,top=g=>`<div class="row bt"><button class="btn" data-a="khome">Home</button><span class="mut">${g}</span>${st}</div>`;let h,b;
+ const nx=n=>`<button class="btn p" style="width:100%" data-a="knext">${g.i<n-1?'Next word':'Finish'}</button>`,no='<p class="mut" style="text-align:center">Not that one. Try again.</p>';
+ if(!g){h=`<div class="row bt"><div><h2>Hello, Tara!</h2><p class="mut sm">Home practice, Jolly Phonics Level 2</p></div>${st}</div>`;
+  b=`<div class="card"><h2>Today's sounds</h2><div class="row" style="margin-top:10px;gap:5px">${['ai','ee','oa','sh','oo','ar'].map((x,i)=>`<span class="f" style="flex:1;text-align:center;font-size:22px;border:2px solid var(--ink);border-radius:14px;padding:8px 0;background:${['#FFC7A1','#FFD04A','#E3C6F2','#C9EFD8','#BFE3FF','#FFB9C1'][i]}">${x}</span>`).join('')}</div></div>
+  ${[['tap','Tap the sound','Find the missing sound in each word',TAP.length],['blend','Blend the word','Tap each sound, then read the word',BL.length]].map(x=>`<button class="li" style="width:100%;text-align:left" data-a="kgo" data-id="${x[0]}"><div class="gr"><b class="f" style="font-size:19px">${x[1]}</b><span class="mut">${x[2]}</span></div><span class="tag ${D.kdone[x[0]]?'g':'o'}">${D.kdone[x[0]]?'Done':x[3]+' words'}</span></button>`).join('')}
+  <div class="card"><h2>My rewards</h2><p class="mut">One star for every right answer on the first try.</p><div class="bdgs" style="margin-top:10px">${RW.map(r=>`<div class="${D.ks>=r[0]?'got':''}"><b aria-hidden="true">${r[1]}</b>${r[2]}<br>${r[0]} stars</div>`).join('')}</div></div>`}
+ else if(g.end){const n=(g.g==='tap'?TAP:BL).length;h=top('Finished');
+  b=`<div class="card" style="text-align:center;background:var(--yell)"><div class="pic" aria-hidden="true">🎉</div><h2 style="font-size:26px;margin:6px 0">Well done, Tara!</h2><p>${g.prac?'Practice round finished. Your stars are safe.':`You earned ${g.got} of ${n} stars in this game.`}</p></div><p class="mut" style="text-align:center">Tara's mother can see this in the parent app.</p><button class="btn p" style="width:100%" data-a="khome">Back to home</button>`}
+ else if(g.g==='tap'){const t=TAP[g.i];h=top(`Word ${g.i+1} of ${TAP.length}`);
+  b=`<div class="card" style="text-align:center"><div class="pic" aria-hidden="true">${t[0]}</div><p class="wd">${t[1]}<span style="color:var(--pur)">${g.ok?t[2]:'<u>&nbsp;&nbsp;&nbsp;</u>'}</span>${t[3]}</p><p class="mut">${g.ok?'Yes! You found the sound.':'Which sound is missing?'}</p></div>
+  <div class="row">${t[4].map(x=>`<button class="tile${g.ok&&x===t[2]?' hit':g.bad===x?' no':''}" data-a="ktap" data-id="${x}"${g.ok?' disabled':''}>${x}</button>`).join('')}</div>${g.ok?nx(TAP.length):g.bad?no:''}`}
+ else{const t=BL[g.i],all=g.lit>=t[0].length;h=top(`Word ${g.i+1} of ${BL.length}`);
+  b=`<div class="card" style="text-align:center"><p class="mut">${all?(g.ok?'Yes! You read the word.':'Now read the word. Which picture is it?'):'Tap each sound, from left to right.'}</p><div class="row" style="margin-top:10px">${t[0].map((x,i)=>`<button class="tile${i<g.lit?' hit':''}" data-a="klit" data-id="${i}">${x}</button>`).join('')}</div>${all?`<p class="wd" style="margin-top:12px">${t[0].join('')}</p>`:''}</div>
+  ${all?`<div class="row">${t[2].map(x=>`<button class="tile${g.ok&&x===t[1]?' hit':g.bad===x?' no':''}" style="font-size:38px" data-a="kpic" data-id="${x}"${g.ok?' disabled':''}>${x}</button>`).join('')}</div>`:''}${g.ok?nx(BL.length):g.bad?no:''}`}
+ $('kph').innerHTML=`<div class="ph">${h}</div><div class="scr">${b}</div>`};
+
+/* ---------- head office ---------- */
+const drawHq=()=>{
+ const a=BR.map((_,i)=>sum(i)),T=f=>a.reduce((s,x)=>s+x[f],0),q=U.q.toLowerCase();
+ let l=a.filter(x=>x.name.toLowerCase().includes(q));
+ l.sort({name:(x,y)=>x.b-y.b,pct:(x,y)=>x.pct-y.pct,n:(x,y)=>y.n-x.n}[U.sort]);
+ const low=[...a].sort((x,y)=>x.pct-y.pct).slice(0,2),od=[...a].sort((x,y)=>y.od-x.od)[0],ab=a.filter(x=>x.sin<x.st);
+ $('hq').innerHTML=`<div class="row bt wr"><div><h2 style="font-size:clamp(26px,3.200vw,36px)">Good morning, Pradeepa</h2><p class="mut">Sunday, 3 January 2027. All 15 branches in one view.</p></div><button class="btn" data-a="csv">Copy report</button></div>
+ ${bfCard()}<div class="kpi"><div><b>${T('n')}</b><span class="mut">children in 15 branches</span></div><div><b>${T('ins')}</b><span class="mut">in class now, ${T('td')} expected today</span></div><div><b>${lakh(T('col'))}</b><span class="mut">January fees in, of ${lakh(T('exp'))}</span></div><div><b>${T('sin')} of ${T('st')}</b><span class="mut">staff checked in</span></div></div>
+ <div class="hq2"><div class="card"><h2>Branches</h2><div class="srt"><input class="fld" id="hqQ" type="search" placeholder="Find a branch" aria-label="Find a branch" value="${E(U.q)}"><select class="fld" id="hqS" aria-label="Sort branches"><option value="name">Zing's order</option><option value="pct">Lowest fees first</option><option value="n">Most children first</option></select></div>
+ <div class="brs"><div class="br hd"><span>Branch</span><span class="n">Children</span><span class="n">In class</span><span>January fees in</span><span class="n"></span></div>
+ ${l.map(x=>`<button class="br" data-a="open" data-id="${x.b}"><strong>${x.name}</strong><span class="n kid">${x.n}</span><span class="n ins">${x.ins} of ${x.td}</span><span class="meter${x.pct<30?' low':''}"><i style="width:${x.pct}%"></i></span><span class="n pc1">${x.pct}%</span></button>`).join('')||'<p class="mut" style="padding:14px 4px">No branch has that name.</p>'}</div></div>
+ <div><div class="card"><h2>Needs a look</h2>
+ ${low.map(x=>`<button class="at" data-a="open" data-id="${x.b}"><span class="dot" style="background:var(--orgl)">${ic('rs')}</span><span><b class="f">${x.name}</b><br><span class="mut">Only ${x.pct}% of January fees are in</span></span></button>`).join('')}
+ ${ab.map(x=>`<button class="at" data-a="open" data-id="${x.b}"><span class="dot" style="background:var(--redl)">${ic('staff')}</span><span><b class="f">${x.name}</b><br><span class="mut">${x.st-x.sin} of ${x.st} staff not checked in</span></span></button>`).join('')}
+ <button class="at" data-a="open" data-id="${od.b}"><span class="dot" style="background:var(--yell)">${ic('bell')}</span><span><b class="f">${od.name}</b><br><span class="mut">${od.od} children still owe December fees</span></span></button></div>
+ <div class="card"><h2>Message every branch</h2><label class="mut" for="hqM">Goes to all parents and staff, inside the app</label><textarea class="fld" id="hqM" rows="3" style="margin:8px 0">All Zing branches are closed on 14 and 15 January for Pongal.</textarea><button class="btn p" data-a="hqsend">Send to 15 branches</button></div><div class="card"><h2>Courses</h2><p class="mut">Each course can have its own batches, fees and reports.</p><div class="wrapc">${CRS.map(c=>`<span class="tag u">${c}</span>`).join('')}</div></div></div></div>`;
+ $('hqS').value=U.sort;
+};
+
+/* ---------- centre app ---------- */
+const kidLi=(k,right,sub)=>`<div class="li">${face(k)}<div class="gr"><b>${E(k.n)}</b><span class="mut">${sub}</span></div>${right}</div>`;
+const cDemos=()=>{const a=D.demos.filter(d=>d.b===U.b);return a.length?`<div class="card"><div class="row bt wr"><h2>Free demos</h2><span class="mut">from the enquiry assistant</span></div><div style="margin-top:8px">${a.map(d=>d.day==='Today'&&d.st==='booked'?`<div class="li" style="flex-wrap:wrap">${dTxt(d)}<div class="row" style="flex:1 1 100%"><button class="btn p gr" data-a="dcame" data-id="${d.id}">Came</button><button class="btn gr" data-a="dmiss" data-id="${d.id}">Did not come</button></div></div>`:dLi(d)).join('')}</div></div>`:''};
+const cHome=s=>{const bd=kidsOf(U.b).find(k=>k.bday),un=kidsOf(U.b).filter(k=>!k.bt);
+ return`<div class="card"><div class="row bt"><h2>Today's classes</h2><span class="mut">${s.td} children</span></div><div class="jr"><div><b style="background:#E9DFF0">${s.wait}</b>To come</div><div><b style="background:#8FDDB3">${s.ins}</b>In class</div><div><b style="background:var(--yel)">${s.out}</b>Gone home</div><div><b style="background:#FFB9C1">${s.away}</b>Absent</div></div></div>
+ ${BT.filter(b=>b[4]).map(b=>{const k=kidsOf(U.b).filter(x=>x.bt===b[0]);return`<button class="li" style="width:100%;text-align:left" data-a="bat" data-id="${b[0]}"><div class="gr"><b>${b[1]}</b><span class="mut">${b[3]}</span></div><span class="tag g">${k.filter(x=>x.st==='in').length} in class</span></button>`}).join('')}
+ ${cDemos()}
+ ${bd?`<div class="li" style="background:var(--yell);border-color:var(--yel)"><span class="dot" style="background:#fff">${ic('cake')}</span><div class="gr"><b>${E(bd.n)}'s birthday today</b><span class="mut">Message sent to the parent, centre head and staff</span></div></div>`:''}
+ ${un.length&&U.role==='head'?`<button class="li" style="width:100%;text-align:left" data-a="more" data-id="bat">${face(un[0])}<div class="gr"><b>${E(un[0].n)} needs a batch</b><span class="mut">New child, parent login ready</span></div><span class="tag o">Choose</span></button>`:''}
+ ${U.role==='head'?`<div class="card"><div class="row bt"><h2>January fees</h2><b class="f">${s.pct}% in</b></div><div class="meter" style="margin:10px 0"><i style="width:${s.pct}%"></i></div><p class="mut">${inr(s.col)} of ${inr(s.exp)}. Due by 7 January.</p></div>`:''}`};
+const cDoor=()=>{const a=kidsOf(U.b).filter(k=>k.bt===U.bat),o={wait:0,in:1,out:2,away:3};a.sort((x,y)=>(y.star||0)-(x.star||0)||o[x.st]-o[y.st]);
+ const R={wait:k=>`<button class="btn p" data-a="in" data-id="${k.id}">Check in</button>`,in:k=>`<button class="btn" data-a="pick" data-id="${k.id}">Hand over</button>`,out:()=>'<span class="tag g">Gone home</span>',away:()=>'<span class="tag r">Absent</span>'};
+ const S={wait:()=>'Not here yet',in:k=>'In at '+k.in,out:k=>`${k.in} to ${k.out}, with ${E(k.by)}`,away:()=>'Parent told us'};
+ return`<div class="chips">${BT.filter(b=>b[4]).map(b=>`<button data-a="bat" data-id="${b[0]}" aria-pressed="${U.bat===b[0]}">${b[1].replace('Jolly Phonics ','')}, ${b[3].split(' ')[0]}</button>`).join('')}</div><div>${a.map(k=>kidLi(k,R[k.st](k),S[k.st](k))).join('')}</div><p class="mut">The parent gets a message for every check-in and hand-over.</p>`};
+const cFees=s=>{const a=kidsOf(U.b).filter(k=>k.bt&&(U.ff==='All'||k.f===U.ff)),o={Overdue:1,Due:2,Paid:3};a.sort((x,y)=>(y.star||0)-(x.star||0)||o[x.f]-o[y.f]);const m=U.all?a:a.slice(0,12);
+ return`<div class="card"><div class="row bt"><div><span class="mut">January, in so far</span><div class="f" style="font-size:28px">${inr(s.col)}</div></div><div style="text-align:right"><span class="mut">Still to come</span><div class="f" style="font-size:28px">${inr(s.exp-s.col)}</div></div></div><p class="mut" style="margin-top:6px">Reminders go to parents on the 1st, 3rd, 5th and 7th, and stop once you mark the fee paid.</p></div>
+ <div class="chips">${['All','Due','Overdue','Paid'].map(f=>`<button data-a="ff" data-id="${f}" aria-pressed="${U.ff===f}">${f}</button>`).join('')}</div>
+ <div>${m.map(k=>kidLi(k,k.f==='Paid'?`<button class="btn" data-a="rcp" data-id="${k.id}">Receipt</button>`:`<button class="btn p" data-a="pay" data-id="${k.id}">Mark paid</button>`,`${inr(k.fee)} ${k.f==='Paid'?`<span class="tag g">Paid</span>`:k.f==='Due'?'<span class="tag o">Due 7 Jan</span>':'<span class="tag r">Overdue</span>'}`)).join('')||'<p class="mut">Nobody here.</p>'}</div>${a.length>m.length?`<button class="btn" data-a="all">Show all ${a.length}</button>`:''}`};
+const TH=()=>U.b?[['o1','Parent of '+kidsOf(U.b)[4].n],['o2','Parent of '+kidsOf(U.b)[7].n]]:[['Tara','Meera V, Tara\'s mother'],['o1','Parent of '+kidsOf(0)[5].n],['o2','Parent of '+kidsOf(0)[8].n]];
+const msgs=(a,me)=>a.map(m=>`<div class="bub${m[0]===me?' me':''}">${E(m[1])}<small>${m[2]}</small></div>`).join('');
+const cMsg=()=>{const seg=`<div class="chips">${[['chat','Chat'],['bc','Send to all'],['bd','Birthdays']].map(x=>`<button data-a="seg" data-id="${x[0]}" aria-pressed="${U.seg===x[0]}">${x[1]}</button>`).join('')}</div>`;
+ if(U.seg==='chat'&&U.ch)return`<button class="btn" data-a="ch" data-id="">Back to chats</button><h3>${E((TH().find(x=>x[0]===U.ch)||[])[1]||'Chat')}</h3><div>${msgs(D.chat[U.ch],'c')}</div><form class="row" data-f="c"><input class="fld" id="cMsg" aria-label="Reply" placeholder="Write a reply" value="${U.ch==='Tara'&&D.chat.Tara.length===1?'Noted. We will hand Tara over to Raman.':''}"><button class="btn p">Send</button></form>`;
+ if(U.seg==='chat')return seg+`<div>${TH().map(([k,n])=>{const l=D.chat[k].at(-1);return`<button class="li" style="width:100%;text-align:left" data-a="ch" data-id="${k}"><div class="gr"><b>${E(n)}</b><span class="mut">${E(l[1])}</span></div>${l[0]==='p'&&k==='Tara'?'<span class="tag o">New</span>':''}</button>`}).join('')}</div>`;
+ if(U.seg==='bc')return seg+`<form class="card" data-f="bc"><label class="f" for="bcM" style="font-size:18px">Message to all parents</label><textarea class="fld" id="bcM" rows="4" style="margin:8px 0">Dear parents, please bring the Level 2 reading book next weekend.</textarea><button class="btn p">Send to ${kidsOf(U.b).length} parents</button></form><h3>Sent</h3><div>${D.bc.map(b=>`<div class="li"><div class="gr"><b style="font-weight:500">${E(b[0])}</b><span class="mut">${E(b[1])}, ${b[2]}</span></div></div>`).join('')}</div>`;
+ const a=kidsOf(U.b).filter(k=>k.bt),bd=a.find(k=>k.bday);
+ return seg+`${bd?`<div class="card" style="background:var(--yel);text-align:center"><div style="display:grid;place-items:center">${face(bd)}</div><h2 style="font-size:26px;margin:8px 0">Happy birthday, ${E(bd.n.split(' ')[0])}!</h2><p>Warm wishes from everyone at Zing Phonics Academy, ${BR[U.b][0]}.</p></div>`:'<p class="mut">No birthdays today.</p>'}<h3>Coming up</h3><div>${[[9,'6 Jan'],[12,'11 Jan'],[15,'19 Jan']].map(([i,d])=>kidLi(a[i],`<span class="tag u">${d}</span>`,'Sent by itself on the day')).join('')}</div>`};
+const cMore=s=>{const back='<button class="btn" data-a="more" data-id="">Back</button>',kb=kidsOf(U.b);
+ if(U.more==='bat'){const un=kb.filter(k=>!k.bt);return back+`<h3>Batches</h3>${U.role==='head'?un.map(k=>`<div class="card"><div class="row">${face(k)}<div><b class="f">${E(k.n)}</b><br><span class="mut">Which batch?</span></div></div><div class="row" style="margin-top:10px"><select class="fld" id="asB" aria-label="Batch for ${E(k.n)}">${BT.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('')}</select><button class="btn p" data-a="asg" data-id="${k.id}">Add</button></div></div>`).join(''):''}<div>${BT.map(b=>{const n=kb.filter(k=>k.bt===b[0]).length,m=Math.ceil((n+3)/5)*5;return`<div class="li"><div class="gr"><b>${b[1]}</b><span class="mut">${b[2]}, ${b[3]}</span><div class="meter" style="margin-top:6px"><i style="width:${n/m*100}%;background:var(--pur)"></i></div></div><span class="tag u">${m-n} seats left</span></div>`}).join('')}</div>`}
+ if(U.more==='st')return back+`<h3>Staff attendance</h3><p class="mut">Each person marks their own time.</p><div>${D.staff.filter(x=>x.b===U.b).map(x=>`<div class="li"><div class="gr"><b>${x.n}</b><span class="mut">${x.role}${x.in?', in '+x.in:''}${x.out?', out '+x.out:''}</span></div>${x.out?'<span class="tag u">Done</span>':`<button class="btn${x.in?'':' p'}" data-a="st" data-id="${x.id}">${x.in?'Check out':'Check in'}</button>`}</div>`).join('')}</div>`;
+ if(U.more==='rep'){const v=[88,91,0,86,90,87,93,85,0,0,0,0,90,Math.round((s.ins+s.out)/s.td*100)];return back+`<h3>Attendance report</h3><div class="card"><div class="row bt"><h2>Last 14 days</h2><span class="mut">% present</span></div><div class="bars">${v.map((x,i)=>`<div class="${i===13?'now':''}"><i style="height:${x*.85}%"></i>${i%2||i===13?(i<11?21+i:i-10):'&nbsp;'}</div>`).join('')}</div><p class="mut" style="margin-top:8px">21 December to 3 January. Holidays are blank, and today is still running.</p></div><button class="btn v" data-a="csv1">Copy today's report</button>`}
+ if(U.more==='log')return back+`<h3>Everything done today</h3><div>${D.log.map(l=>`<div class="li"><span class="mut">${l[0]}</span><div class="gr">${E(l[1])}</div></div>`).join('')}</div>`;
+ return`<div>${[['bat','Batches','Timings, seats and new children'],['st','Staff attendance',`${s.sin} of ${s.st} checked in`],['rep','Attendance report','By day, ready to copy'],...(U.role==='head'?[['log','Activity','Who did what, for the centre head']]:[])].map(x=>`<button class="li" style="width:100%;text-align:left" data-a="more" data-id="${x[0]}"><div class="gr"><b class="f" style="font-size:18px">${x[1]}</b><span class="mut">${x[2]}</span></div><span class="f" aria-hidden="true">Open</span></button>`).join('')}</div>`};
+const cSheet=()=>{const s=U.sheet;if(!s)return'';const k=K(s.id);
+ if(s.t==='pick'){const w=[[k.mum,'Mother'],[k.dad,'Father'],...(k.gp?[[k.gp,'Grandfather']]:[])];return`<div class="shade"><div class="sheet" role="dialog" aria-label="Hand over ${E(k.n)}"><h3>Who is collecting ${E(k.n.split(' ')[0])}?</h3><p class="mut">Only people on ${E(k.n.split(' ')[0])}'s list are shown.</p>${w.map(x=>`<button class="opt" data-a="who" data-id="${E(x[0])}" aria-pressed="${U.who===x[0]}"><span class="gr"><b class="f">${E(x[0])}</b><br><span class="mut">${x[1]}</span></span>${U.who===x[0]?ic('ok'):''}</button>`).join('')}<div class="row" style="margin-top:14px"><button class="btn gr" data-a="close">Cancel</button><button class="btn p gr" data-a="give" data-id="${k.id}" ${U.who?'':'disabled style="opacity:.45"'}>Hand over</button></div></div></div>`}
+ return`<div class="shade">${rcp(k)}</div>`};
+const rcp=k=>`<div class="sheet" role="dialog" aria-label="Receipt"><h3>Zing Phonics Academy</h3><p class="mut">${BR[k.b][0]} branch. Sample receipt.</p><div class="rcp"><div><span>Receipt</span><span>${k.inv}</span></div><div><span>Child</span><span>${E(k.n)}</span></div><div><span>Batch</span><span>${bn(k.bt)}</span></div><div><span>For</span><span>January 2027</span></div><div><span>Paid on</span><span>${k.pd} January 2027</span></div><div class="f" style="font-size:20px"><span>Amount</span><span>${inr(k.fee)}</span></div></div><button class="btn v" style="width:100%" data-a="close">Close</button></div>`;
+const drawC=()=>{const s=sum(U.b),h=U.role==='head',y=$('cen').querySelector('.scr')?.scrollTop||0;
+ const T=[['home','home','Home'],['door','door','Check-in'],...(h?[['fees','rs','Fees']]:[]),['msg','chat','Messages'],['more','more','More']];
+ $('cen').innerHTML=`<div class="ph"><div class="row bt"><div class="gr"><h2>Zing ${BR[U.b][0]}</h2><p class="mut sm">Sunday, 3 January</p></div><select class="fld" style="width:132px" id="role" aria-label="Role"><option value="head">Centre head</option><option value="t">Teacher</option></select></div><select class="fld" id="brS" aria-label="Branch" style="margin-top:8px"${h?'':' hidden'}>${BR.map((b,i)=>`<option value="${i}">${b[0]} branch</option>`).join('')}</select></div>
+ <div class="scr">${({home:cHome,door:cDoor,fees:cFees,msg:cMsg,more:cMore})[U.tab](s)}</div>
+ <nav class="tabs" aria-label="Centre app">${T.map(t=>`<button data-a="tab" data-id="${t[0]}" aria-pressed="${U.tab===t[0]}">${ic(t[1])}${t[2]}${t[0]==='msg'&&U.b===0&&D.chat.Tara.at(-1)[0]==='p'?'<span class="bdg">1</span>':''}</button>`).join('')}</nav>${U.sheet?.o==='c'?cSheet():''}`;
+ $('role').value=U.role;$('brS').value=U.b;$('cen').querySelector('.scr').scrollTop=U.keep?y:0;U.keep=0};
+
+/* ---------- parent app ---------- */
+const drawP=()=>{const k=tara(),push=$('par').querySelector('.push')?.outerHTML||'';
+ const st={wait:['Not at class yet','Class starts at 11:45 AM','#E9DFF0'],in:['In class now','Checked in at '+k.in,'#8FDDB3'],out:['Gone home','Collected by '+k.by+' at '+k.out,'var(--yel)']}[k.st];
+ const N=a=>a.map(n=>`<div class="li"><span class="dot" style="background:var(--purl)">${ic(n[0])}</span><div class="gr"><b>${E(n[1])}</b><span class="mut">${E(n[2])}</span></div><span class="mut sm">${n[3]}</span></div>`).join('');
+ const S={home:()=>`<div class="card" style="background:${st[2]}"><div class="row">${face(k)}<div><h2 style="font-size:24px">${st[0]}</h2><p>${E(st[1])}</p></div></div></div>
+ <div class="card"><div class="row bt"><div><h2>January fee</h2><p class="mut">${k.f==='Paid'?'Paid on 3 January':'Due by 7 January'}</p></div><b class="f" style="font-size:26px">${inr(k.fee)}</b></div>${k.f==='Paid'?'<button class="btn" style="margin-top:10px" data-a="prcp">See receipt</button>':''}</div>
+ <div class="card"><h2>Learning now</h2><p class="mut">Jolly Phonics Level 2</p><div class="row" style="margin-top:10px;gap:6px">${['ai','ay','a_e'].map((x,i)=>`<span class="f" style="flex:1;text-align:center;font-size:28px;border:2px solid var(--ink);border-radius:16px;padding:8px 0;background:${['#FFC7A1','#FFD04A','#E3C6F2'][i]}">${x}</span>`).join('')}</div><p class="mut" style="margin-top:8px">Three ways to write the same sound, as in rain, play and cake.</p></div><div class="card"><div class="row bt"><div><h2>Home practice</h2><p class="mut">${D.ks?`Tara has earned ${D.ks} star${D.ks>1?'s':''} today`:'No practice yet today'}</p></div><span class="stars">★ ${D.ks}</span></div></div><h3>Latest</h3><div>${N(D.note.slice(0,3))}</div>`,
+ note:()=>`<h3>Messages from the centre</h3><div>${N(D.note)}</div>`,
+ fee:()=>`<div class="card"><h2>January 2027</h2><p class="f" style="font-size:32px;margin:6px 0">${inr(k.fee)}</p>${k.f==='Paid'?`<span class="tag g">Paid</span><br><button class="btn" style="margin-top:12px" data-a="prcp">See receipt</button>`:'<span class="tag o">Due by 7 January</span><p class="mut" style="margin-top:8px">Pay at the centre. The receipt comes here once they mark it paid.</p>'}</div><h3>Earlier</h3><div class="li"><div class="gr"><b>December 2026</b><span class="mut">${inr(1500)}</span></div><span class="tag g">Paid</span></div><div class="li"><div class="gr"><b>November 2026</b><span class="mut">${inr(1500)}</span></div><span class="tag g">Paid</span></div>`,
+ chat:()=>`<h3>Zing Padur</h3><div>${msgs(D.chat.Tara,'p')}</div><form class="row" data-f="p"><input class="fld" id="pMsg" aria-label="Message" placeholder="Write to the centre"><button class="btn p">Send</button></form>`};
+ $('par').innerHTML=`<div class="ph"><h2>Hello, Meera</h2><p class="mut sm">Tara V, Zing Padur</p></div><div class="scr">${S[U.pt]()}</div><nav class="tabs" aria-label="Parent app">${[['home','home','Home'],['note','bell','Alerts'],['fee','rs','Fees'],['chat','chat','Chat']].map(t=>`<button data-a="pt" data-id="${t[0]}" aria-pressed="${U.pt===t[0]}">${ic(t[1])}${t[2]}${t[0]==='note'&&U.pun?`<span class="bdg">${U.pun}</span>`:''}</button>`).join('')}</nav>${push}${U.sheet?.o==='p'?`<div class="shade">${rcp(k)}</div>`:''}`};
+
+/* ---------- guided demo ---------- */
+const TOUR=[['Start with every branch','All 15 Zing branches in one view: children, who is in class, fees and staff. Tap any branch to open it.',{v:'head-office'}],['Check Tara in','Tap Check in beside Tara. Her mother gets a message straight away.',{v:'centre',b:0,tab:'door',bat:'p2',role:'head'}],['Hand her over safely','Tap Hand over and choose Raman, her grandfather. Nobody outside the list can collect her.',{v:'centre',b:0,tab:'door',bat:'p2',role:'head'}],['Mark a fee paid','Tap Mark paid beside Tara. The reminders stop and her mother gets the receipt.',{v:'centre',b:0,tab:'fees',ff:'All',role:'head'}],['Talk to parents','Reply to Meera in Chat, then try Send to all.',{v:'centre',b:0,tab:'msg',seg:'chat',ch:null,role:'head'}],['See what the parent sees','The check-in, the receipt and the messages are all here.',{v:'parent',pt:'note'}],['Batches and staff','Give Ishaan a batch, then open Staff attendance.',{v:'centre',b:0,tab:'more',more:'bat',role:'head'}],['What a teacher sees','A teacher has no Fees tab. That stays with the centre head.',{v:'centre',b:0,tab:'door',role:'t',bat:'p2'}],["Practice at home","Open Tap the sound and answer a few words. Tara earns stars, and her mother sees them in the parent app.",{v:'child',kg:null}],["An enquiry on WhatsApp","Tap the replies for the parent. The assistant asks the child's age, suggests a course, finds the branch and books a free demo. The owner is told at once.",{v:'enquiries',ep:'chat'}],["The owner's morning briefing","Demos today, yesterday's enquiries and pending admissions, together with the demo you just booked.",{v:'head-office'}]];
+const drawT=()=>{const t=$('tour'),i=U.step;t.hidden=i<0;if(i<0)return;t.innerHTML=`<div class="gr"><b class="f" style="font-size:19px">${TOUR[i][0]}</b><br>${TOUR[i][1]}</div><div class="row"><span class="mut" style="color:var(--ink);white-space:nowrap">${i+1} of ${TOUR.length}</span>${i?'<button class="btn" data-a="step" data-id="-1">Back</button>':''}<button class="btn v" data-a="step" data-id="1">${i<TOUR.length-1?'Next':'Finish'}</button></div>`};
+const go=i=>{U.step=i;if(i>=0)Object.assign(U,{sheet:null},TOUR[i][2]);draw();scrollTo({top:0})};
+
+const draw=()=>{const v=U.v,h=v==='head-office',ap=v==='centre'||v==='parent';$('hq').hidden=!h;$('apps').hidden=!ap;$('kid').hidden=v!=='child';$('enq').hidden=v!=='enquiries';$('main').className=$('foot').className=h?'':'app';$('pair').dataset.v=v;
+ for(const[i,x]of[['vHq','head-office'],['vCen','centre'],['vPar','parent'],['vKid','child'],['vEnq','enquiries']])$(i).setAttribute('aria-pressed',v===x||(i==='vCen'&&v==='parent'&&innerWidth>=760));
+ $('vCen').textContent=innerWidth>=760?'Centre and parent apps':'Centre app';
+ if(v==='parent'&&U.pt==='note')U.pun=0;
+ if(h)drawHq();else if(ap){drawC();drawP()}else if(v==='child')drawK();else drawE();
+ drawT();const nb=document.querySelector('.views [aria-pressed=true]'),nv=nb?.parentNode;if(nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=nb.offsetLeft-(nv.clientWidth-nb.offsetWidth)/2;
+ try{history.replaceState(null,'','#'+v)}catch(e){}};
+const copy=(t,m)=>{const no=()=>toast('Copying is blocked in this browser');try{navigator.clipboard.writeText(t).then(()=>toast(m),no)}catch(e){no()}};
+const A={
+ open:i=>{U.b=+i;U.v='centre';U.tab='home';U.role='head';U.all=0;U.more=U.ch=null;draw();scrollTo({top:0})},
+ csv:()=>copy('Branch,Children,Expected today,In class,January fees in,January fees total\n'+BR.map((_,i)=>{const x=sum(i);return[x.name,x.n,x.td,x.ins,x.col,x.exp].join()}).join('\n'),'Report copied. Paste it into Excel.'),
+ csv1:()=>copy('Child,Batch,In,Out,Collected by\n'+kidsOf(U.b).filter(k=>k.in).map(k=>[k.n,bn(k.bt),k.in,k.out||'',k.by||''].join()).join('\n'),'Report copied. Paste it into Excel.'),
+ hqsend:()=>{const t=$('hqM').value.trim();if(!t)return toast('Write a message first');D.bc.unshift([t,'All branches, from head office','Now']);tell('bell','From Zing head office',t);log('Head office message received');toast('Sent to 15 branches in this demo');},
+ tab:i=>{U.tab=i;U.more=U.ch=null;U.all=0;draw()},pt:i=>{U.pt=i;if(i==='note')U.pun=0;draw()},
+ bat:i=>{U.tab='door';U.bat=i;draw()},ff:i=>{U.ff=i;U.all=0;draw()},all:()=>{U.all=1;U.keep=1;draw()},seg:i=>{U.seg=i;draw()},ch:i=>{U.ch=i||null;draw()},more:i=>{U.tab='more';U.more=i||null;draw()},
+ in:i=>{const k=K(i);k.st='in';k.in=now();D.log.unshift([k.in,k.n+' checked in']);if(k.star)tell('door','Tara is at class','Checked in at '+k.in+', Zing Padur');U.keep=1;draw();toast(k.n+' is in. Parent told.')},
+ pick:i=>{U.sheet={t:'pick',id:i,o:'c'};U.who=null;U.keep=1;draw()},who:i=>{U.who=i;U.keep=1;draw()},close:()=>{U.sheet=null;U.keep=1;draw()},
+ give:i=>{const k=K(i);k.st='out';k.out=now();k.by=U.who;D.log.unshift([k.out,`${k.n} handed over to ${k.by}`]);if(k.star)tell('home','Tara has left class','Collected by '+k.by+' at '+k.out);U.sheet=null;U.keep=1;draw();toast(`${k.n} went home with ${k.by}. Parent told.`)},
+ pay:i=>{const k=K(i),c=BR[k.b][1];k.f='Paid';k.pd=3;k.inv=`ZP/${c}/2026-27/${String(++D.inv[c]+BR[k.b][2]*6).padStart(4,'0')}`;log(`${k.n}'s January fee marked paid`);if(k.star)tell('rs','January fee received',inr(k.fee)+' paid. Your receipt is ready.');U.keep=1;draw();toast('Marked paid. Receipt sent to the parent.')},
+ rcp:i=>{U.sheet={t:'rcp',id:i,o:'c'};U.keep=1;draw()},prcp:()=>{U.sheet={t:'rcp',id:tara().id,o:'p'};draw()},
+ asg:i=>{const k=K(i);k.bt=$('asB').value;k.fee=FEE[k.bt];k.f='Due';k.st='wait';log(`${k.n} added to ${bn(k.bt)}`);draw();toast(`${k.n} is in ${bn(k.bt)}`)},
+ st:i=>{const x=D.staff.find(s=>s.id===i),t=now();if(x.in)x.out=t;else x.in=t;D.log.unshift([t,`${x.n} checked ${x.out?'out':'in'}`]);U.keep=1;draw()},
+ step:i=>{const n=U.step+ +i;go(n>=TOUR.length?-1:n)},
+ ep:i=>{U.ep=i;draw();scrollTo({top:0})},
+ w:s=>{const i=s.indexOf('|');W[s.slice(0,i)](s.slice(i+1));draw()},
+ dcame:i=>{const d=D.demos.find(x=>x.id===i);d.st='came';log(`${d.par}'s demo marked as attended`);own('Demo attended',`${d.par} came for the demo at Zing ${BR[d.b][0]}.`);U.keep=1;draw();toast('Marked as attended. Owner told.')},
+ dmiss:i=>{const d=D.demos.find(x=>x.id===i);markMiss(d);log(`${d.par}'s demo marked as missed`);U.keep=1;draw();toast('Marked. A polite message with new times has gone to the parent.')},
+ kgo:g=>{U.kg={g,i:0,ok:0,bad:null,first:1,lit:0,got:0,prac:D.kdone[g]?1:0};draw()},khome:()=>{U.kg=null;draw()},
+ kwin:(g,ok,x)=>{if(ok){g.ok=1;g.bad=null;if(g.first&&!g.prac){D.ks++;g.got++}}else{g.bad=x;g.first=0}draw()},
+ ktap:x=>{const g=U.kg;A.kwin(g,x===TAP[g.i][2],x)},
+ kpic:x=>{const g=U.kg;A.kwin(g,x===BL[g.i][1],x)},
+ klit:i=>{const g=U.kg;if(+i===g.lit){g.lit++;draw()}},
+ knext:()=>{const g=U.kg,n=(g.g==='tap'?TAP:BL).length;if(g.i<n-1)Object.assign(g,{i:g.i+1,ok:0,bad:null,first:1,lit:0});else{g.end=1;if(!g.prac){D.kdone[g.g]=1;tell('bell','Home practice done',`Tara finished ${g.g==='tap'?'Tap the sound':'Blend the word'} and earned ${g.got} star${g.got===1?'':'s'}.`)}}draw()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return A[b.dataset.a](b.dataset.id);const v=e.target.closest('[data-view]');if(v){U.v=v.dataset.view;U.sheet=null;draw();scrollTo({top:0})}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
+ if(f==='bc'){const t=$('bcM').value.trim();if(!t)return toast('Write a message first');D.bc.unshift([t,'All parents, '+BR[U.b][0],now()]);D.log.unshift([D.bc[0][2],'Message sent to all parents']);if(!U.b)tell('bell','From the centre',t);draw();return toast('Sent to all parents in this demo')}
+ const i=$(f==='c'?'cMsg':'pMsg'),t=i.value.trim();if(!t)return;const th=f==='c'?U.ch:'Tara';D.chat[th].push([f,t,now()]);if(f==='c'&&th==='Tara')tell('chat','New message from Zing Padur',t);draw()});
+document.addEventListener('input',e=>{if(e.target.id==='hqQ'){U.q=e.target.value;const p=e.target.selectionStart,m=$('hqM').value;drawHq();$('hqM').value=m;$('hqQ').focus();try{$('hqQ').setSelectionRange(p,p)}catch(x){}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='hqS'){U.sort=t.value;drawHq()}if(t.id==='role'){U.role=t.value;U.more=null;if(U.tab==='fees'&&U.role==='t')U.tab='home';draw()}if(t.id==='brS'){U.b=+t.value;U.ch=null;U.all=0;draw()}});
+$('bTour').onclick=()=>go(0);
+$('bReset').onclick=()=>{D=mk();U=ui0();draw();toast('Demo reset')};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['head-office','centre','parent','child','enquiries'].includes(v)&&v!==U.v){U.v=v;draw()}});
+let w=innerWidth>=760;addEventListener('resize',()=>{if(w!==(innerWidth>=760)){w=!w;draw()}});
+const start=d=>{const ok=d?.D?.demos&&d?.U;D=ok?d.D:mk();U=ok?Object.assign(ui0(),d.U):ui0();const v=location.hash.slice(1);if(!ok&&['centre','parent','child','enquiries'].includes(v))U.v=v;draw()};
+start();
+}
+</script>
+</body>
+</html>
