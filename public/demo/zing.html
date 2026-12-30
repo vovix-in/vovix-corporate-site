@@ -217,7 +217,7 @@ const FN='Nila Kavin Iniya Dev Mira Arul Yazh Rohit Anvi Surya Diya Nakul Riya T
 const MOM='Kavitha Priya Anitha Revathi Sudha Latha Geetha Nithya Shalini Uma Fathima Mary'.split(' '),DAD='Suresh Karthik Ramesh Arun Vijay Prakash Senthil Imran Joseph Mohan Ganesh Balu'.split(' ');
 const TCH='Janani Sowmya Divya Preethi Hema Rekha Swathi Nandhini Asha Keerthi Pavithra Vani'.split(' ');
 const BT=[['p1','Jolly Phonics Level 1','Sat and Sun','10:30 – 11:30 AM',1],['p2','Jolly Phonics Level 2','Sat and Sun','11:45 AM – 12:45 PM',1],['p3','Jolly Phonics Level 3','Mon and Wed','4:30 – 5:30 PM',0],['li','Jolly Literacy','Tue and Thu','4:30 – 5:30 PM',0],['cw','Creative Writing','Friday','5:00 – 6:00 PM',0]];
-const FEE={p1:1500,p2:1500,p3:1800,li:1800,cw:1200};
+const FEE={p1:1500,p2:1500,p3:1500,li:1500,cw:1500};
 const bn=k=>k?BT.find(b=>b[0]===k)[1]:'No batch yet';
 let D,U,toastT,pushT;
 const CRS=['Phonics','Spelling','Handwriting','Grammar','Abacus','Vedic maths','Tamil phonics'];
@@ -283,7 +283,7 @@ const free=b=>SLOT.map((s,i)=>[s,i]).filter(x=>!D.taken[b+'-'+x[1]]);
 const slotQ=(b,a)=>free(b).map(x=>[x[0].join(', '),a,x[1]]);
 const kidsTxt=k=>k.map(x=>`${x[1]} for ${x[2]}`).join(' and ');
 const kidsShort=k=>k.map(x=>`${x[2]}, ${x[1]} (age ${x[0]})`).join(' and ');
-const own=(h,t)=>D.own.unshift([h,t,now()]);
+const own=(h,t,w)=>D.own.unshift([h,t,w||now()]),sd=d=>d.day.replace(/^\w+ /,'');
 const say=(w,t)=>D.wa.push([w,t]);
 const wfs=(i,t)=>D.wf=[i,t];
 const ages=()=>[['4 years','age',4],['7 years','age',7],['10 years','age',10]];
@@ -318,14 +318,14 @@ const W={
  book:()=>{const c=D.cx,s=SLOT[c.s],n=c.kids.length>1;D.taken[c.b+'-'+c.s]=1;c.id='w'+D.demos.length;D.demos.push({id:c.id,par:c.par,ph:c.ph,kids:c.kids,b:c.b,day:s[0],time:s[1],st:'booked',fu:0,ai:1});
   say('p','Yes, book it.');say('a',`Booked. ${n?'One confirmation for both children: ':''}${kidsTxt(c.kids)}, at Zing ${BR[c.b][0]} on ${s[0]} at ${s[1]}. We have told the centre team, and you will get a reminder in the app before the class. The team will share the fee details at the demo.`);
   own('New demo booked',`${c.par}, ${c.ph}: ${kidsShort(c.kids)}. Zing ${BR[c.b][0]}, ${s[0]}, ${s[1]}.`);say('s',"Owner told. The slot is now in the centre app's demo list. The parent's details are saved for next time.");wfs(7,"Booked, owner told, and the parent's details remembered.");D.qr=[['Jump ahead: the demo is over','after']]},
- after:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id),n=c.kids.length>1;d.st='came';say('s','After the demo');say('a',`Thank you for visiting Zing ${BR[c.b][0]}. We hope ${n?'your children':'your child'} enjoyed the class. Would you like to reserve ${n?'the seats':'a seat'}?`);wfs(2,'Follow-up after the demo. One polite question.');D.qr=[['Yes, we would like to join','join'],['We need some time','later']]},
- join:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id);d.st='join';D.adm[c.b]+=c.kids.length;say('p','Yes, we would like to join.');say('a','Wonderful. I have told the centre head, who will contact you to complete the admission.');own('Admission request',`${c.par} wants to join after the demo at Zing ${BR[c.b][0]}: ${kidsShort(c.kids)}.`);wfs(7,'Admission request passed to the centre head.');D.qr=[]},
- later:()=>{const c=D.cx;say('p','We need some time.');say('a','Of course, take your time. I will check with you once more, and after that I will not disturb you.');own('Parent needs time',`${c.par} will decide later. One more follow-up is planned.`);wfs(7,'One more follow-up planned. Owner told.');D.qr=[]},
+ after:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id),n=c.kids.length>1;d.st='came';say('s',`Jump ahead to ${d.day}, after the demo.`);say('a',`Thank you for visiting Zing ${BR[c.b][0]}. We hope ${n?'your children':'your child'} enjoyed the class. Would you like to reserve ${n?'the seats':'a seat'}?`);wfs(2,'Follow-up after the demo. One polite question.');D.qr=[['Yes, we would like to join','join'],['We need some time','later']]},
+ join:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id);d.st='join';say('p','Yes, we would like to join.');say('a','Wonderful. I have told the centre head, who will contact you to complete the admission.');own('Admission request',`${c.par} wants to join after the demo at Zing ${BR[c.b][0]}: ${kidsShort(c.kids)}.`,sd(d));wfs(7,'Admission request passed to the centre head.');D.qr=[]},
+ later:()=>{const c=D.cx,d=D.demos.find(x=>x.id===c.id);say('p','We need some time.');say('a','Of course, take your time. I will check with you once more, and after that I will not disturb you.');own('Parent needs time',`${c.par} will decide later. One more follow-up is planned.`,sd(d));wfs(7,'One more follow-up planned. Owner told.');D.qr=[]},
  miss:()=>markMiss(D.demos[0]),
  quiet:()=>{const d=D.demos[0];if(d.fu<2){d.fu=2;own('Second follow-up sent',`${d.par} has not replied. This is the last follow-up.`)}else{d.st='closed';own('Follow-ups stopped',`${d.par} did not reply after 2 follow-ups. No more messages will be sent.`)}},
  re:i=>{const d=D.demos[0],s=SLOT[+i];D.taken[d.b+'-'+i]=1;d.day=s[0];d.time=s[1];d.st='booked';own('Demo rescheduled',`${d.par} moved the missed demo to ${s[0]}, ${s[1]} at Zing ${BR[d.b][0]}.`)}
 };
-const dTag=d=>({booked:d.day==='Today'?'<span class="tag o">Today</span>':'<span class="tag u">Booked</span>',came:'<span class="tag g">Came</span>',noshow:`<span class="tag r">Missed, ${d.fu} of 2 sent</span>`,closed:'<span class="tag r">Stopped after 2</span>',join:'<span class="tag g">Wants to join</span>'})[d.st];
+const dTag=d=>({booked:d.day==='Today'?'<span class="tag o">Today</span>':'<span class="tag u">Booked</span>',came:d.day==='Today'?'<span class="tag g">Came</span>':`<span class="tag g">Came, ${sd(d)}</span>`,noshow:`<span class="tag r">Missed, ${d.fu} of 2 sent</span>`,closed:'<span class="tag r">Stopped after 2</span>',join:d.day==='Today'?'<span class="tag g">Wants to join</span>':`<span class="tag g">Wants to join, ${sd(d)}</span>`})[d.st];
 const dTxt=d=>`<div class="gr"><b>${E(d.par)}</b><span class="mut">${E(kidsShort(d.kids))}<br>Zing ${BR[d.b][0]}, ${d.day}, ${d.time}</span></div>`;
 const dLi=d=>`<div class="li">${dTxt(d)}${dTag(d)}</div>`;
 const brief=()=>{const td=D.demos.filter(d=>d.day==='Today'),by={};td.forEach(d=>by[BR[d.b][0]]=(by[BR[d.b][0]]||0)+1);
@@ -488,7 +488,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
  const i=$(f==='c'?'cMsg':'pMsg'),t=i.value.trim();if(!t)return;const th=f==='c'?U.ch:ck(U.b);D.chat[th].push([f,t,now()]);if(f==='c'&&th===ck(U.b))tell('chat',`New message from Zing ${BR[U.b][0]}`,t,U.b);draw()});
 document.addEventListener('input',e=>{if(e.target.id==='hqQ'){U.q=e.target.value;const p=e.target.selectionStart,m=$('hqM').value;drawHq();$('hqM').value=m;$('hqQ').focus();try{$('hqQ').setSelectionRange(p,p)}catch(x){}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='hqS'){U.sort=t.value;drawHq()}if(t.id==='role'){U.role=t.value;U.more=null;if(U.tab==='fees'&&U.role==='t')U.tab='home';draw()}if(t.id==='brS'){U.b=+t.value;U.ch=null;U.all=0;draw()}});
-$('bTour').onclick=()=>go(0);
+$('bTour').onclick=()=>{D=mk();U=ui0();go(0)};
 $('bReset').onclick=()=>{D=mk();U=ui0();draw();toast('Demo reset')};
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['head-office','centre','parent','child','enquiries'].includes(v)&&v!==U.v){U.v=v;draw()}});
 let w=innerWidth>=760;addEventListener('resize',()=>{if(w!==(innerWidth>=760)){w=!w;draw()}});
